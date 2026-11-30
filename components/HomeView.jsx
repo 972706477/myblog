@@ -1,6 +1,7 @@
 'use client'
 import Link from 'next/link'
 import AnimatedIcon from './AnimatedIcon'
+import ProfilePeel from './ProfilePeel'
 import {useSiteTheme} from '@/app/providers'
 import s from './HomeView.module.css'
 import {QuietGlass, FeaturedBackdrop} from './QuietEffects'
@@ -13,10 +14,10 @@ export default function HomeView({projects=[],notes=[],author}){
   const others=projects.filter(p=>p!==featured).slice(0,3)
   const latest=[...notes].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,4)
   return <div className={s.home} data-mode={mode}>
-    <section className={s.intro} aria-labelledby="home-title">
+    <ProfilePeel className={s.intro}>
       <div><h1 id="home-title">你好，我是 <span>{author.name}。</span></h1><p className={s.bio}>{author.bio}</p><div className={s.actions}><Link className={s.primary} href="/projects"><AnimatedIcon name="文件夹" size={24} /> 探索我的作品 <Arrow/></Link><Link className={s.textLink} href="/about">关于我 <Arrow/></Link></div></div>
       <aside className={s.profile}><QuietGlass style={{width:76}}><span className={s.monogram} aria-hidden="true">{Array.from(author.name||'A')[0]}</span></QuietGlass><p>{author.role}</p><div className={s.profileLinks}><Link href="/projects">{projects.length} 个作品</Link><Link href="/notes">{notes.length} 篇笔记</Link></div></aside>
-    </section>
+    </ProfilePeel>
     <section className={s.work} aria-labelledby="work-title">
       <header className={s.sectionHead}><h2 id="work-title"><AnimatedIcon name="文件夹" size={32} /> 把想法，做成作品。</h2><Link className={s.textLink} href="/projects">全部作品 <Arrow/></Link></header>
       {featured?<div className={s.workGrid}><div className={s.featuredWrap}><Link className={s.featured} href={`/projects/${featured.slug}`}><FeaturedBackdrop enabled />{featured.coverUrl && <QuietGlass><img src={featured.coverUrl} alt="" loading="lazy" style={{width: '100%', aspectRatio: '16 / 9', maxHeight: 280, objectFit: 'cover', borderRadius: 12, marginBottom: 12}} /></QuietGlass>}<div className={s.meta}><span>精选作品</span><span>{featured.year} / {featured.status}</span></div><div className={s.featureBody}><h3>{featured.name}</h3><p>{featured.tagline}</p></div><div className={s.foot}><div className={s.tags}>{(featured.stack??[]).map(t=><span key={t}>{t}</span>)}</div><span className={s.roundArrow}><Arrow/></span></div></Link></div><div className={s.projectList}>{others.map(p=><Link className={s.project} key={p.slug} href={`/projects/${p.slug}`}>{p.coverUrl && <QuietGlass><img src={p.coverUrl} alt="" loading="lazy" style={{width: '100%', aspectRatio: '16 / 9', maxHeight: 280, objectFit: 'cover', borderRadius: 12, marginBottom: 12}} /></QuietGlass>}<div className={s.meta}><span>{p.year}</span><span>{p.status}</span></div><h3>{p.name}</h3><p>{p.tagline}</p><div className={s.foot}><span>{(p.stack??[]).slice(0,2).join(' / ')}</span><Arrow/></div></Link>)}{!others.length&&<p className={s.empty}>更多想法，正在慢慢实现。</p>}</div></div>:<p className={s.empty}>作品整理中，欢迎先读读下面的笔记。</p>}
