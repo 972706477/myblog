@@ -20,7 +20,7 @@ export default function ProfilePeel({children, className}) {
     }
     return () => {disposed = true}
   }, [])
-  const secret = <div className={styles.secret}><h2>联系我</h2><p>关于作品、想法，<br />或只是打个招呼。</p><a href="tel:13425755092" aria-label="拨打电话 13425755092">134 2575 5092</a><div className={styles.qrPlaceholder} role="img" aria-label="微信二维码占位，暂不可扫码"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h6v6h-6Z"/></svg><strong>微信二维码</strong><small>待上传 · 暂不可扫码</small></div></div>
+  const secret = <div className={styles.secret}><div className={styles.contact}><div className={styles.identity}><span className={styles.avatar} aria-hidden="true">A</span><span>保持联系<small>一起聊聊新的想法</small></span></div><h2>很高兴认识你。</h2><p>项目交流，或简单问候，<br />都欢迎来找我。</p><a className={styles.phone} href="tel:13425755092" aria-label="拨打电话 13425755092"><small>电话联系</small><strong>134 2575 5092</strong></a><figure className={styles.qr}><img src="/images/wechat-qr.png" alt="我的微信二维码，使用微信扫一扫添加好友" width="610" height="566" /><figcaption>微信扫一扫，添加好友</figcaption></figure><span className={styles.note}>从一个想法，开始一段对话。</span></div></div>
   const front = <div className={styles.front}>{children}</div>
   return <section className={`${className} ${styles.wrapper}`}>
     <div ref={stage} className={styles.stage} onMouseMove={event => {const box = event.currentTarget.getBoundingClientRect(); setHover(event.clientX > box.right - 80 && event.clientY > box.bottom - 100)}} onMouseLeave={() => setHover(false)}>
