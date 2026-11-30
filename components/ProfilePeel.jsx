@@ -29,6 +29,9 @@ export default function ProfilePeel({children, className}) {
         <div className={styles.sheet} data-open={open} data-hover={hover} aria-hidden={open} inert={open ? true : undefined}>{front}</div>
       </>}
     </div>
-    <span className={styles.corner} role="button" tabIndex={0} aria-label={open ? '合上个人介绍' : '揭开右下角，查看联系方式'} aria-expanded={open} onClick={() => setOpen(value => !value)} onKeyDown={event => {if (event.key === 'Enter' || event.key === ' ') {event.preventDefault(); setOpen(value => !value)}}} />
+    <span className={styles.hint} aria-hidden="true">{open ? '轻触卷角，合上介绍' : '揭开右下角，联系我'}<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 5c10 0 9 8 14 12m-7 0h7v-7" /></svg></span>
+    <span className={styles.corner} role="button" tabIndex={0} aria-label={open ? '合上个人介绍' : '揭开右下角，查看联系方式'} aria-expanded={open} onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onClick={() => setOpen(value => !value)} onKeyDown={event => {if (event.key === 'Enter' || event.key === ' ') {event.preventDefault(); setOpen(value => !value)}}}>
+      <svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><defs><linearGradient id="peel-paper-back" x1="30" y1="30" x2="72" y2="76" gradientUnits="userSpaceOnUse"><stop stopColor="#fff"/><stop offset=".55" stopColor="#e6edf3"/><stop offset="1" stopColor="#afc0cf"/></linearGradient></defs><path d="M2 78C30 74 46 58 54 42C62 26 72 10 78 2L78 78Z" fill="#203b3226"/><path d="M0 72C26 69 44 49 48 36C53 20 65 5 72 0C68 22 65 47 72 72C48 65 21 68 0 72Z" fill="url(#peel-paper-back)" stroke="#bbcbd7" strokeWidth=".7"/></svg>
+    </span>
   </section>
 }
