@@ -1,6 +1,5 @@
 'use client'
 import {useEffect, useRef, useState} from 'react'
-import Link from 'next/link'
 import styles from './ProfilePeel.module.css'
 
 export default function ProfilePeel({children, className}) {
@@ -21,15 +20,15 @@ export default function ProfilePeel({children, className}) {
     }
     return () => {disposed = true}
   }, [])
-  const secret = <div className={styles.secret}><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z" /></svg><h2>你发现了隐藏角落。</h2><p>有些想法还在路上，<br />有些故事，藏在作品背后。</p><Link href="/projects">探索我的作品 →</Link><Link href="/notes">翻翻学习笔记 →</Link></div>
+  const secret = <div className={styles.secret}><h2>联系我</h2><p>关于作品、想法，<br />或只是打个招呼。</p><a href="tel:13425755092" aria-label="拨打电话 13425755092">134 2575 5092</a><div className={styles.qrPlaceholder} role="img" aria-label="微信二维码占位，暂不可扫码"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h6v6h-6Z"/></svg><strong>微信二维码</strong><small>待上传 · 暂不可扫码</small></div></div>
   const front = <div className={styles.front}>{children}</div>
   return <section className={`${className} ${styles.wrapper}`}>
-    <div ref={stage} className={styles.stage} onMouseMove={event => {const box = event.currentTarget.getBoundingClientRect(); setHover(event.clientX > box.right - 64)}} onMouseLeave={() => setHover(false)}>
+    <div ref={stage} className={styles.stage} onMouseMove={event => {const box = event.currentTarget.getBoundingClientRect(); setHover(event.clientX > box.right - 80 && event.clientY > box.bottom - 100)}} onMouseLeave={() => setHover(false)}>
       {Peel && !open ? <Peel side="right" mode="cursor" reveal={240} zone={110} curl={100} bow={25} shade={0.2} under={secret} style={{height}}>{front}</Peel> : <>
         <div className={styles.under} aria-hidden={!open} inert={!open ? true : undefined}>{secret}</div>
         <div className={styles.sheet} data-open={open} data-hover={hover} aria-hidden={open} inert={open ? true : undefined}>{front}</div>
       </>}
     </div>
-    <button className={styles.trigger} type="button" aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? '盖回介绍 ↖' : '揭开一角 ↗'}</button>
+    <span className={styles.corner} role="button" tabIndex={0} aria-label={open ? '合上个人介绍' : '揭开右下角，查看联系方式'} aria-expanded={open} onClick={() => setOpen(value => !value)} onKeyDown={event => {if (event.key === 'Enter' || event.key === ' ') {event.preventDefault(); setOpen(value => !value)}}} />
   </section>
 }
