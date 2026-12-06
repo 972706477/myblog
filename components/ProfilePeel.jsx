@@ -87,16 +87,16 @@ export default function ProfilePeel({children, className}) {
     <div className={styles.front}>
       <div className={styles.frontBody}>{children}</div>
       <div className={styles.peelCue}>
-        <span className={styles.cueHint}>悬停右侧边缘揭开</span>
         <button
           type="button"
           className={styles.cueButton}
           onClick={() => setOpen(true)}
           aria-label="查看隐藏联系卡"
         >
-          <span>联系卡</span>
+          <span>查看联系卡</span>
           <PeelCornerIcon />
         </button>
+        <span className={styles.cueHint}>悬停右侧揭开 →</span>
       </div>
     </div>
   )
@@ -117,8 +117,8 @@ export default function ProfilePeel({children, className}) {
         className={styles.stage}
         onClick={(event) => {
           const box = event.currentTarget.getBoundingClientRect()
-          if (event.clientX > box.right - 80 && event.clientY > box.bottom - 100 && !event.target.closest('a,button')) {
-            setOpen((value) => !value)
+          if (!open && event.clientX > box.right - 120 && !event.target.closest('a,button')) {
+            setOpen(true)
           }
         }}
         onMouseMove={(event) => {

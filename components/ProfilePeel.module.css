@@ -80,14 +80,16 @@
 .under {
   position: absolute;
   inset: 0;
+  z-index: 0;
 }
 
 .secret {
   position: relative;
+  isolation: isolate;
   height: 100%;
   box-sizing: border-box;
   overflow: hidden;
-  background: linear-gradient(155deg, #e8f0fe 0%, #d2e3fc 100%);
+  background: radial-gradient(circle at 88% 12%, rgba(26, 115, 232, 0.16), transparent 56%), linear-gradient(155deg, #e8f0fe 0%, #d2e3fc 100%);
   color: #041e49;
   padding: 24px;
   display: flex;
@@ -96,29 +98,19 @@
   justify-content: center;
 }
 
-.secret::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 88% 12%, rgba(26, 115, 232, 0.16), transparent 56%);
-  pointer-events: none;
-}
-
 :global([data-mode="dark"]) .secret {
-  background: linear-gradient(155deg, #102a56 0%, #17253e 100%);
+  background: radial-gradient(circle at 88% 12%, rgba(168, 199, 250, 0.14), transparent 56%), linear-gradient(155deg, #102a56 0%, #17253e 100%);
   color: #e3e9f8;
 }
 
 @media (prefers-color-scheme: dark) {
   :global([data-mode="system"]) .secret {
-    background: linear-gradient(155deg, #102a56 0%, #17253e 100%);
+    background: radial-gradient(circle at 88% 12%, rgba(168, 199, 250, 0.14), transparent 56%), linear-gradient(155deg, #102a56 0%, #17253e 100%);
     color: #e3e9f8;
   }
 }
 
 .contact {
-  position: relative;
-  z-index: 1;
   width: 244px;
   max-width: 100%;
   margin-left: auto;
@@ -337,6 +329,7 @@
 
 .sheet {
   position: relative;
+  z-index: 1;
   flex: 1;
   height: 100%;
   display: flex;
