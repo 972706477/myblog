@@ -61,7 +61,7 @@ export default function HomeView({projects = [], notes = [], author}) {
 
         <div className={s.introSlot}>
           <ProfilePeel className={s.introCard}>
-            <div className={s.introHead}>
+            <div className={s.introTop}>
               <div className={s.monogramRow}>
                 <QuietGlass>
                   <span className={s.monogram} aria-hidden="true">
@@ -76,26 +76,28 @@ export default function HomeView({projects = [], notes = [], author}) {
               <p className={s.bio}>{author.bio}</p>
             </div>
 
-            <div className={s.statGrid}>
-              <Link href="/projects" className={s.statTile}>
-                <strong>{projects.length}</strong>
-                <span>个作品</span>
-              </Link>
-              <Link href="/notes" className={s.statTile}>
-                <strong>{notes.length}</strong>
-                <span>篇笔记</span>
-              </Link>
-            </div>
+            <div className={s.introBottom}>
+              <div className={s.statGrid}>
+                <Link href="/projects" className={s.statTile}>
+                  <strong>{projects.length}</strong>
+                  <span>个作品</span>
+                </Link>
+                <Link href="/notes" className={s.statTile}>
+                  <strong>{notes.length}</strong>
+                  <span>篇笔记</span>
+                </Link>
+              </div>
 
-            <div className={s.introActions}>
-              <Link className="m3-btn-filled" href="/projects">
-                <AnimatedIcon name="文件夹" size={18} />
-                <span>探索作品</span>
-                <Arrow />
-              </Link>
-              <Link className="m3-btn-text" href="/about">
-                关于我
-              </Link>
+              <div className={s.introActions}>
+                <Link className="m3-btn-filled" href="/projects">
+                  <AnimatedIcon name="文件夹" size={18} />
+                  <span>探索作品</span>
+                  <Arrow />
+                </Link>
+                <Link className="m3-btn-text" href="/about">
+                  关于我
+                </Link>
+              </div>
             </div>
           </ProfilePeel>
         </div>
