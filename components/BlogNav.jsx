@@ -1,26 +1,36 @@
 'use client'
 
 import {useEffect, useState} from 'react'
+import Link from 'next/link'
 import {usePathname} from 'next/navigation'
-import {HStack} from '@astryxdesign/core/HStack'
-import {Icon} from '@astryxdesign/core/Icon'
-import {IconButton} from '@astryxdesign/core/IconButton'
-import {Selector} from '@astryxdesign/core/Selector'
-import {Switch} from '@astryxdesign/core/Switch'
-import {TopNav, TopNavHeading, TopNavItem} from '@astryxdesign/core/TopNav'
 import {useSiteTheme} from '@/app/providers'
-import {themes} from '@/themes.js'
 import SearchPalette from './SearchPalette.jsx'
 import AnimatedIcon from './AnimatedIcon'
+import s from './BlogNav.module.css'
 
-// 顶部导航栏：博客名 + 菜单 + 搜索按钮 + 主题切换 + 暗色模式开关
+function SunIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+    </svg>
+  )
+}
+
+function MoonIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+  )
+}
+
+// 顶部 M3 应用栏：品牌 + 胶囊导航 + 搜索框 + 暗色模式切换
 export default function BlogNav() {
   const pathname = usePathname()
-  const {themeName, changeTheme, mode, changeMode} = useSiteTheme()
+  const {mode, changeMode} = useSiteTheme()
   const [searchOpen, setSearchOpen] = useState(false)
 
-  // 菜单项：isSelected 让当前所在分区高亮
-  // 注意：后台入口不放在导航里，直接访问 /admin 进入
   const menuItems = [
     {label: '首页', href: '/', match: (p) => p === '/'},
     {label: '作品', href: '/projects', match: (p) => p.startsWith('/projects')},
@@ -28,7 +38,6 @@ export default function BlogNav() {
     {label: '关于', href: '/about', match: (p) => p === '/about'},
   ]
 
-  // 监听 Ctrl/⌘ + K 快捷键打开搜索面板
   useEffect(() => {
     const onKeyDown = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -40,48 +49,62 @@ export default function BlogNav() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  const isDark = mode === 'dark'
+  const toggleMode = () => changeMode(isDark ? 'light' : 'dark')
+
   return (
     <>
-      <TopNav
-        label="主导航"
-        heading={<TopNavHeading heading="我的博客" headingHref="/" />}
-        startContent={
-          <>
-            {menuItems.map((item) => (
-              <TopNavItem
-                key={item.href}
-                label={item.label}
-                href={item.href}
-                isSelected={item.match(pathname)}
-              />
-            ))}
-          </>
-        }
-        endContent={
-          <HStack gap={3} vAlign="center" wrap="wrap">
-            <IconButton
-              label="搜索"
-              icon={<AnimatedIcon name="搜索" size={24} />}
-              variant="ghost"
-              tooltip="搜索项目和笔记（Ctrl/⌘ + K）"
+      <header className={s.header}>
+        <div className={`m3-container ${s.inner}`}>
+          <div className={s.left}>
+            <Link href="/" className={s.brand} aria-label="我的博客首页">
+              <span className={s.brandDot} aria-hidden="true">A</span>
+              <span className={s.brandText}>我的博客</span>
+            </Link>
+
+            <nav className={s.nav} aria-label="主导航">
+              {menuItems.map((item) => {
+                const active = item.match(pathname)
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={s.navItem}
+                    aria-current={active ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              })}
+            </nav>
+          </div>
+
+          <div className={s.actions}>
+            <button
+              type="button"
+              className={s.searchBtn}
               onClick={() => setSearchOpen(true)}
-            />
-            <Selector
-              label="主题"
-              isLabelHidden
-              variant="ghost"
-              value={themeName}
-              onChange={changeTheme}
-              options={themes.map((t) => ({value: t.name, label: t.label}))}
-            />
-            <Switch
-              label="暗色模式"
-              value={mode === 'dark'}
-              onChange={(value) => changeMode(value ? 'dark' : 'light')}
-            />
-          </HStack>
-        }
-      />
+              aria-label="搜索项目和笔记（Ctrl+K）"
+              title="搜索项目和笔记（Ctrl/⌘ + K）"
+            >
+              <AnimatedIcon name="搜索" size={18} />
+              <span className={s.searchLabel}>搜索</span>
+              <kbd className={s.kbd}>Ctrl K</kbd>
+            </button>
+
+            <button
+              type="button"
+              className={s.modeBtn}
+              onClick={toggleMode}
+              aria-label={isDark ? '切换到浅色模式' : '切换到暗色模式'}
+              title={isDark ? '切换到浅色模式' : '切换到暗色模式'}
+            >
+              {isDark ? <SunIcon /> : <MoonIcon />}
+            </button>
+          </div>
+        </div>
+      </header>
+
       <SearchPalette isOpen={searchOpen} onOpenChange={setSearchOpen} />
     </>
   )

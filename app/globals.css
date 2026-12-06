@@ -28,3 +28,5 @@
 body {
   font-family: var(--font-family-body);
 }
+
+@import './m3.css';

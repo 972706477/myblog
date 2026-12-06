@@ -1,49 +1,52 @@
+import Link from 'next/link'
 import {QuietGlass} from './QuietEffects'
 import AnimatedIcon from './AnimatedIcon'
-import {Badge} from '@astryxdesign/core/Badge'
-import {ClickableCard} from '@astryxdesign/core/ClickableCard'
-import {HStack} from '@astryxdesign/core/HStack'
-import {Heading} from '@astryxdesign/core/Heading'
-import {Icon} from '@astryxdesign/core/Icon'
-import {Stack} from '@astryxdesign/core/Stack'
-import {Text} from '@astryxdesign/core/Text'
+import s from './ProjectsView.module.css'
 
-// 状态 → 徽章颜色
+// 状态 → 徽章颜色（保留给 ProjectDetail 使用）
 export const statusVariant = {
   进行中: 'info',
   已完成: 'success',
   已归档: 'neutral',
 }
 
-// 项目卡片：图标 + 名称 + 一句话 + 年份/状态 + 技术栈
+const statusBadgeClass = {
+  进行中: 'm3-badge m3-badge-primary',
+  已完成: 'm3-badge m3-badge-tertiary',
+  已归档: 'm3-badge',
+}
+
+// M3 项目卡片：封面 + 图标/名称 + 摘要 + 年份/状态 + 技术栈标签
 export default function ProjectCard({project}) {
   return (
-    <ClickableCard
+    <Link
       href={`/projects/${project.slug}`}
-      label={`查看项目：${project.name}`}
-      elevation="low"
+      aria-label={`查看项目：${project.name}`}
+      className={s.card}
     >
-      <Stack gap={3}>
-        {project.coverUrl && <QuietGlass><img src={project.coverUrl} alt="" loading="lazy" style={{width: '100%', aspectRatio: '16 / 9', maxHeight: 280, objectFit: 'cover', borderRadius: 12, marginBottom: 12}} /></QuietGlass>}
-        <HStack gap={3} vAlign="center">
-          <AnimatedIcon name="文件夹" size={32} />
-          <Heading level={3}>{project.name}</Heading>
-        </HStack>
-        <Text type="supporting" maxLines={2}>
-          {project.tagline}
-        </Text>
-        <HStack gap={3} vAlign="center" wrap="wrap">
-          <Text type="supporting" hasTabularNumbers>
-            {project.year}
-          </Text>
-          <Badge variant={statusVariant[project.status]} label={project.status} />
-        </HStack>
-        <HStack gap={1} wrap="wrap">
-          {project.stack.map((tech) => (
-            <Badge key={tech} variant="blue" label={tech} />
-          ))}
-        </HStack>
-      </Stack>
-    </ClickableCard>
+      <div>
+        {project.coverUrl && (
+          <QuietGlass>
+            <img src={project.coverUrl} alt="" loading="lazy" className={s.cover} />
+          </QuietGlass>
+        )}
+        <div className={s.cardHead}>
+          <AnimatedIcon name="文件夹" size={24} />
+          <h3>{project.name}</h3>
+        </div>
+        <p className={s.tagline}>{project.tagline}</p>
+        <div className={s.metaRow}>
+          <span>{project.year}</span>
+          <span className={statusBadgeClass[project.status] ?? 'm3-badge'}>{project.status}</span>
+        </div>
+      </div>
+      <div className={s.stackRow}>
+        {(project.stack ?? []).map((tech) => (
+          <span key={tech} className="m3-badge m3-badge-secondary">
+            {tech}
+          </span>
+        ))}
+      </div>
+    </Link>
   )
 }

@@ -1,24 +1,22 @@
 import Link from 'next/link'
-import {Card} from '@astryxdesign/core/Card'
-import {Heading} from '@astryxdesign/core/Heading'
-import {Stack} from '@astryxdesign/core/Stack'
-import {Text} from '@astryxdesign/core/Text'
+import s from './DetailView.module.css'
 
 export default function ContentRecommendations({items}) {
   if (!items.length) return null
   return (
-    <section aria-label="相关推荐">
-      <Card padding={5}>
-        <Stack gap={3}>
-          <Heading level={2}>相关推荐</Heading>
-          {items.map(item => (
-            <Stack key={item.href} gap={1}>
-              <Text type="supporting">{item.kind}{item.matched ? '' : ' · 更多内容'}</Text>
-              <Link href={item.href}>{item.title}</Link>
-            </Stack>
-          ))}
-        </Stack>
-      </Card>
+    <section className={s.recSection} aria-label="相关推荐">
+      <h2 className={s.recHeading}>相关推荐</h2>
+      <div className="m3-grid">
+        {items.map((item) => (
+          <Link key={item.href} href={item.href} className={s.recCard}>
+            <span className={s.recKind}>
+              {item.kind}
+              {item.matched ? '' : ' · 更多内容'}
+            </span>
+            <span className={s.recTitle}>{item.title}</span>
+          </Link>
+        ))}
+      </div>
     </section>
   )
 }

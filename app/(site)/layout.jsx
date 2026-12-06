@@ -1,21 +1,18 @@
 'use client'
 
-import {AppShell} from '@astryxdesign/core/AppShell'
-import {Stack, StackItem} from '@astryxdesign/core/Stack'
+import {useSiteTheme} from '@/app/providers'
 import BlogNav from '@/components/BlogNav'
 import Footer from '@/components/Footer'
-import {usePathname} from 'next/navigation'
 
-// 公共站点外壳：顶部导航 + 内容 + 页脚
-// Stack 撑满高度，让内容区生长、页脚贴在屏幕底部
+// 公共站点外壳：M3 顶部应用栏 + 12 列栅格内容区 + 页脚
 export default function SiteLayout({children}) {
-  const pathname = usePathname()
+  const {mode} = useSiteTheme()
+
   return (
-    <AppShell height="auto" contentPadding={pathname === '/' ? 0 : 4} topNav={<BlogNav />}>
-      <Stack height="100%" minHeight="calc(100dvh - 4rem)" gap={0}>
-        <StackItem size="fill">{children}</StackItem>
-        <Footer />
-      </Stack>
-    </AppShell>
+    <div className="m3-site" data-mode={mode}>
+      <BlogNav />
+      <main className="m3-main">{children}</main>
+      <Footer />
+    </div>
   )
 }

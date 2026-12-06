@@ -1,21 +1,19 @@
-import {Divider} from '@astryxdesign/core/Divider'
-import {HStack} from '@astryxdesign/core/HStack'
-import {Link} from '@astryxdesign/core/Link'
-import {Stack} from '@astryxdesign/core/Stack'
-import {Text} from '@astryxdesign/core/Text'
+import Link from 'next/link'
+import s from './Footer.module.css'
 
-// 页脚：每个页面底部都会显示
+// 页脚：与 12 列栅格对齐的 M3 底部通栏
 export default function Footer() {
   return (
-    <Stack gap={4} paddingBlock={6}>
-      <Divider />
-      <HStack justify="between" wrap="wrap" gap={3} vAlign="center">
-        <Text type="supporting">© 2026 我的博客 · 作品 + 笔记 · 使用 Vite + React + Astryx 构建</Text>
-        {/* 外部链接不走前端路由，用 as="a" 渲染成普通链接，新标签页打开 */}
-        <Link as="a" href="https://github.com/meta/astryx" isExternalLink isStandalone>
-          Astryx on GitHub
-        </Link>
-      </HStack>
-    </Stack>
+    <footer className={s.footer}>
+      <div className={`m3-container ${s.inner}`}>
+        <p className={s.copy}>© 2026 我的博客 · 作品 + 笔记 · 基于 Next.js + React 构建</p>
+        <nav className={s.links} aria-label="页脚导航">
+          <Link href="/" className={s.link}>首页</Link>
+          <Link href="/projects" className={s.link}>作品</Link>
+          <Link href="/notes" className={s.link}>笔记</Link>
+          <Link href="/about" className={s.link}>关于</Link>
+        </nav>
+      </div>
+    </footer>
   )
 }

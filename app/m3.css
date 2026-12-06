@@ -1,0 +1,364 @@
+/*
+ * Material Design 3 (Google Blue #1A73E8) + 12-Column Responsive Grid System
+ * Scoped under .m3-site so /admin keeps its original Astryx styling.
+ */
+
+.m3-site {
+  /* Light Theme Tokens */
+  --md-primary: #1a73e8;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d3e3fd;
+  --md-on-primary-container: #041e49;
+
+  --md-secondary: #4a5c78;
+  --md-secondary-container: #d7e3f7;
+  --md-on-secondary-container: #0b1c36;
+
+  --md-tertiary: #146c2e;
+  --md-tertiary-container: #c4eed0;
+  --md-on-tertiary-container: #072711;
+
+  --md-surface: #f8fafd;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f0f4f9;
+  --md-surface-container: #e9eef6;
+  --md-surface-container-high: #dde3ea;
+  --md-surface-backdrop: rgba(248, 250, 253, 0.88);
+
+  --md-on-surface: #1f1f1f;
+  --md-on-surface-variant: #444746;
+  --md-outline: #747775;
+  --md-outline-variant: #c4c7c5;
+
+  --md-state-hover: rgba(26, 115, 232, 0.08);
+  --md-state-focus: rgba(26, 115, 232, 0.12);
+
+  --md-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px 1px rgba(0, 0, 0, 0.04);
+  --md-shadow-2: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 6px 2px rgba(0, 0, 0, 0.06);
+
+  /* Typography, Shape & Motion */
+  --md-font-sans: "Google Sans", "Roboto", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --md-font-mono: "JetBrains Mono", "Roboto Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --md-shape-sm: 8px;
+  --md-shape-md: 12px;
+  --md-shape-lg: 16px;
+  --md-shape-xl: 28px;
+  --md-shape-full: 9999px;
+
+  --md-motion: cubic-bezier(0.2, 0, 0, 1);
+
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--md-surface);
+  color: var(--md-on-surface);
+  font-family: var(--md-font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.m3-site[data-mode="dark"] {
+  --md-primary: #a8c7fa;
+  --md-on-primary: #062e6f;
+  --md-primary-container: #0842a0;
+  --md-on-primary-container: #d3e3fd;
+
+  --md-secondary: #b8c8e2;
+  --md-secondary-container: #33455f;
+  --md-on-secondary-container: #d7e3f7;
+
+  --md-tertiary: #6dd58c;
+  --md-tertiary-container: #0f5223;
+  --md-on-tertiary-container: #c4eed0;
+
+  --md-surface: #111318;
+  --md-surface-container-lowest: #0c0e13;
+  --md-surface-container-low: #191c22;
+  --md-surface-container: #1e2229;
+  --md-surface-container-high: #282c34;
+  --md-surface-backdrop: rgba(17, 19, 24, 0.88);
+
+  --md-on-surface: #e3e2e6;
+  --md-on-surface-variant: #c4c7c5;
+  --md-outline: #8e918f;
+  --md-outline-variant: #444746;
+
+  --md-state-hover: rgba(168, 199, 250, 0.08);
+  --md-state-focus: rgba(168, 199, 250, 0.14);
+
+  --md-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.32);
+  --md-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.42);
+}
+
+@media (prefers-color-scheme: dark) {
+  .m3-site[data-mode="system"] {
+    --md-primary: #a8c7fa;
+    --md-on-primary: #062e6f;
+    --md-primary-container: #0842a0;
+    --md-on-primary-container: #d3e3fd;
+
+    --md-secondary: #b8c8e2;
+    --md-secondary-container: #33455f;
+    --md-on-secondary-container: #d7e3f7;
+
+    --md-tertiary: #6dd58c;
+    --md-tertiary-container: #0f5223;
+    --md-on-tertiary-container: #c4eed0;
+
+    --md-surface: #111318;
+    --md-surface-container-lowest: #0c0e13;
+    --md-surface-container-low: #191c22;
+    --md-surface-container: #1e2229;
+    --md-surface-container-high: #282c34;
+    --md-surface-backdrop: rgba(17, 19, 24, 0.88);
+
+    --md-on-surface: #e3e2e6;
+    --md-on-surface-variant: #c4c7c5;
+    --md-outline: #8e918f;
+    --md-outline-variant: #444746;
+
+    --md-state-hover: rgba(168, 199, 250, 0.08);
+    --md-state-focus: rgba(168, 199, 250, 0.14);
+
+    --md-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.32);
+    --md-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.42);
+  }
+}
+
+.m3-site a:focus-visible,
+.m3-site button:focus-visible,
+.m3-site [tabindex]:focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.m3-site ::selection {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.m3-main {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+/* 12-Column Responsive Grid System (12 -> 8 -> 4 columns, 8dp baseline) */
+.m3-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  box-sizing: border-box;
+}
+
+.m3-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1023px) {
+  .m3-container {
+    padding-inline: 24px;
+  }
+
+  .m3-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 599px) {
+  .m3-container {
+    padding-inline: 16px;
+  }
+
+  .m3-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* M3 Buttons */
+.m3-btn-filled,
+.m3-btn-tonal,
+.m3-btn-outlined,
+.m3-btn-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: var(--md-shape-full);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 180ms var(--md-motion), box-shadow 180ms var(--md-motion), border-color 180ms var(--md-motion), transform 180ms var(--md-motion);
+  white-space: nowrap;
+}
+
+.m3-btn-filled {
+  background-color: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.m3-btn-filled:hover {
+  box-shadow: var(--md-shadow-1);
+  filter: brightness(0.95);
+}
+
+.m3-btn-tonal {
+  background-color: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.m3-btn-tonal:hover {
+  box-shadow: var(--md-shadow-1);
+  filter: brightness(0.96);
+}
+
+.m3-btn-outlined {
+  background-color: transparent;
+  color: var(--md-primary);
+  border-color: var(--md-outline-variant);
+}
+
+.m3-btn-outlined:hover {
+  background-color: var(--md-state-hover);
+  border-color: var(--md-primary);
+}
+
+.m3-btn-text {
+  padding: 0 12px;
+  background-color: transparent;
+  color: var(--md-primary);
+}
+
+.m3-btn-text:hover {
+  background-color: var(--md-state-hover);
+}
+
+/* M3 Filter Chips */
+.m3-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: var(--md-shape-sm);
+  border: 1px solid var(--md-outline-variant);
+  background-color: var(--md-surface-container-lowest);
+  color: var(--md-on-surface-variant);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms var(--md-motion), border-color 180ms var(--md-motion), color 180ms var(--md-motion);
+}
+
+.m3-chip:hover {
+  background-color: var(--md-state-hover);
+}
+
+.m3-chip[aria-pressed="true"] {
+  background-color: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-color: transparent;
+  padding-inline: 12px 14px;
+}
+
+/* M3 Tonal Badges / Tags */
+.m3-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--md-shape-sm);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  background-color: var(--md-surface-container);
+  color: var(--md-on-surface-variant);
+}
+
+.m3-badge-primary {
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.m3-badge-secondary {
+  background-color: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.m3-badge-tertiary {
+  background-color: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+/* Page Header Block */
+.m3-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 40px 24px;
+}
+
+.m3-page-header h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--md-on-surface);
+}
+
+.m3-page-header p {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--md-on-surface-variant);
+}
+
+/* Empty State Surface */
+.m3-empty {
+  padding: 48px 24px;
+  border-radius: var(--md-shape-xl);
+  background-color: var(--md-surface-container-low);
+  border: 1px dashed var(--md-outline-variant);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.m3-empty h2,
+.m3-empty h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+}
+
+.m3-empty p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--md-on-surface-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m3-site *,
+  .m3-site *::before,
+  .m3-site *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

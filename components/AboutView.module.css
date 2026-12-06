@@ -1,0 +1,180 @@
+.page {
+  padding-block: 36px 56px;
+}
+
+.heroCard {
+  grid-column: 1 / -1;
+  padding: 36px;
+  border-radius: var(--md-shape-xl);
+  background-color: var(--md-surface-container-low);
+  border: 1px solid var(--md-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heroMain {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--md-shape-xl);
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.heroText h1 {
+  margin: 0 0 6px;
+  font-size: clamp(28px, 3.2vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--md-on-surface);
+}
+
+.heroText p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--md-on-surface-variant);
+  max-width: 64ch;
+}
+
+.statsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.particlesFrame {
+  grid-column: 1 / -1;
+  border-radius: var(--md-shape-xl);
+  overflow: hidden;
+  border: 1px solid var(--md-outline-variant);
+  background-color: var(--md-surface-container-lowest);
+}
+
+.bentoHalf {
+  grid-column: span 6;
+  padding: 28px;
+  border-radius: var(--md-shape-xl);
+  background-color: var(--md-surface-container-low);
+  border: 1px solid var(--md-outline-variant);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bentoHalf h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+}
+
+.bentoHalf p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--md-on-surface-variant);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kvList {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kvRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--md-outline-variant);
+  font-size: 14px;
+}
+
+.kvRow:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.kvRow dt {
+  color: var(--md-on-surface-variant);
+  flex-shrink: 0;
+}
+
+.kvRow dd {
+  margin: 0;
+  color: var(--md-on-surface);
+  font-weight: 500;
+  text-align: right;
+}
+
+.contactCard {
+  grid-column: 1 / -1;
+  padding: 32px 36px;
+  border-radius: var(--md-shape-xl);
+  background-color: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.contactText h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.contactText p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  opacity: 0.9;
+}
+
+.contactActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 1023px) {
+  .bentoHalf {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 599px) {
+  .page {
+    padding-block: 24px 40px;
+  }
+
+  .heroCard,
+  .bentoHalf,
+  .contactCard {
+    padding: 22px 20px;
+    border-radius: var(--md-shape-lg);
+  }
+}
