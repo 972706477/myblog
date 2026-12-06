@@ -14,7 +14,7 @@ import {Markdown} from '@astryxdesign/core/Markdown'
 import {createMarkdownHeadingLinks} from '@astryxdesign/core/Markdown/plugins'
 import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList'
 import {Outline, useOutlineFromMarkdown} from '@astryxdesign/core/Outline'
-import {ProgressBar} from '@astryxdesign/core/ProgressBar'
+import ReadingProgress from './ReadingProgress'
 import {Stack, StackItem} from '@astryxdesign/core/Stack'
 import {Text} from '@astryxdesign/core/Text'
 import {useMediaQuery} from '@astryxdesign/core/hooks'
@@ -48,7 +48,7 @@ export default function ProjectDetail({project, newer, older, recommendations}) 
 
   return (
     <Stack gap={6} paddingBlock={6} maxWidth={1200} style={{marginInline: 'auto'}}>
-      <ProgressBar value={progress} max={100} label="阅读进度" isLabelHidden />
+      <ReadingProgress value={progress} />
 
       {/* 标题区 */}
       <Stack gap={4}>
