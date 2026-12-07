@@ -10,14 +10,6 @@ function PhoneIcon() {
   )
 }
 
-function PeelCornerIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 17 17 7M7 7h10v10" />
-    </svg>
-  )
-}
-
 export default function ProfilePeel({children, className}) {
   const [Peel, setPeel] = useState(null)
   const [open, setOpen] = useState(false)
@@ -85,18 +77,6 @@ export default function ProfilePeel({children, className}) {
   const front = (
     <div className={styles.front}>
       <div className={styles.frontBody}>{children}</div>
-      <div className={styles.peelCue}>
-        <button
-          type="button"
-          className={styles.cueButton}
-          onClick={() => setOpen(true)}
-          aria-label="查看隐藏联系卡"
-        >
-          <span>查看联系卡</span>
-          <PeelCornerIcon />
-        </button>
-        <span className={styles.cueHint}>悬停右侧揭开 →</span>
-      </div>
     </div>
   )
 
