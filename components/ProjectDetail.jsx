@@ -11,7 +11,7 @@ import s from './DetailView.module.css'
 
 function ChevronLeft() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="15 18 9 12 15 6" />
     </svg>
   )
@@ -19,19 +19,13 @@ function ChevronLeft() {
 
 function ChevronRight() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="9 18 15 12 9 6" />
     </svg>
   )
 }
 
-const statusBadgeClass = {
-  进行中: 'm3-badge m3-badge-primary',
-  已完成: 'm3-badge m3-badge-tertiary',
-  已归档: 'm3-badge',
-}
-
-// 项目详情视图：M3 12 列栅格（8 列正文 + 4 列粘性信息与目录栏）
+// 项目详情视图：12 列编辑阅读栅格（8 列白纸正文 + 4 列粘性信息与目录栏）
 export default function ProjectDetail({project, newer, older, recommendations}) {
   const headingPlugins = useMemo(() => [createMarkdownHeadingLinks()], [])
   const tocItems = useOutlineFromMarkdown(project.content, {plugins: headingPlugins})
@@ -62,15 +56,12 @@ export default function ProjectDetail({project, newer, older, recommendations}) 
         <h1 className={s.title}>{project.name}</h1>
         {project.tagline && <p className={s.subtitle}>{project.tagline}</p>}
         <div className={s.metaRow}>
-          <span className={statusBadgeClass[project.status] ?? 'm3-badge'}>{project.status}</span>
-          <span>{project.year}</span>
+          <span>{project.year} · {project.status}</span>
         </div>
         {(project.stack ?? []).length > 0 && (
           <div className={s.tagsRow}>
             {project.stack.map((tech) => (
-              <span key={tech} className="m3-badge m3-badge-secondary">
-                {tech}
-              </span>
+              <span key={tech}>#{tech}</span>
             ))}
           </div>
         )}
@@ -137,7 +128,7 @@ export default function ProjectDetail({project, newer, older, recommendations}) 
       {(older || newer) && (
         <nav className="m3-grid" aria-label="项目上下篇导航">
           {older && (
-            <Link href={`/projects/${older.slug}`} className={s.pagerCard}>
+            <Link href={`/projects/${older.slug}`} className={s.pagerLink}>
               <span className={s.pagerLabel}>
                 <ChevronLeft />
                 <span>更早的项目</span>
@@ -146,7 +137,7 @@ export default function ProjectDetail({project, newer, older, recommendations}) 
             </Link>
           )}
           {newer && (
-            <Link href={`/projects/${newer.slug}`} className={`${s.pagerCard} ${s.pagerRight}`}>
+            <Link href={`/projects/${newer.slug}`} className={`${s.pagerLink} ${s.pagerRight}`}>
               <span className={s.pagerLabel}>
                 <span>更新的项目</span>
                 <ChevronRight />

@@ -8,7 +8,7 @@ export default function ContentRecommendations({items}) {
       <h2 className={s.recHeading}>相关推荐</h2>
       <div className="m3-grid">
         {items.map((item) => (
-          <Link key={item.href} href={item.href} className={s.recCard}>
+          <Link key={item.href} href={item.href} className={s.recItem}>
             <span className={s.recKind}>
               {item.kind}
               {item.matched ? '' : ' · 更多内容'}

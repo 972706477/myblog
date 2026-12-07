@@ -10,7 +10,7 @@ import s from './BlogNav.module.css'
 
 function SunIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
     </svg>
@@ -19,13 +19,13 @@ function SunIcon() {
 
 function MoonIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
     </svg>
   )
 }
 
-// 顶部 M3 应用栏：品牌 + 胶囊导航 + 搜索框 + 暗色模式切换
+// 顶部编辑式导航栏：衬线字标 + 底线导航 + 搜索框 + 明暗切换
 export default function BlogNav() {
   const pathname = usePathname()
   const {mode, changeMode} = useSiteTheme()
@@ -58,8 +58,8 @@ export default function BlogNav() {
         <div className={`m3-container ${s.inner}`}>
           <div className={s.left}>
             <Link href="/" className={s.brand} aria-label="我的博客首页">
-              <span className={s.brandDot} aria-hidden="true">A</span>
-              <span className={s.brandText}>我的博客</span>
+              <span>我的博客</span>
+              <span className={s.brandMark} aria-hidden="true" />
             </Link>
 
             <nav className={s.nav} aria-label="主导航">

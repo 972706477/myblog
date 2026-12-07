@@ -4,15 +4,7 @@ import {useState} from 'react'
 import ProjectCard from './ProjectCard.jsx'
 import s from './ProjectsView.module.css'
 
-function CheckIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  )
-}
-
-// 作品列表视图：M3 Filter Chips + 12 列栅格卡片
+// 作品列表视图：编排式底线筛选 + 12 列双栏陈列
 export default function ProjectsView({projects}) {
   const [activeTag, setActiveTag] = useState('全部')
   const allTags = [...new Set(projects.flatMap((p) => p.stack ?? []))]
@@ -37,8 +29,7 @@ export default function ProjectsView({projects}) {
                 aria-pressed={active}
                 onClick={() => setActiveTag(tag)}
               >
-                {active && <CheckIcon />}
-                <span>{tag}</span>
+                {tag}
               </button>
             )
           })}

@@ -3,10 +3,10 @@
   top: 0;
   z-index: 40;
   height: 64px;
-  background-color: var(--md-surface-backdrop);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--md-outline-variant);
+  background-color: var(--ed-backdrop);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--ed-rule);
 }
 
 .inner {
@@ -20,63 +20,70 @@
 .left {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
   min-width: 0;
 }
 
 .brand {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  align-items: baseline;
+  gap: 6px;
   text-decoration: none;
-  color: var(--md-on-surface);
-  font-size: 18px;
+  color: var(--ed-ink);
+  font-family: var(--ed-font-serif);
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.015em;
   flex-shrink: 0;
 }
 
-.brandDot {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--md-shape-sm);
-  background: var(--md-primary);
-  color: var(--md-on-primary);
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  font-weight: 700;
+.brandMark {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--ed-accent);
+  display: inline-block;
+  transform: translateY(-2px);
 }
 
 .nav {
   display: flex;
   align-items: center;
   gap: 4px;
+  height: 100%;
 }
 
 .navItem {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 0 16px;
-  border-radius: var(--md-shape-full);
+  height: 64px;
+  padding: 0 12px;
   text-decoration: none;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--md-on-surface-variant);
-  transition: background-color 180ms var(--md-motion), color 180ms var(--md-motion);
+  font-weight: 400;
+  color: var(--ed-ink-muted);
+  transition: color 200ms var(--ed-ease);
   white-space: nowrap;
 }
 
 .navItem:hover {
-  background-color: var(--md-state-hover);
-  color: var(--md-on-surface);
+  color: var(--ed-ink);
 }
 
 .navItem[aria-current="page"] {
-  background-color: var(--md-secondary-container);
-  color: var(--md-on-secondary-container);
+  color: var(--ed-ink);
   font-weight: 600;
+}
+
+.navItem[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--ed-accent);
 }
 
 .actions {
@@ -90,66 +97,69 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: 40px;
+  height: 36px;
   padding: 0 14px;
-  border-radius: var(--md-shape-full);
-  border: 1px solid var(--md-outline-variant);
-  background-color: var(--md-surface-container-low);
-  color: var(--md-on-surface-variant);
+  border-radius: 9999px;
+  border: 0;
+  background-color: var(--ed-surface);
+  color: var(--ed-ink-secondary);
   font-family: inherit;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 400;
   cursor: pointer;
-  transition: background-color 180ms var(--md-motion), border-color 180ms var(--md-motion);
+  transition: background-color 200ms var(--ed-ease), color 200ms var(--ed-ease);
 }
 
 .searchBtn:hover {
-  background-color: var(--md-surface-container);
-  border-color: var(--md-outline);
-  color: var(--md-on-surface);
+  background-color: var(--ed-accent-soft);
+  color: var(--ed-accent-ink);
 }
 
 .kbd {
-  font-family: var(--md-font-mono);
+  font-family: var(--ed-font-mono);
   font-size: 11px;
   padding: 2px 6px;
-  border-radius: 6px;
-  background-color: var(--md-surface-container-lowest);
-  border: 1px solid var(--md-outline-variant);
-  color: var(--md-on-surface-variant);
+  border-radius: 5px;
+  background-color: var(--ed-bg);
+  color: var(--ed-ink-muted);
 }
 
 .modeBtn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--md-shape-full);
-  border: 1px solid transparent;
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  border: 0;
   background-color: transparent;
-  color: var(--md-on-surface-variant);
+  color: var(--ed-ink-secondary);
   cursor: pointer;
-  transition: background-color 180ms var(--md-motion), color 180ms var(--md-motion);
+  transition: background-color 200ms var(--ed-ease), color 200ms var(--ed-ease);
 }
 
 .modeBtn:hover {
-  background-color: var(--md-state-hover);
-  color: var(--md-on-surface);
+  background-color: var(--ed-surface);
+  color: var(--ed-ink);
 }
 
 @media (max-width: 720px) {
   .left {
-    gap: 12px;
+    gap: 14px;
   }
 
-  .brandText {
-    display: none;
+  .brand {
+    font-size: 17px;
   }
 
   .navItem {
-    padding: 0 12px;
+    padding: 0 8px;
     font-size: 13px;
+  }
+
+  .navItem[aria-current="page"]::after {
+    left: 8px;
+    right: 8px;
   }
 
   .searchLabel,
@@ -158,7 +168,7 @@
   }
 
   .searchBtn {
-    width: 40px;
+    width: 36px;
     padding: 0;
     justify-content: center;
   }

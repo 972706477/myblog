@@ -11,7 +11,7 @@ import s from './DetailView.module.css'
 
 function ChevronLeft() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="15 18 9 12 15 6" />
     </svg>
   )
@@ -19,13 +19,13 @@ function ChevronLeft() {
 
 function ChevronRight() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="9 18 15 12 9 6" />
     </svg>
   )
 }
 
-// 笔记详情视图：M3 12 列栅格（8 列正文 + 4 列悬浮目录）
+// 笔记详情视图：12 列编辑阅读栅格（8 列白纸正文 + 4 列粘性目录）
 export default function NoteDetail({note, newer, older, recommendations}) {
   const headingPlugins = useMemo(() => [createMarkdownHeadingLinks()], [])
   const tocItems = useOutlineFromMarkdown(note.content, {plugins: headingPlugins})
@@ -55,21 +55,21 @@ export default function NoteDetail({note, newer, older, recommendations}) {
         </Link>
         <h1 className={s.title}>{note.title}</h1>
         <div className={s.metaRow}>
-          <span className={s.authorChip}>
+          <span className={s.authorSpan}>
             <span className={s.avatarDot} aria-hidden="true">
               {Array.from(author.name || 'A')[0]}
             </span>
             <span>{author.name}</span>
           </span>
+          <span>·</span>
           <time dateTime={note.date}>{String(note.date ?? '').slice(0, 10)}</time>
-          <span className="m3-badge">{note.readingTime} 分钟读完</span>
+          <span>·</span>
+          <span>{note.readingTime} 分钟读完</span>
         </div>
         {(note.tags ?? []).length > 0 && (
           <div className={s.tagsRow}>
             {note.tags.map((tag) => (
-              <span key={tag} className="m3-badge m3-badge-secondary">
-                {tag}
-              </span>
+              <span key={tag}>#{tag}</span>
             ))}
           </div>
         )}
@@ -115,7 +115,7 @@ export default function NoteDetail({note, newer, older, recommendations}) {
       {(older || newer) && (
         <nav className="m3-grid" aria-label="笔记上下篇导航">
           {older && (
-            <Link href={`/notes/${older.slug}`} className={s.pagerCard}>
+            <Link href={`/notes/${older.slug}`} className={s.pagerLink}>
               <span className={s.pagerLabel}>
                 <ChevronLeft />
                 <span>更早一篇</span>
@@ -124,7 +124,7 @@ export default function NoteDetail({note, newer, older, recommendations}) {
             </Link>
           )}
           {newer && (
-            <Link href={`/notes/${newer.slug}`} className={`${s.pagerCard} ${s.pagerRight}`}>
+            <Link href={`/notes/${newer.slug}`} className={`${s.pagerLink} ${s.pagerRight}`}>
               <span className={s.pagerLabel}>
                 <span>更新一篇</span>
                 <ChevronRight />

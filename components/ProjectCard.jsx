@@ -3,20 +3,22 @@ import {QuietGlass} from './QuietEffects'
 import AnimatedIcon from './AnimatedIcon'
 import s from './ProjectsView.module.css'
 
-// 状态 → 徽章颜色（保留给 ProjectDetail 使用）
+// 保留兼容导出
 export const statusVariant = {
   进行中: 'info',
   已完成: 'success',
   已归档: 'neutral',
 }
 
-const statusBadgeClass = {
-  进行中: 'm3-badge m3-badge-primary',
-  已完成: 'm3-badge m3-badge-tertiary',
-  已归档: 'm3-badge',
+function Arrow() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  )
 }
 
-// M3 项目卡片：封面 + 图标/名称 + 摘要 + 年份/状态 + 技术栈标签
+// 编排式无框项目展卡：封面 + 年份/状态纯文本 + 衬线标题 + 摘要 + 技术栈文本
 export default function ProjectCard({project}) {
   return (
     <Link
@@ -30,22 +32,18 @@ export default function ProjectCard({project}) {
             <img src={project.coverUrl} alt="" loading="lazy" className={s.cover} />
           </QuietGlass>
         )}
+        <div className={s.metaRow}>
+          {project.year} · {project.status}
+        </div>
         <div className={s.cardHead}>
-          <AnimatedIcon name="文件夹" size={24} />
-          <h3>{project.name}</h3>
+          <AnimatedIcon name="文件夹" size={22} />
+          <h2>{project.name}</h2>
         </div>
         <p className={s.tagline}>{project.tagline}</p>
-        <div className={s.metaRow}>
-          <span>{project.year}</span>
-          <span className={statusBadgeClass[project.status] ?? 'm3-badge'}>{project.status}</span>
-        </div>
       </div>
-      <div className={s.stackRow}>
-        {(project.stack ?? []).map((tech) => (
-          <span key={tech} className="m3-badge m3-badge-secondary">
-            {tech}
-          </span>
-        ))}
+      <div className={s.stackFoot}>
+        <span>{(project.stack ?? []).join(' · ')}</span>
+        <Arrow />
       </div>
     </Link>
   )

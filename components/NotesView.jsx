@@ -4,15 +4,7 @@ import {useState} from 'react'
 import NoteList from './NoteList.jsx'
 import s from './NotesView.module.css'
 
-function CheckIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  )
-}
-
-// 笔记列表视图：M3 Filter Chips + 分组列表面板
+// 笔记列表视图：编排式底线筛选 + 杂志细线目录
 export default function NotesView({notes}) {
   const [activeTag, setActiveTag] = useState('全部')
   const allTags = [...new Set(notes.flatMap((n) => n.tags ?? []))]
@@ -37,8 +29,7 @@ export default function NotesView({notes}) {
                 aria-pressed={active}
                 onClick={() => setActiveTag(tag)}
               >
-                {active && <CheckIcon />}
-                <span>{tag}</span>
+                {tag}
               </button>
             )
           })}

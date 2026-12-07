@@ -4,7 +4,7 @@ import Link from 'next/link'
 import {ProfileParticles} from './QuietEffects'
 import s from './AboutView.module.css'
 
-// 关于页视图：M3 12 列 Bento 布局（数据由服务端页面传入）
+// 关于页视图：编排杂志式 12 列双栏陈列（数据由服务端页面传入）
 export default function AboutView({projects, notes, author}) {
   const finished = projects.filter((p) => p.status === '已完成').length
   const building = projects.filter((p) => p.status === '进行中').length
@@ -13,7 +13,7 @@ export default function AboutView({projects, notes, author}) {
     <div className={`m3-container ${s.page}`}>
       <div className="m3-grid">
         {/* 个人介绍通栏（12 列） */}
-        <section className={s.heroCard} aria-labelledby="about-title">
+        <section className={s.heroBlock} aria-labelledby="about-title">
           <div className={s.heroMain}>
             <span className={s.avatar} aria-hidden="true">
               {Array.from(author.name || 'A')[0]}
@@ -23,11 +23,8 @@ export default function AboutView({projects, notes, author}) {
               <p>{author.bio}</p>
             </div>
           </div>
-          <div className={s.statsRow}>
-            <span className="m3-badge m3-badge-secondary">{author.role}</span>
-            <span className="m3-badge m3-badge-tertiary">已完成 {finished} 个项目</span>
-            <span className="m3-badge m3-badge-primary">进行中 {building} 个</span>
-            <span className="m3-badge">写下 {notes.length} 篇笔记</span>
+          <div className={s.statsLine}>
+            {author.role} · 已完成 {finished} 个项目 · 进行中 {building} 个 · 写下 {notes.length} 篇笔记
           </div>
         </section>
 
@@ -36,7 +33,7 @@ export default function AboutView({projects, notes, author}) {
           <ProfileParticles />
         </div>
 
-        {/* 两列 Bento：左 6 列在做什么，右 6 列常用技术 */}
+        {/* 两列：左 6 列在做什么，右 6 列常用技术 */}
         <section className={s.bentoHalf} aria-labelledby="doing-title">
           <h2 id="doing-title">我在做什么</h2>
           <p>
@@ -46,9 +43,7 @@ export default function AboutView({projects, notes, author}) {
           </p>
           <div className={s.chips}>
             {['小工具', '桌面应用', '命令行', '网页', 'React'].map((item) => (
-              <span key={item} className="m3-badge m3-badge-secondary">
-                {item}
-              </span>
+              <span key={item}>#{item}</span>
             ))}
           </div>
         </section>
@@ -61,8 +56,8 @@ export default function AboutView({projects, notes, author}) {
               <dd>React 19 + Next.js</dd>
             </div>
             <div className={s.kvRow}>
-              <dt>设计规范</dt>
-              <dd>Material Design 3 + 12 列响应式栅格</dd>
+              <dt>设计风格</dt>
+              <dd>编排杂志 · 温润纸白与深海青（oil-ui）</dd>
             </div>
             <div className={s.kvRow}>
               <dt>语言</dt>
@@ -79,7 +74,7 @@ export default function AboutView({projects, notes, author}) {
           </dl>
         </section>
 
-        {/* 联系我（12 列 Primary Container 卡片） */}
+        {/* 联系我（12 列深海青浅底卡片） */}
         <section className={s.contactCard} aria-labelledby="contact-title">
           <div className={s.contactText}>
             <h2 id="contact-title">联系我</h2>
@@ -89,7 +84,7 @@ export default function AboutView({projects, notes, author}) {
             <Link href="/projects" className="m3-btn-filled">
               浏览全部作品
             </Link>
-            <Link href="/notes" className="m3-btn-tonal">
+            <Link href="/notes" className="m3-btn-outlined">
               阅读技术笔记
             </Link>
           </div>
