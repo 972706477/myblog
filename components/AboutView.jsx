@@ -4,7 +4,7 @@ import Link from 'next/link'
 import {ProfileParticles} from './QuietEffects'
 import s from './AboutView.module.css'
 
-// 关于页视图：编排杂志式 12 列双栏陈列（数据由服务端页面传入）
+// 关于页视图：科技风 12 列栅格展示（数据由服务端页面传入）
 export default function AboutView({projects, notes, author}) {
   const finished = projects.filter((p) => p.status === '已完成').length
   const building = projects.filter((p) => p.status === '进行中').length
@@ -56,8 +56,8 @@ export default function AboutView({projects, notes, author}) {
               <dd>React 19 + Next.js</dd>
             </div>
             <div className={s.kvRow}>
-              <dt>设计风格</dt>
-              <dd>编排杂志 · 温润纸白与深海青（oil-ui）</dd>
+              <dt>视觉风格</dt>
+              <dd>科技风（Precision Tech · 12 列响应式栅格）</dd>
             </div>
             <div className={s.kvRow}>
               <dt>语言</dt>
@@ -74,7 +74,7 @@ export default function AboutView({projects, notes, author}) {
           </dl>
         </section>
 
-        {/* 联系我（12 列深海青浅底卡片） */}
+        {/* 联系我（12 列青蓝科技通栏） */}
         <section className={s.contactCard} aria-labelledby="contact-title">
           <div className={s.contactText}>
             <h2 id="contact-title">联系我</h2>
@@ -84,7 +84,7 @@ export default function AboutView({projects, notes, author}) {
             <Link href="/projects" className="m3-btn-filled">
               浏览全部作品
             </Link>
-            <Link href="/notes" className="m3-btn-outlined">
+            <Link href="/notes" className="m3-btn-text">
               阅读技术笔记
             </Link>
           </div>

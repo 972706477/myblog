@@ -25,7 +25,7 @@ function ChevronRight() {
   )
 }
 
-// 笔记详情视图：12 列编辑阅读栅格（8 列白纸正文 + 4 列粘性目录）
+// 笔记详情视图：12 列科技阅读栅格（8 列正文 + 4 列粘性目录）
 export default function NoteDetail({note, newer, older, recommendations}) {
   const headingPlugins = useMemo(() => [createMarkdownHeadingLinks()], [])
   const tocItems = useOutlineFromMarkdown(note.content, {plugins: headingPlugins})

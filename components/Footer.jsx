@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import s from './Footer.module.css'
 
-// 页脚：温润纸底结构细线 + 版权落款 + 站内导航
+// 页脚：细线结构分隔 + 版权落款 + 站内导航
 export default function Footer() {
   return (
     <footer className={s.footer}>

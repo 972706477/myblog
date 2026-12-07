@@ -3,7 +3,7 @@ import {QuietGlass} from './QuietEffects'
 import AnimatedIcon from './AnimatedIcon'
 import s from './NotesView.module.css'
 
-// 编排杂志式无框笔记索引：封面 | 日期 | 标题 + 摘要 | #标签
+// 科技风笔记索引面板：封面 | 日期 | 标题 + 摘要 | 标签
 export default function NoteList({list}) {
   return (
     <div className={s.listSurface}>

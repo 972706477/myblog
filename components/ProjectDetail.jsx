@@ -25,7 +25,7 @@ function ChevronRight() {
   )
 }
 
-// 项目详情视图：12 列编辑阅读栅格（8 列白纸正文 + 4 列粘性信息与目录栏）
+// 项目详情视图：12 列科技阅读栅格（8 列正文 + 4 列粘性信息与目录栏）
 export default function ProjectDetail({project, newer, older, recommendations}) {
   const headingPlugins = useMemo(() => [createMarkdownHeadingLinks()], [])
   const tocItems = useOutlineFromMarkdown(project.content, {plugins: headingPlugins})

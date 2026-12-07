@@ -41,9 +41,8 @@ export default function ProfilePeel({children, className}) {
   const secret = (
     <div className={styles.secret}>
       <div className={styles.contact}>
-        <div className={styles.secretHead}>
-          <span className={styles.secretBadge}>联系方式</span>
-          {open && (
+        {open && (
+          <div className={styles.secretHead}>
             <button
               type="button"
               className={styles.closeBtn}
@@ -52,8 +51,8 @@ export default function ProfilePeel({children, className}) {
             >
               返回介绍
             </button>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className={styles.secretIntro}>
           <h2>很高兴认识你</h2>

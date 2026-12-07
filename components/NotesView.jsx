@@ -4,7 +4,7 @@ import {useState} from 'react'
 import NoteList from './NoteList.jsx'
 import s from './NotesView.module.css'
 
-// 笔记列表视图：编排式底线筛选 + 杂志细线目录
+// 笔记列表视图：分段式标签选项卡 + 科技索引列表
 export default function NotesView({notes}) {
   const [activeTag, setActiveTag] = useState('全部')
   const allTags = [...new Set(notes.flatMap((n) => n.tags ?? []))]
@@ -18,15 +18,16 @@ export default function NotesView({notes}) {
       </header>
 
       <div className={s.toolbar}>
-        <div className={s.chips} role="group" aria-label="按标签筛选笔记">
+        <div className="m3-tabs" role="tablist" aria-label="按标签筛选笔记">
           {['全部', ...allTags].map((tag) => {
             const active = activeTag === tag
             return (
               <button
                 key={tag}
                 type="button"
-                className="m3-chip"
-                aria-pressed={active}
+                role="tab"
+                className="m3-tab"
+                aria-selected={active}
                 onClick={() => setActiveTag(tag)}
               >
                 {tag}

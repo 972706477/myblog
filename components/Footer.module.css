@@ -1,11 +1,11 @@
 .footer {
-  margin-top: 64px;
-  padding-bottom: 36px;
+  margin-top: 56px;
+  padding-bottom: 32px;
 }
 
 .inner {
-  border-top: 1px solid var(--ed-rule);
-  padding-top: 24px;
+  border-top: 1px solid var(--t-line);
+  padding-top: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -15,9 +15,9 @@
 
 .copy {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 400;
-  color: var(--ed-ink-muted);
+  color: var(--t-ink-muted);
 }
 
 .links {
@@ -29,14 +29,12 @@
 
 .link {
   text-decoration: none;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--ed-ink-secondary);
-  transition: color 200ms var(--ed-ease);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--t-ink-secondary);
+  transition: color 180ms var(--t-ease);
 }
 
 .link:hover {
-  color: var(--ed-accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--t-accent);
 }

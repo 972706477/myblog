@@ -4,7 +4,7 @@ import {useState} from 'react'
 import ProjectCard from './ProjectCard.jsx'
 import s from './ProjectsView.module.css'
 
-// 作品列表视图：编排式底线筛选 + 12 列双栏陈列
+// 作品列表视图：分段式技术栈选项卡 + 12 列科技面板网格
 export default function ProjectsView({projects}) {
   const [activeTag, setActiveTag] = useState('全部')
   const allTags = [...new Set(projects.flatMap((p) => p.stack ?? []))]
@@ -18,15 +18,16 @@ export default function ProjectsView({projects}) {
       </header>
 
       <div className={s.toolbar}>
-        <div className={s.chips} role="group" aria-label="按技术栈筛选项目">
+        <div className="m3-tabs" role="tablist" aria-label="按技术栈筛选项目">
           {['全部', ...allTags].map((tag) => {
             const active = activeTag === tag
             return (
               <button
                 key={tag}
                 type="button"
-                className="m3-chip"
-                aria-pressed={active}
+                role="tab"
+                className="m3-tab"
+                aria-selected={active}
                 onClick={() => setActiveTag(tag)}
               >
                 {tag}

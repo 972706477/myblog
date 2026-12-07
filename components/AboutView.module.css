@@ -5,70 +5,68 @@
 .heroBlock {
   grid-column: 1 / -1;
   padding-bottom: 28px;
-  border-bottom: 1px solid var(--ed-rule);
+  border-bottom: 1px solid var(--t-line);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .heroMain {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
 .avatar {
-  width: 68px;
-  height: 68px;
-  border-radius: 18px;
-  background-color: var(--ed-accent-soft);
-  color: var(--ed-accent-ink);
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background-color: var(--t-accent-soft);
+  border: 1px solid var(--t-line-strong);
+  color: var(--t-accent);
   display: grid;
   place-items: center;
-  font-family: var(--ed-font-serif);
-  font-size: 30px;
-  font-weight: 600;
+  font-size: 26px;
+  font-weight: 700;
   flex-shrink: 0;
 }
 
 .heroText h1 {
   margin: 0 0 6px;
-  font-family: var(--ed-font-serif);
   font-size: clamp(32px, 3.6vw, 44px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--ed-ink);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--t-ink);
 }
 
 .heroText p {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--text-body);
   font-weight: 400;
-  line-height: 1.7;
-  color: var(--ed-ink-secondary);
+  line-height: 1.65;
+  color: var(--t-ink-secondary);
   max-width: 64ch;
 }
 
 .statsLine {
-  font-size: 14px;
+  font-size: var(--text-sm);
   font-weight: 400;
-  color: var(--ed-ink-muted);
+  color: var(--t-ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .particlesFrame {
   grid-column: 1 / -1;
-  border-radius: 20px;
   overflow: hidden;
-  background-color: var(--ed-surface-elevated);
 }
 
 .bentoHalf {
   grid-column: span 6;
-  padding: 28px;
-  border-radius: 20px;
-  background-color: var(--ed-surface);
+  padding: 26px;
+  border-radius: 14px;
+  background-color: var(--t-surface);
+  border: 1px solid var(--t-line);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -76,27 +74,26 @@
 
 .bentoHalf h2 {
   margin: 0;
-  font-family: var(--ed-font-serif);
-  font-size: 22px;
+  font-size: var(--text-heading);
   font-weight: 600;
-  color: var(--ed-ink);
+  color: var(--t-ink);
 }
 
 .bentoHalf p {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-body);
   font-weight: 400;
-  line-height: 1.75;
-  color: var(--ed-ink-secondary);
+  line-height: 1.65;
+  color: var(--t-ink-secondary);
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 14px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 400;
-  color: var(--ed-accent);
+  color: var(--t-accent);
 }
 
 .kvList {
@@ -112,8 +109,8 @@
   align-items: baseline;
   gap: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--ed-rule);
-  font-size: 14px;
+  border-bottom: 1px solid var(--t-line);
+  font-size: var(--text-sm);
   font-weight: 400;
 }
 
@@ -123,22 +120,23 @@
 }
 
 .kvRow dt {
-  color: var(--ed-ink-muted);
+  color: var(--t-ink-muted);
   flex-shrink: 0;
 }
 
 .kvRow dd {
   margin: 0;
-  color: var(--ed-ink);
+  color: var(--t-ink);
   text-align: right;
 }
 
 .contactCard {
   grid-column: 1 / -1;
-  padding: 32px 36px;
-  border-radius: 20px;
-  background-color: var(--ed-accent-soft);
-  color: var(--ed-accent-ink);
+  padding: 28px 32px;
+  border-radius: 16px;
+  background-color: var(--t-accent-soft);
+  border: 1px solid var(--t-line-strong);
+  color: var(--t-ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -148,23 +146,23 @@
 
 .contactText h2 {
   margin: 0 0 6px;
-  font-family: var(--ed-font-serif);
-  font-size: 24px;
-  font-weight: 600;
+  font-size: var(--text-heading);
+  font-weight: 700;
 }
 
 .contactText p {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-body);
   font-weight: 400;
   line-height: 1.65;
-  opacity: 0.9;
+  color: var(--t-ink-secondary);
 }
 
 .contactActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
 }
 
 @media (max-width: 1023px) {
@@ -181,6 +179,5 @@
   .bentoHalf,
   .contactCard {
     padding: 22px 20px;
-    border-radius: 16px;
   }
 }
