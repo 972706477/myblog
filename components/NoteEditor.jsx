@@ -37,6 +37,8 @@ export default function NoteEditor({slug}) {
   const isNew = !slug
 
   const [form, setForm] = useState(emptyNote)
+  const [relatedOptions, setRelatedOptions] = useState([])
+  const [relatedLoading, setRelatedLoading] = useState(true)
   const [savedOptions, setSavedOptions] = useState([])
   const [optionsLoading, setOptionsLoading] = useState(true)
   const [loading, setLoading] = useState(!isNew)
@@ -69,6 +71,18 @@ export default function NoteEditor({slug}) {
       alive = false
     }
   }, [slug, isNew])
+
+  useEffect(() => {
+    let active = true
+    api.listProjects().then(items => {
+      if (active) setRelatedOptions(items.map(item => ({value: item.slug, label: item.name})))
+    }).catch(error => {
+      if (active) setError(error.message)
+    }).finally(() => {
+      if (active) setRelatedLoading(false)
+    })
+    return () => { active = false }
+  }, [])
 
   const update = (key) => (value) => setForm((prev) => ({...prev, [key]: value}))
 
@@ -179,6 +193,17 @@ export default function NoteEditor({slug}) {
               />
               <Divider />
               <CoverUpload value={form.coverUrl} onChange={update('coverUrl')} disabled={saving || importing} onBusyChange={setImporting} />
+              <MultiSelector
+                label="关联项目"
+                options={relatedOptions}
+                value={form.relatedProjectSlugs ?? []}
+                onChange={update('relatedProjectSlugs')}
+                hasSearch
+                isLoading={relatedLoading}
+                triggerDisplay="badges"
+                placeholder="选择项目"
+                width="100%"
+              />
               <MarkdownImport
                 content={form.content}
                 onImport={update('content')}

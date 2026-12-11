@@ -1,3 +1,4 @@
+import {revalidatePath} from 'next/cache'
 import {NextResponse} from 'next/server'
 import {isAuthed} from '@/lib/auth'
 import * as db from '@/lib/db'
@@ -20,6 +21,8 @@ export async function PUT(request, {params}) {
     if (!updated) {
       return NextResponse.json({error: '项目不存在'}, {status: 404})
     }
+    revalidatePath('/projects/[slug]', 'page')
+    revalidatePath('/notes/[slug]', 'page')
     return NextResponse.json(updated)
   } catch (error) {
     const message = error.code === 'ER_DUP_ENTRY' ? '网址后缀已被使用，请换一个' : error.message
@@ -40,5 +43,7 @@ export async function DELETE(request, {params}) {
   if (!ok) {
     return NextResponse.json({error: '项目不存在'}, {status: 404})
   }
+  revalidatePath('/projects/[slug]', 'page')
+  revalidatePath('/notes/[slug]', 'page')
   return NextResponse.json({ok: true})
 }

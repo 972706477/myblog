@@ -73,3 +73,13 @@ CREATE TABLE IF NOT EXISTS site_settings (
 INSERT INTO site_settings (id, site_title, author_name, author_bio)
 VALUES (1, '我的博客', 'Alex', '喜欢折腾各种小玩意的前端新手，正在学习 React。做点工具、写点笔记。')
 ON DUPLICATE KEY UPDATE site_title = VALUES(site_title);
+
+CREATE TABLE IF NOT EXISTS project_notes (
+  project_id INT NOT NULL,
+  note_id INT NOT NULL,
+  position INT NOT NULL,
+  PRIMARY KEY (project_id, note_id),
+  INDEX idx_project_notes_note (note_id),
+  FOREIGN KEY (project_id) REFERENCES projects(id) ON DELETE CASCADE,
+  FOREIGN KEY (note_id) REFERENCES notes(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

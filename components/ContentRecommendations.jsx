@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import s from './DetailView.module.css'
 
-export default function ContentRecommendations({items}) {
+export default function ContentRecommendations({items, heading = '相关推荐'}) {
   if (!items.length) return null
   return (
-    <section className={s.recSection} aria-label="相关推荐">
-      <h2 className={s.recHeading}>相关推荐</h2>
+    <section className={s.recSection} aria-label={heading}>
+      <h2 className={s.recHeading}>{heading}</h2>
       <div className="m3-grid">
         {items.map((item) => (
           <Link key={item.href} href={item.href} className={s.recItem}>

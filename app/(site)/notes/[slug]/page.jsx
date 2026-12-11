@@ -22,10 +22,24 @@ export default async function Page({params}) {
 
   const note = notes[index]
   // 数组按发布时间从新到旧排列：index-1 是更新的，index+1 是更早的
+  const related = (note.relatedProjectSlugs ?? [])
+    .map(slug => projects.find(item => item.slug === slug))
+    .filter(Boolean)
+  const relatedSlugs = new Set(related.map(item => item.slug))
   return (
     <NoteDetail
       note={note}
-      recommendations={<ContentRecommendations items={recommend(note, "notes", notes, projects)} />}
+      recommendations={
+        <>
+          <ContentRecommendations heading="关联项目" items={related.map(item => ({
+            href: '/projects/' + item.slug,
+            title: item.name,
+            kind: '项目',
+            matched: true,
+          }))} />
+          <ContentRecommendations items={recommend(note, 'notes', notes, projects.filter(item => !relatedSlugs.has(item.slug)))} />
+        </>
+      }
       newer={index > 0 ? notes[index - 1] : null}
       older={index < notes.length - 1 ? notes[index + 1] : null}
     />

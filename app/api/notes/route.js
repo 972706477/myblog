@@ -1,3 +1,4 @@
+import {revalidatePath} from 'next/cache'
 import {NextResponse} from 'next/server'
 import {isAuthed} from '@/lib/auth'
 import * as db from '@/lib/db'
@@ -26,6 +27,8 @@ export async function POST(request) {
       return NextResponse.json({error: '数据库未配置，请先按 README 配置 .env.local'}, {status: 503})
     }
     const created = await db.dbCreateNote(body)
+    revalidatePath('/projects/[slug]', 'page')
+    revalidatePath('/notes/[slug]', 'page')
     return NextResponse.json(created, {status: 201})
   } catch (error) {
     const message = error.code === 'ER_DUP_ENTRY' ? '网址后缀已被使用，请换一个' : error.message

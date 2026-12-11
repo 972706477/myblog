@@ -59,6 +59,8 @@ export default function ProjectEditor({slug}) {
   const isNew = !slug
 
   const [form, setForm] = useState(emptyProject)
+  const [relatedOptions, setRelatedOptions] = useState([])
+  const [relatedLoading, setRelatedLoading] = useState(true)
   const [savedOptions, setSavedOptions] = useState([])
   const [optionsLoading, setOptionsLoading] = useState(true)
   const [loading, setLoading] = useState(!isNew)
@@ -91,6 +93,18 @@ export default function ProjectEditor({slug}) {
       alive = false
     }
   }, [slug, isNew])
+
+  useEffect(() => {
+    let active = true
+    api.listNotes().then(items => {
+      if (active) setRelatedOptions(items.map(item => ({value: item.slug, label: item.title})))
+    }).catch(error => {
+      if (active) setError(error.message)
+    }).finally(() => {
+      if (active) setRelatedLoading(false)
+    })
+    return () => { active = false }
+  }, [])
 
   const update = (key) => (value) => setForm((prev) => ({...prev, [key]: value}))
 
@@ -237,6 +251,33 @@ export default function ProjectEditor({slug}) {
               />
               <Divider />
               <CoverUpload value={form.coverUrl} onChange={update('coverUrl')} disabled={saving || importing} onBusyChange={setImporting} />
+              <MultiSelector
+                label="关联笔记"
+                options={relatedOptions}
+                value={form.relatedNoteSlugs ?? []}
+                onChange={update('relatedNoteSlugs')}
+                hasSearch
+                isLoading={relatedLoading}
+                triggerDisplay="badges"
+                placeholder="选择笔记"
+                width="100%"
+              />
+              {(form.relatedNoteSlugs ?? []).map((slug, index, selected) => {
+                const title = relatedOptions.find(option => option.value === slug)?.label ?? slug
+                const move = offset => {
+                  const next = [...selected]
+                  const target = index + offset
+                  ;[next[index], next[target]] = [next[target], next[index]]
+                  update('relatedNoteSlugs')(next)
+                }
+                return (
+                  <HStack key={slug} gap={2} vAlign="center" wrap="wrap">
+                    <Text>{index + 1}. {title}</Text>
+                    <Button label="上移" variant="ghost" isDisabled={index === 0} onClick={() => move(-1)} />
+                    <Button label="下移" variant="ghost" isDisabled={index === selected.length - 1} onClick={() => move(1)} />
+                  </HStack>
+                )
+              })}
               <MarkdownImport
                 content={form.content}
                 onImport={update('content')}
