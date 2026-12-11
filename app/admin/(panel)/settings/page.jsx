@@ -19,14 +19,24 @@ export default function Settings() {
   const [form, setForm] = useState({authorName: '', authorBio: '', siteTitle: ''})
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     let alive = true
     api.getSettings().then((data) => {
       if (alive) {
-        setForm(data)
-        setLoading(false)
+        setForm({
+          siteTitle: data.siteTitle ?? '',
+          authorName: data.author?.name ?? '',
+          authorBio: data.author?.bio ?? '',
+        })
+        setLoaded(true)
       }
+    }).catch((error) => {
+      if (alive) setError(`读取设置失败：${error.message}`)
+    }).finally(() => {
+      if (alive) setLoading(false)
     })
     return () => {
       alive = false
@@ -36,10 +46,13 @@ export default function Settings() {
   const update = (key) => (value) => setForm((prev) => ({...prev, [key]: value}))
 
   const handleSave = async () => {
+    setError('')
     setSaving(true)
     try {
       await api.saveSettings(form)
       showToast({body: '设置已保存', type: 'info'})
+    } catch (error) {
+      setError(`保存设置失败：${error.message}`)
     } finally {
       setSaving(false)
     }
@@ -57,6 +70,7 @@ export default function Settings() {
       <Heading level={1} type="display-2">
         站点设置
       </Heading>
+      {error && <div role="alert"><Text>{error}</Text></div>}
 
       <Card padding={6}>
         <Stack gap={5}>
@@ -85,6 +99,7 @@ export default function Settings() {
               label={saving ? '保存中…' : '保存设置'}
               variant="primary"
               isLoading={saving}
+              isDisabled={!loaded || saving}
               onClick={handleSave}
             />
           </HStack>
