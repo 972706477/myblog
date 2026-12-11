@@ -1,3 +1,4 @@
+import {decodeRouteSlug} from '@/lib/route-slug'
 import {revalidatePath} from 'next/cache'
 import {NextResponse} from 'next/server'
 import {isAuthed} from '@/lib/auth'
@@ -8,7 +9,7 @@ export async function PUT(request, {params}) {
   if (!isAuthed(request)) {
     return NextResponse.json({error: '未登录或登录已过期'}, {status: 401})
   }
-  const {slug} = await params
+  const {slug: routeSlug} = await params
   try {
     const body = await request.json()
     if (!body.name?.trim()) {
@@ -17,6 +18,7 @@ export async function PUT(request, {params}) {
     if (!db.isDbConfigured()) {
       return NextResponse.json({error: '数据库未配置，请先按 README 配置 .env.local'}, {status: 503})
     }
+    const slug = (await db.dbGetProject(routeSlug))?.slug ?? decodeRouteSlug(routeSlug)
     const updated = await db.dbUpdateProject(slug, body)
     if (!updated) {
       return NextResponse.json({error: '项目不存在'}, {status: 404})
@@ -35,10 +37,11 @@ export async function DELETE(request, {params}) {
   if (!isAuthed(request)) {
     return NextResponse.json({error: '未登录或登录已过期'}, {status: 401})
   }
-  const {slug} = await params
+  const {slug: routeSlug} = await params
   if (!db.isDbConfigured()) {
     return NextResponse.json({error: '数据库未配置，请先按 README 配置 .env.local'}, {status: 503})
   }
+  const slug = (await db.dbGetProject(routeSlug))?.slug ?? decodeRouteSlug(routeSlug)
   const ok = await db.dbDeleteProject(slug)
   if (!ok) {
     return NextResponse.json({error: '项目不存在'}, {status: 404})

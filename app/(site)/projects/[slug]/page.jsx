@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic'
 
 import ContentRecommendations from '@/components/ContentRecommendations'
 import {recommend} from '@/lib/recommendations'
+import {findRouteSlugIndex} from '@/lib/route-slug'
 import {notFound} from 'next/navigation'
 import ProjectDetail from '@/components/ProjectDetail'
 import {getAllNotes, getAllProjects} from '@/lib/data'
@@ -10,14 +11,14 @@ import {getAllNotes, getAllProjects} from '@/lib/data'
 export async function generateMetadata({params}) {
   const {slug} = await params
   const projects = await getAllProjects()
-  const project = projects.find((p) => p.slug === slug)
+  const project = projects[findRouteSlugIndex(projects, slug)]
   return {title: project ? project.name : '项目不存在'}
 }
 
 export default async function Page({params}) {
   const {slug} = await params
   const [notes, projects] = await Promise.all([getAllNotes(), getAllProjects()])
-  const index = projects.findIndex((p) => p.slug === slug)
+  const index = findRouteSlugIndex(projects, slug)
   if (index === -1) notFound()
 
   const project = projects[index]

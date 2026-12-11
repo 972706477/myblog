@@ -16,6 +16,7 @@ import {TextInput} from '@astryxdesign/core/TextInput'
 import {useMediaQuery} from '@astryxdesign/core/hooks'
 import {useToast} from '@astryxdesign/core/Toast'
 import {api} from '@/lib/api'
+import {findRouteSlugIndex} from '@/lib/route-slug'
 import MarkdownImport from './MarkdownImport'
 import CoverUpload from './CoverUpload'
 
@@ -36,6 +37,7 @@ export default function NoteEditor({slug}) {
   const isWide = useMediaQuery('(min-width: 1024px)')
   const isNew = !slug
 
+  const [originalSlug, setOriginalSlug] = useState(slug)
   const [form, setForm] = useState(emptyNote)
   const [relatedOptions, setRelatedOptions] = useState([])
   const [relatedLoading, setRelatedLoading] = useState(true)
@@ -50,11 +52,12 @@ export default function NoteEditor({slug}) {
   useEffect(() => {
     let alive = true
     api.listNotes().then((list) => {
-      const found = list.find((n) => n.slug === slug)
+      const found = list[findRouteSlugIndex(list, slug)]
       if (!alive) return
       setSavedOptions([...new Set(list.flatMap(item => item.tags ?? []))])
       if (isNew) return
       if (found) {
+        setOriginalSlug(found.slug)
         setForm(found)
       } else {
         setError('没有找到这篇笔记')
@@ -102,7 +105,7 @@ export default function NoteEditor({slug}) {
         await api.createNote(payload)
         showToast({body: '笔记已创建', type: 'info'})
       } else {
-        await api.updateNote(slug, payload)
+        await api.updateNote(originalSlug, payload)
         showToast({body: '笔记已保存', type: 'info'})
       }
       router.push('/admin/notes')

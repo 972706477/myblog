@@ -18,6 +18,7 @@ import {TextInput} from '@astryxdesign/core/TextInput'
 import {useMediaQuery} from '@astryxdesign/core/hooks'
 import {useToast} from '@astryxdesign/core/Toast'
 import {api} from '@/lib/api'
+import {findRouteSlugIndex} from '@/lib/route-slug'
 import MarkdownImport from './MarkdownImport'
 import CoverUpload from './CoverUpload'
 
@@ -58,6 +59,7 @@ export default function ProjectEditor({slug}) {
   const isWide = useMediaQuery('(min-width: 1024px)')
   const isNew = !slug
 
+  const [originalSlug, setOriginalSlug] = useState(slug)
   const [form, setForm] = useState(emptyProject)
   const [relatedOptions, setRelatedOptions] = useState([])
   const [relatedLoading, setRelatedLoading] = useState(true)
@@ -72,11 +74,12 @@ export default function ProjectEditor({slug}) {
   useEffect(() => {
     let alive = true
     api.listProjects().then((list) => {
-      const found = list.find((p) => p.slug === slug)
+      const found = list[findRouteSlugIndex(list, slug)]
       if (!alive) return
       setSavedOptions([...new Set(list.flatMap(item => item.stack ?? []))])
       if (isNew) return
       if (found) {
+        setOriginalSlug(found.slug)
         setForm(found)
       } else {
         setError('没有找到这个项目')
@@ -125,7 +128,7 @@ export default function ProjectEditor({slug}) {
         await api.createProject(payload)
         showToast({body: '项目已创建', type: 'info'})
       } else {
-        await api.updateProject(slug, payload)
+        await api.updateProject(originalSlug, payload)
         showToast({body: '项目已保存', type: 'info'})
       }
       router.push('/admin/projects')
