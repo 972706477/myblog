@@ -105,6 +105,23 @@
   position: relative;
   border-radius: 12px;
   overflow: hidden;
+  background: linear-gradient(110deg, #091728 25%, #112a46 48%, #091728 70%);
+  background-size: 200% 100%;
+  animation: featuredShimmer 1.6s ease-in-out infinite;
+}
+
+.featuredMediaLoaded {
+  animation: none;
+  background: #091728;
+}
+
+@keyframes featuredShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .featuredCover {
@@ -113,6 +130,22 @@
   max-height: 230px;
   object-fit: cover;
   display: block;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.featuredCoverLoaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featuredMedia {
+    animation: none;
+    background: #091728;
+  }
+  .featuredCover {
+    transition: none;
+  }
 }
 
 .featuredMelt {

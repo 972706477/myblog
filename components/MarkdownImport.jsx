@@ -5,6 +5,7 @@ import {useRef, useState} from 'react'
 import {Button} from '@astryxdesign/core/Button'
 import {Stack} from '@astryxdesign/core/Stack'
 import {api} from '@/lib/api'
+import {compressImageForUpload} from '@/lib/compress-image'
 import {resolveMarkdownImages} from '@/lib/markdown-images'
 
 async function readEntry(entry) {
@@ -48,8 +49,9 @@ export default function MarkdownImport({content: existingContent, onImport, impo
       if (existingContent.trim() && !window.confirm('导入会替换当前正文，是否继续？')) return
 
       const result = await resolveMarkdownImages(content, file.webkitRelativePath || file.name, files, async image => {
+        const optimized = await compressImageForUpload(image, {maxWidth: 1600, maxHeight: 1600, quality: 0.82})
         const body = new FormData()
-        body.append('image', image)
+        body.append('image', optimized)
         const response = await fetch('/api/note-images', {
           method: 'POST',
           headers: {Authorization: `Bearer ${api.getToken() ?? ''}`},

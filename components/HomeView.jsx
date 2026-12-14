@@ -1,10 +1,38 @@
 'use client'
 
+import {useEffect, useRef, useState} from 'react'
 import Link from 'next/link'
 import AnimatedIcon from './AnimatedIcon'
 import ProfilePeel from './ProfilePeel'
 import s from './HomeView.module.css'
 import {QuietGlass, FeaturedBackdrop} from './QuietEffects'
+
+function FeaturedCover({src}) {
+  const imgRef = useRef(null)
+  const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    setLoaded(Boolean(imgRef.current?.complete))
+  }, [src])
+
+  return (
+    <div className={`${s.featuredMedia} ${loaded ? s.featuredMediaLoaded : ''}`}>
+      <QuietGlass>
+        <img
+          ref={imgRef}
+          src={src}
+          alt=""
+          fetchPriority="high"
+          decoding="async"
+          onLoad={() => setLoaded(true)}
+          onError={() => setLoaded(true)}
+          className={`${s.featuredCover} ${loaded ? s.featuredCoverLoaded : ''}`}
+        />
+      </QuietGlass>
+      <div className={s.featuredMelt} aria-hidden="true" />
+    </div>
+  )
+}
 
 function Arrow() {
   return (
@@ -44,14 +72,7 @@ export default function HomeView({projects = [], notes = [], author}) {
           {featured ? (
             <Link className={s.featuredCard} href={`/projects/${featured.slug}`}>
               <FeaturedBackdrop enabled />
-              {featured.coverUrl && (
-                <div className={s.featuredMedia}>
-                  <QuietGlass>
-                    <img src={featured.coverUrl} alt="" loading="lazy" className={s.featuredCover} />
-                  </QuietGlass>
-                  <div className={s.featuredMelt} aria-hidden="true" />
-                </div>
-              )}
+              {featured.coverUrl && <FeaturedCover src={featured.coverUrl} />}
               <div className={s.featuredContent}>
                 <h2>{featured.name}</h2>
                 <p>{featured.tagline}</p>
