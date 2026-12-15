@@ -4,33 +4,33 @@
  */
 
 .m3-site {
-  /* Light: Cold Optical Frost & Electric Cyan-Blue */
-  --t-bg: #f4f7fb;
+  /* Apple Studio Light */
+  --t-bg: #f5f5f7;
   --t-surface: #ffffff;
-  --t-surface-subtle: #eaf0f8;
-  --t-backdrop: rgba(244, 247, 251, 0.86);
+  --t-surface-subtle: #e8e8ed;
+  --t-backdrop: rgba(251, 251, 253, 0.82);
 
-  --t-ink: #0b1220;
-  --t-ink-secondary: #3b4a62;
-  --t-ink-muted: #56667d;
+  --t-ink: #1d1d1f;
+  --t-ink-secondary: #424245;
+  --t-ink-muted: #6e6e73;
 
-  --t-line: rgba(15, 23, 42, 0.10);
-  --t-line-strong: rgba(2, 132, 199, 0.34);
+  --t-line: rgba(0, 0, 0, 0.08);
+  --t-line-strong: rgba(0, 113, 227, 0.34);
 
-  --t-accent: #0284c7;
-  --t-accent-bright: #06b6d4;
-  --t-accent-soft: rgba(2, 132, 199, 0.10);
-  --t-accent-ink: #035388;
+  --t-accent: #0071e3;
+  --t-accent-bright: #0077ed;
+  --t-accent-soft: rgba(0, 113, 227, 0.09);
+  --t-accent-ink: #0066cc;
 
-  --t-grid-dot: rgba(2, 132, 199, 0.15);
-  --t-glow: 0 8px 28px rgba(2, 132, 199, 0.10);
+  --t-grid-dot: rgba(0, 0, 0, 0.06);
+  --t-glow: 0 18px 40px rgba(0, 0, 0, 0.08);
 
   /* Compatibility aliases */
   --md-primary: var(--t-accent);
   --md-outline-variant: var(--t-line);
 
-  /* Typography: Single crisp geometric/neo-grotesk sans stack + strict 3-size body scale */
-  --t-font-sans: "Inter", "SF Pro Display", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  /* Apple SF Pro / PingFang typography stack */
+  --t-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro SC", "PingFang SC", "Helvetica Neue", sans-serif;
   --text-heading: 20px;
   --text-body: 15px;
   --text-sm: 13px;
@@ -41,61 +41,59 @@
   display: flex;
   flex-direction: column;
   background-color: var(--t-bg);
-  background-image:
-    radial-gradient(ellipse 75% 420px at 50% 0%, var(--t-accent-soft), transparent 72%);
-  background-size: 100% 100%;
-  background-position: top center;
   color: var(--t-ink);
   font-family: var(--t-font-sans);
   font-size: var(--text-body);
   font-weight: 400;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 280ms ease, color 280ms ease;
 }
 
 .m3-site[data-mode="dark"] {
-  --t-bg: #070b14;
-  --t-surface: #0e1525;
-  --t-surface-subtle: #151f33;
-  --t-backdrop: rgba(7, 11, 20, 0.86);
+  /* Apple Pro Dark */
+  --t-bg: #000000;
+  --t-surface: #161617;
+  --t-surface-subtle: #1d1d1f;
+  --t-backdrop: rgba(22, 22, 23, 0.82);
 
-  --t-ink: #f0f6fc;
-  --t-ink-secondary: #a8b7cc;
-  --t-ink-muted: #7f91aa;
+  --t-ink: #f5f5f7;
+  --t-ink-secondary: #a1a1a6;
+  --t-ink-muted: #86868b;
 
-  --t-line: rgba(148, 163, 184, 0.16);
-  --t-line-strong: rgba(56, 189, 248, 0.38);
+  --t-line: rgba(255, 255, 255, 0.10);
+  --t-line-strong: rgba(41, 151, 255, 0.42);
 
-  --t-accent: #38bdf8;
-  --t-accent-bright: #22d3ee;
-  --t-accent-soft: rgba(56, 189, 248, 0.14);
-  --t-accent-ink: #bae6fd;
+  --t-accent: #2997ff;
+  --t-accent-bright: #6ac4ff;
+  --t-accent-soft: rgba(41, 151, 255, 0.14);
+  --t-accent-ink: #6ac4ff;
 
-  --t-grid-dot: rgba(56, 189, 248, 0.14);
-  --t-glow: 0 10px 32px rgba(2, 132, 199, 0.22);
+  --t-grid-dot: rgba(255, 255, 255, 0.08);
+  --t-glow: 0 20px 44px rgba(0, 0, 0, 0.55);
 }
 
 @media (prefers-color-scheme: dark) {
   .m3-site[data-mode="system"] {
-    --t-bg: #070b14;
-    --t-surface: #0e1525;
-    --t-surface-subtle: #151f33;
-    --t-backdrop: rgba(7, 11, 20, 0.86);
+    --t-bg: #000000;
+    --t-surface: #161617;
+    --t-surface-subtle: #1d1d1f;
+    --t-backdrop: rgba(22, 22, 23, 0.82);
 
-    --t-ink: #f0f6fc;
-    --t-ink-secondary: #a8b7cc;
-    --t-ink-muted: #7f91aa;
+    --t-ink: #f5f5f7;
+    --t-ink-secondary: #a1a1a6;
+    --t-ink-muted: #86868b;
 
-    --t-line: rgba(148, 163, 184, 0.16);
-    --t-line-strong: rgba(56, 189, 248, 0.38);
+    --t-line: rgba(255, 255, 255, 0.10);
+    --t-line-strong: rgba(41, 151, 255, 0.42);
 
-    --t-accent: #38bdf8;
-    --t-accent-bright: #22d3ee;
-    --t-accent-soft: rgba(56, 189, 248, 0.14);
-    --t-accent-ink: #bae6fd;
+    --t-accent: #2997ff;
+    --t-accent-bright: #6ac4ff;
+    --t-accent-soft: rgba(41, 151, 255, 0.14);
+    --t-accent-ink: #6ac4ff;
 
-    --t-grid-dot: rgba(56, 189, 248, 0.14);
-    --t-glow: 0 10px 32px rgba(2, 132, 199, 0.22);
+    --t-grid-dot: rgba(255, 255, 255, 0.08);
+    --t-glow: 0 20px 44px rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -153,7 +151,7 @@
   }
 }
 
-/* Precision Tech Buttons */
+/* Apple Pill Buttons */
 .m3-btn-filled,
 .m3-btn-tonal,
 .m3-btn-outlined,
@@ -162,12 +160,12 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 0 20px;
-  border-radius: 10px;
+  min-height: 40px;
+  padding: 0 22px;
+  border-radius: 980px;
   font-family: inherit;
   font-size: var(--text-body);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -177,30 +175,32 @@
 }
 
 .m3-btn-filled {
-  background-color: var(--t-accent);
+  background-color: #0071e3;
   color: #ffffff;
 }
 
 .m3-btn-filled:hover {
-  background-color: #0369a1;
-  box-shadow: var(--t-glow);
+  background-color: #0077ed;
+  transform: scale(1.02);
 }
 
 .m3-site[data-mode="dark"] .m3-btn-filled {
-  color: #051324;
+  background-color: #0071e3;
+  color: #ffffff;
 }
 
 .m3-site[data-mode="dark"] .m3-btn-filled:hover {
-  background-color: var(--t-accent-bright);
+  background-color: #0077ed;
 }
 
 @media (prefers-color-scheme: dark) {
   .m3-site[data-mode="system"] .m3-btn-filled {
-    color: #051324;
+    background-color: #0071e3;
+    color: #ffffff;
   }
 
   .m3-site[data-mode="system"] .m3-btn-filled:hover {
-    background-color: var(--t-accent-bright);
+    background-color: #0077ed;
   }
 }
 
@@ -248,14 +248,14 @@
   color: var(--t-ink);
 }
 
-/* Connected Segmented Tab Filter Bar */
+/* Apple Segmented Pill Tab Bar */
 .m3-tabs {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: 4px;
   padding: 4px;
-  border-radius: 10px;
+  border-radius: 980px;
   background-color: var(--t-surface-subtle);
   border: 1px solid var(--t-line);
 }
@@ -264,9 +264,9 @@
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  padding: 0 12px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 980px;
   background: transparent;
   color: var(--t-ink-secondary);
   font-family: inherit;
@@ -282,8 +282,9 @@
 
 .m3-tab[aria-selected="true"] {
   background-color: var(--t-surface);
-  color: var(--t-accent);
+  color: var(--t-ink);
   font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 /* Page Header Block */

@@ -475,8 +475,8 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             <Link href="/about" className={s.appleBlueBtn}>
               关于我与联系方式
             </Link>
-            <Link href="/" className={s.appleLinkDark}>
-              返回默认首页 <span aria-hidden="true">›</span>
+            <Link href="/notes" className={s.appleLinkDark}>
+              浏览全部笔记 <span aria-hidden="true">›</span>
             </Link>
           </div>
         </div>
