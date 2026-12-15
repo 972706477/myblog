@@ -4,82 +4,123 @@ import {useEffect, useMemo, useRef, useState} from 'react'
 import Link from 'next/link'
 import s from './AppleShowcase.module.css'
 
-const PILLARS = [
-  {
-    id: 'backend',
-    tab: '高并发架构',
-    eyebrow: 'Performance',
-    headline: '十万级任务，\n举重若轻。',
-    desc: '针对大批量生成、导出与下载场景，拆分数据写入、异步渲染与流式归档，将原本数分钟的阻塞流程重构为稳定可控的分片流水线。',
-    stats: [
-      {num: '10W+', label: '单批次稳定处理规模'},
-      {num: '10×', label: '流式导出内存占用降低'},
-      {num: '99.9%', label: '断点续传任务完成率'},
-    ],
-  },
-  {
-    id: 'frontend',
-    tab: '界面与交互',
-    eyebrow: 'Craft',
-    headline: '每一帧交互，\n都有物理反馈。',
-    desc: '从 Vue / React 工程架构到 Next.js SSR 与原生 Canvas 动效，坚持以克制的视觉层级、严密的栅格秩序与 60fps 交互打磨产品体验。',
-    stats: [
-      {num: '60fps', label: '原生动画帧率目标'},
-      {num: '12 列', label: '全站响应式栅格秩序'},
-      {num: '0 依赖', label: '核心微交互纯原生实现'},
-    ],
-  },
-  {
-    id: 'ai',
-    tab: 'AI Agent 落地',
-    eyebrow: 'Intelligence',
-    headline: '让大模型，\n真正进入生产链路。',
-    desc: '深耕多模型切换治理、上下文工程与流式工具调用，解决真实业务中模型漂移、长输出稳定性与工程化集成难题。',
-    stats: [
-      {num: 'SSE', label: '全链路流式响应体验'},
-      {num: 'RAG', label: '结构化业务知识检索'},
-      {num: 'Multi', label: '多模型无感平滑切换'},
-    ],
-  },
-]
-
 export default function AppleShowcase({projects = [], notes = [], author}) {
+  const progressRef = useRef(null)
+  const heroStageRef = useRef(null)
   const heroVisualRef = useRef(null)
-  const [pillarIdx, setPillarIdx] = useState(0)
-  const [projIdx, setProjIdx] = useState(0)
+  const heroGlowRef = useRef(null)
+  const coverRef = useRef(null)
 
-  const activePillar = PILLARS[pillarIdx] ?? PILLARS[0]
+  const [projIdx, setProjIdx] = useState(0)
+  const [activeTag, setActiveTag] = useState('全部')
+
   const featured = projects[projIdx] ?? projects[0] ?? null
-  const latestNotes = useMemo(
-    () => [...notes].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 6),
+
+  const sortedNotes = useMemo(
+    () => [...notes].sort((a, b) => String(b.date).localeCompare(String(a.date))),
     [notes]
   )
 
-  // Apple 风格滚动视差（仅驱动 Hero 中心晶体缩放与轻微景深）
+  // 从真实数据库笔记中动态提取高频标签（绝不捏造）
+  const allTags = useMemo(() => {
+    const counts = new Map()
+    sortedNotes.forEach((n) => {
+      ;(n.tags ?? []).forEach((tag) => {
+        counts.set(tag, (counts.get(tag) ?? 0) + 1)
+      })
+    })
+    const top = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([tag]) => tag)
+    return ['全部', ...top]
+  }, [sortedNotes])
+
+  const visibleNotes = useMemo(() => {
+    const filtered =
+      activeTag === '全部'
+        ? sortedNotes
+        : sortedNotes.filter((n) => (n.tags ?? []).includes(activeTag))
+    return filtered.slice(0, 6)
+  }, [sortedNotes, activeTag])
+
+  // 1. 滚动驱动：顶部进度细线 + Hero 晶体缩放光晕 + 封面微视差
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     let raf = 0
-    const onScroll = () => {
-      if (raf) return
-      raf = requestAnimationFrame(() => {
-        raf = 0
-        const el = heroVisualRef.current
-        if (!el) return
-        const y = Math.min(window.scrollY, 640)
-        const progress = y / 640
-        const scale = 1 + progress * 0.14
-        const ty = progress * 28
-        el.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`
-      })
+
+    const updateScroll = () => {
+      raf = 0
+      const doc = document.documentElement
+      const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight)
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll))
+
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`
+      }
+
+      const heroProgress = Math.min(1, window.scrollY / 560)
+      if (heroVisualRef.current) {
+        const scale = 1 + heroProgress * 0.18
+        const ty = heroProgress * 26
+        heroVisualRef.current.style.setProperty('--scroll-scale', scale.toFixed(3))
+        heroVisualRef.current.style.setProperty('--scroll-ty', `${ty.toFixed(1)}px`)
+      }
+      if (heroGlowRef.current) {
+        const glowScale = 1 + heroProgress * 0.35
+        const glowOpacity = Math.max(0.25, 0.9 - heroProgress * 0.45)
+        heroGlowRef.current.style.transform = `scale(${glowScale.toFixed(3)})`
+        heroGlowRef.current.style.opacity = glowOpacity.toFixed(3)
+      }
+
+      if (coverRef.current) {
+        const rect = coverRef.current.getBoundingClientRect()
+        const center = rect.top + rect.height * 0.5 - window.innerHeight * 0.5
+        const shift = Math.max(-22, Math.min(22, center * -0.045))
+        coverRef.current.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`
+      }
     }
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(updateScroll)
+    }
+
+    updateScroll()
     window.addEventListener('scroll', onScroll, {passive: true})
     return () => {
       if (raf) cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll)
     }
-  }, [])
+  }, [projIdx])
 
-  // 滚动进入视野优雅浮现
+  // 2. Hero 晶体 3D 鼠标陀螺仪跟手倾角
+  const handleStageMove = (e) => {
+    const stage = heroStageRef.current
+    const visual = heroVisualRef.current
+    if (!stage || !visual) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const rect = stage.getBoundingClientRect()
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
+    visual.style.setProperty('--rx', `${(-ny * 16).toFixed(2)}deg`)
+    visual.style.setProperty('--ry', `${(nx * 18).toFixed(2)}deg`)
+  }
+
+  const handleStageLeave = () => {
+    const visual = heroVisualRef.current
+    if (!visual) return
+    visual.style.setProperty('--rx', '0deg')
+    visual.style.setProperty('--ry', '0deg')
+  }
+
+  // 3. Bento 卡片 Apple 钛金属柔和追光
+  const handleBentoMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--bx', `${(e.clientX - rect.left).toFixed(1)}px`)
+    e.currentTarget.style.setProperty('--by', `${(e.clientY - rect.top).toFixed(1)}px`)
+  }
+
+  // 4. 分节滚动浮现
   useEffect(() => {
     const nodes = document.querySelectorAll(`.${s.reveal}`)
     if (!nodes.length) return
@@ -96,7 +137,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
           }
         })
       },
-      {threshold: 0.12}
+      {threshold: 0.1}
     )
     nodes.forEach((n) => io.observe(n))
     return () => io.disconnect()
@@ -104,19 +145,26 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
 
   return (
     <div className={s.page}>
+      {/* Apple 48px 导航下方极细滚动进度光条 */}
+      <div className={s.progressTrack} aria-hidden="true">
+        <span ref={progressRef} className={s.progressFill} />
+      </div>
+
       {/* Band 1: Pure Black Keynote Hero */}
       <section className={s.heroBand}>
         <div className={s.heroInner}>
-          <p className={s.heroEyebrow}>颢华科技 · {author?.name || 'FHH'}</p>
-          <h1 className={s.heroTitle}>
+          <p className={`${s.heroEyebrow} ${s.introStep1}`}>
+            颢华科技 · {author?.name || 'FHH'}
+          </p>
+          <h1 className={`${s.heroTitle} ${s.introStep2}`}>
             把复杂系统，
             <br />
             做到如直觉般自然。
           </h1>
-          <p className={s.heroSubtitle}>
-            全栈工程师与 AI 工程实践者。以严谨的架构设计与精细的交互工艺，打造经得起线上考验的软件产品。
+          <p className={`${s.heroSubtitle} ${s.introStep3}`}>
+            {author?.role || '全栈工程师 / AI 工程实践'}。以严谨的架构设计与精细的交互工艺，打造经得起线上考验的软件产品。
           </p>
-          <div className={s.heroCtaRow}>
+          <div className={`${s.heroCtaRow} ${s.introStep4}`}>
             <Link href="/projects" className={s.appleBlueBtn}>
               探索作品
             </Link>
@@ -125,15 +173,22 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             </Link>
           </div>
 
-          {/* 居中钛金属光晕晶体展台（随滚动轻微缩放） */}
-          <div className={s.heroStage}>
-            <div className={s.stageGlow} aria-hidden="true" />
+          {/* 居中钛金属光晕 3D 晶体展台（支持鼠标 3D 倾角 + 滚动平滑缩放） */}
+          <div
+            ref={heroStageRef}
+            className={`${s.heroStage} ${s.introStep5}`}
+            onPointerMove={handleStageMove}
+            onPointerLeave={handleStageLeave}
+          >
+            <div ref={heroGlowRef} className={s.stageGlow} aria-hidden="true" />
+            <div className={s.stageOrbit} aria-hidden="true" />
             <div ref={heroVisualRef} className={s.stageVisual}>
               <img
                 src="/images/brand-icon.png"
                 alt="颢华科技"
                 width={184}
                 height={184}
+                draggable={false}
                 className={s.stageIcon}
               />
             </div>
@@ -142,7 +197,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         </div>
       </section>
 
-      {/* Band 2: Dark Bento — Featured Project Keynote */}
+      {/* Band 2: Dark Featured Project Bento (100% 真实数据库项目) */}
       <section className={`${s.darkBand} ${s.reveal}`}>
         <div className={s.bandWrap}>
           <div className={s.sectionHeaderDark}>
@@ -167,7 +222,8 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
           </div>
 
           {featured && (
-            <div className={s.bentoHeroCard}>
+            <div className={s.bentoHeroCard} onPointerMove={handleBentoMove}>
+              <span className={s.bentoSheen} aria-hidden="true" />
               <div className={s.bentoHeroTop}>
                 <div className={s.bentoHeroText}>
                   <span className={s.bentoTag}>
@@ -175,20 +231,32 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
                   </span>
                   <h3>{featured.name}</h3>
                   <p>{featured.tagline}</p>
+                  {(featured.stack ?? []).length > 0 && (
+                    <div className={s.stackPills}>
+                      {featured.stack.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                  )}
                   <div className={s.bentoActions}>
                     <Link href={`/projects/${featured.slug}`} className={s.appleBlueBtnSm}>
                       深入了解
                     </Link>
-                    <span className={s.stackInline}>
-                      {(featured.stack ?? []).join(' · ')}
-                    </span>
+                    <Link href="/projects" className={s.appleLinkDarkSm}>
+                      查看全部作品 ›
+                    </Link>
                   </div>
                 </div>
               </div>
 
               {featured.coverUrl && (
                 <Link href={`/projects/${featured.slug}`} className={s.bentoCoverLink}>
-                  <img src={featured.coverUrl} alt={featured.name} className={s.bentoCoverImg} />
+                  <img
+                    ref={coverRef}
+                    src={featured.coverUrl}
+                    alt={featured.name}
+                    className={s.bentoCoverImg}
+                  />
                 </Link>
               )}
             </div>
@@ -196,45 +264,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         </div>
       </section>
 
-      {/* Band 3: Dark Interactive Engineering Pillars (Apple M-Chip Spec Style) */}
-      <section className={`${s.darkBandAlt} ${s.reveal}`}>
-        <div className={s.bandWrap}>
-          <div className={s.pillarHead}>
-            <p className={s.kickerDark}>{activePillar.eyebrow}</p>
-            <div className={s.pillarTabs} role="tablist" aria-label="核心工程维度">
-              {PILLARS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === pillarIdx}
-                  className={`${s.pillarTab} ${idx === pillarIdx ? s.pillarTabActive : ''}`}
-                  onClick={() => setPillarIdx(idx)}
-                >
-                  {item.tab}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className={s.pillarGrid}>
-            <div className={s.pillarCopy}>
-              <h3>{activePillar.headline}</h3>
-              <p>{activePillar.desc}</p>
-            </div>
-            <div className={s.pillarStats}>
-              {activePillar.stats.map((st) => (
-                <div key={st.label} className={s.statTile}>
-                  <strong>{st.num}</strong>
-                  <span>{st.label}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Band 4: Classic Apple Light Gray (#f5f5f7) Editorial Notes Band */}
+      {/* Band 3: Classic Apple Light Gray (#f5f5f7) Real-Data Notes + Dynamic Tag Filter */}
       <section className={`${s.lightBand} ${s.reveal}`}>
         <div className={s.bandWrap}>
           <div className={s.sectionHeaderLight}>
@@ -247,9 +277,32 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             </Link>
           </div>
 
+          {/* 基于真实文章标签的 Apple 胶囊筛选条 */}
+          {allTags.length > 1 && (
+            <div className={s.tagFilterRow} role="tablist" aria-label="按真实技术标签筛选笔记">
+              {allTags.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTag === tag}
+                  className={`${s.tagPill} ${activeTag === tag ? s.tagPillActive : ''}`}
+                  onClick={() => setActiveTag(tag)}
+                >
+                  {tag === '全部' ? '全部笔记' : `#${tag}`}
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className={s.notesGrid}>
-            {latestNotes.map((n) => (
-              <Link key={n.slug} href={`/notes/${n.slug}`} className={s.noteCard}>
+            {visibleNotes.map((n, idx) => (
+              <Link
+                key={n.slug}
+                href={`/notes/${n.slug}`}
+                className={s.noteCard}
+                style={{'--delay': `${idx * 65}ms`}}
+              >
                 <div className={s.noteMetaTop}>
                   <time>{String(n.date ?? '').slice(0, 10)}</time>
                   <span>{n.readingTime} 分钟阅读</span>
@@ -258,7 +311,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
                 <p>{n.excerpt}</p>
                 <div className={s.noteCardFoot}>
                   <div className={s.noteTags}>
-                    {(n.tags ?? []).slice(0, 2).map((tag) => (
+                    {(n.tags ?? []).slice(0, 3).map((tag) => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
@@ -270,11 +323,12 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         </div>
       </section>
 
-      {/* Band 5: Minimal Apple Closing CTA */}
+      {/* Band 4: Minimal Apple Closing CTA */}
       <section className={`${s.closingBand} ${s.reveal}`}>
+        <div className={s.closingGlow} aria-hidden="true" />
         <div className={s.closingInner}>
           <h2>期待与你一起，构建下一代产品。</h2>
-          <p>{author?.name || 'FHH'} · 全栈工程师 / AI 工程实践 · 颢华科技</p>
+          <p>{author?.name || 'FHH'} · {author?.role || '全栈工程师 / AI 工程实践'} · 颢华科技</p>
           <div className={s.heroCtaRow}>
             <Link href="/about" className={s.appleBlueBtn}>
               关于我与联系方式

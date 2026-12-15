@@ -62,11 +62,12 @@ export default function BlogNav() {
   const menuItems = [
     {label: '首页', href: '/', match: (p) => p === '/'},
     {label: 'Apple', href: '/apple', match: (p) => p.startsWith('/apple')},
-    {label: 'iOS', href: '/ios', match: (p) => p.startsWith('/ios')},
     {label: '作品', href: '/projects', match: (p) => p.startsWith('/projects')},
     {label: '笔记', href: '/notes', match: (p) => p.startsWith('/notes')},
     {label: '关于', href: '/about', match: (p) => p === '/about'},
   ]
+
+  const isAppleRoute = pathname.startsWith('/apple')
 
   const activeIndex = menuItems.findIndex((item) => item.match(pathname))
 
@@ -109,7 +110,7 @@ export default function BlogNav() {
 
   return (
     <>
-      <header className={s.header}>
+      <header className={`${s.header} ${isAppleRoute ? s.appleHeader : ''}`}>
         <div className={`m3-container ${s.inner}`}>
           <div className={s.left}>
             <Link href="/" className={s.brand} aria-label="颢华科技首页">

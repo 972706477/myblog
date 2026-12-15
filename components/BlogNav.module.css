@@ -7,6 +7,71 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--t-line);
+  transition: height 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease, border-color 260ms ease;
+}
+
+/* Apple 官网风格 48px 纯黑半透明全局导航 */
+.appleHeader {
+  height: 48px;
+  background-color: rgba(22, 22, 23, 0.82);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.appleHeader .brand {
+  color: #f5f5f7;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.appleHeader .brandIcon {
+  width: 22px;
+  height: 22px;
+}
+
+.appleHeader .navItem {
+  height: 48px;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(245, 245, 247, 0.78);
+}
+
+.appleHeader .navItem:hover,
+.appleHeader .navItem[aria-current="page"] {
+  color: #ffffff;
+}
+
+.appleHeader .navIndicator {
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+.appleHeader .searchBtn,
+.appleHeader .modeBtn {
+  height: 30px;
+  border-radius: 980px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(245, 245, 247, 0.86);
+}
+
+.appleHeader .modeBtn {
+  width: 30px;
+}
+
+.appleHeader .searchBtn:hover,
+.appleHeader .modeBtn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.appleHeader .kbd {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: rgba(245, 245, 247, 0.72);
+  font-size: 11px;
 }
 
 .inner {
