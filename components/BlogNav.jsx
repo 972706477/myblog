@@ -61,7 +61,10 @@ export default function BlogNav() {
 
   const menuItems = [
     {label: '首页', href: '/', match: (p) => p === '/'},
-    {label: '展厅', href: '/showcase', match: (p) => p.startsWith('/showcase')},
+    {label: '终末', href: '/showcase', match: (p) => p.startsWith('/showcase')},
+    {label: '空间', href: '/spatial', match: (p) => p.startsWith('/spatial')},
+    {label: '赛博', href: '/cyber', match: (p) => p.startsWith('/cyber')},
+    {label: '先锋', href: '/editorial', match: (p) => p.startsWith('/editorial')},
     {label: '作品', href: '/projects', match: (p) => p.startsWith('/projects')},
     {label: '笔记', href: '/notes', match: (p) => p.startsWith('/notes')},
     {label: '关于', href: '/about', match: (p) => p === '/about'},
