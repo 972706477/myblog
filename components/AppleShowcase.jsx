@@ -280,7 +280,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
 
         <div className={s.heroInner}>
           <p className={`${s.heroEyebrow} ${s.introStep1}`}>
-            颢华科技 · {author?.name || 'FHH'}
+            颢华科技
           </p>
           <h1 className={`${s.heroTitle} ${s.introStep2}`}>
             认真写代码，
