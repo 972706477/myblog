@@ -79,9 +79,7 @@
   background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, rgba(0, 113, 227, 0.1) 48%, transparent 72%);
 }
 
-.page[data-apple-mode="light"] .stageReflection {
-  opacity: 0.2;
-}
+
 
 .page[data-apple-mode="light"] .stageFloor {
   background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.14), transparent);
@@ -348,84 +346,367 @@
 }
 
 .stageVisual {
-  --rx: 0deg;
-  --ry: 0deg;
-  --sx: 0px;
-  --sy: 24px;
-  --shine-x: 50%;
-  --shine-y: 38%;
-  --shine-op: 0.35;
   --scroll-scale: 1;
   --scroll-ty: 0px;
 
   position: relative;
   z-index: 3;
   transform-style: preserve-3d;
-  transform: translate3d(0, var(--scroll-ty), 0) scale(var(--scroll-scale)) rotateX(var(--rx)) rotateY(var(--ry));
+  transform: translate3d(0, var(--scroll-ty), 0) scale(var(--scroll-scale));
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .crystalStack {
   position: relative;
-  width: 196px;
-  height: 196px;
-  transform-style: preserve-3d;
-  animation: crystalFloat 4.6s ease-in-out infinite;
-}
-
-.crystalEdge {
-  position: absolute;
-  transform-origin: 0 0;
-  backface-visibility: hidden;
+  width: min(256px, 74vw);
+  aspect-ratio: 1;
+  background: url('/images/brand-icon.png') center / 84% no-repeat;
+  animation: crystalFloat 5s ease-in-out infinite;
   pointer-events: none;
-  background:
-    linear-gradient(165deg, transparent 34%, #a8efffc9 35%, #5182d433 44%, transparent 45%),
-    linear-gradient(12deg, #0e2b6f 8%, transparent 38%, #a09af480 54%, transparent 55%),
-    linear-gradient(180deg, #defaff, #49b9ee 7%, #245ca1 30%, #132c61 72%, #458cd2 94%, #95e6ff);
-  filter: brightness(var(--edge-light));
 }
 
-.crystalEdge:nth-child(even) {
-  background:
-    linear-gradient(8deg, transparent 39%, #76d9ff88 40%, transparent 64%),
-    linear-gradient(175deg, #cefaff, #4279b7 26%, #172c67 51%, #6c60a5 78%, #b7edff);
+.crystalStack[data-ready] { background: none; }
+
+.crystalStack[data-ready]::after {
+  content: '';
+  position: absolute;
+  right: 11%;
+  top: 9%;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(ellipse 12% 50%, white, #8ce9ff 28%, transparent),
+              radial-gradient(ellipse 50% 12%, white, #8ce9ff 28%, transparent);
+  filter: drop-shadow(0 0 4px #55bcff);
 }
 
-.stageIcon {
-  position: relative;
+.crystalModel {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  display: block;
-  transform: translateZ(0);
-  filter: contrast(1.06) saturate(1.12) drop-shadow(var(--sx) var(--sy) 32px rgba(0, 113, 227, 0.42));
-  transition: filter 220ms ease;
+  opacity: 0;
+  filter: drop-shadow(0 12px 22px #007de440);
 }
 
-/* 严格按 H 轮廓遮罩的镜面折射高光 */
-.crystalSpecular {
+/* 底部柔光接触影（随晶体呼吸起伏） */
+.stageShadow {
+  position: absolute;
+  bottom: 26px;
+  width: 170px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.34) 0%, rgba(0, 113, 227, 0.12) 48%, transparent 74%);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
+  animation: shadowBreathe 4.6s ease-in-out infinite;
+}
+
+.stageFloor {
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.14), transparent);
+}
+
+.page[data-apple-mode="light"] .sectionTitleDark,
+.page[data-apple-mode="light"] .bentoHeroText h3,
+.page[data-apple-mode="light"] .closingInner h2 {
+  color: #1d1d1f;
+}
+
+.page[data-apple-mode="light"] .bentoHeroCard {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.page[data-apple-mode="light"] .bentoHeroText p {
+  color: #6e6e73;
+}
+
+.page[data-apple-mode="light"] .stackPills span {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #424245;
+}
+
+.page[data-apple-mode="light"] .bentoSheen {
+  background: radial-gradient(
+    420px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(0, 113, 227, 0.07),
+    transparent 65%
+  );
+}
+
+.page[data-apple-mode="light"] .darkSeg {
+  background: #e8e8ed;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.page[data-apple-mode="light"] .darkSegBtn {
+  color: #6e6e73;
+}
+
+.page[data-apple-mode="light"] .darkSegActive {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.page[data-apple-mode="light"] .closingGlow {
+  background: radial-gradient(ellipse at center, rgba(0, 113, 227, 0.1), transparent 70%);
+}
+
+.page a {
+  text-decoration: none;
+}
+
+/* Razor-thin Apple scroll progress hairline right under 48px nav */
+.progressTrack {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  z-index: 45;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.progressFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #0071e3, #6ac4ff, #f5f5f7);
+}
+
+/* Staggered Keynote Intro Choreography */
+.introStep1 { animation: appleRise 700ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+.introStep2 { animation: appleRise 820ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both; }
+.introStep3 { animation: appleRise 820ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both; }
+.introStep4 { animation: appleRise 820ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+.introStep5 { animation: appleRise 960ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both; }
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 780ms cubic-bezier(0.22, 1, 0.36, 1), transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Band 1: Pure Black Keynote Hero */
+.heroBand {
+  position: relative;
+  width: 100%;
+  background: #000000;
+  padding: 80px 32px 64px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.ribbonCanvas {
   position: absolute;
   inset: 0;
-  transform: translateZ(0.6px);
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  opacity: var(--shine-op);
-  mix-blend-mode: screen;
-  background: linear-gradient(112deg, transparent calc(var(--shine-x) - 11%), #cbfaff22 calc(var(--shine-x) - 5%), #ffffffbd var(--shine-x), #b9e7ff30 calc(var(--shine-x) + 2%), transparent calc(var(--shine-x) + 9%)), radial-gradient(
-    circle 75px at var(--shine-x) var(--shine-y),
-    rgba(255, 255, 255, 0.78) 0%,
-    rgba(125, 211, 252, 0.32) 42%,
+  z-index: 0;
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heroEyebrow {
+  margin: 0 0 14px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #86868b;
+}
+
+/* Titanium metallic sweeping sheen headline */
+.heroTitle {
+  margin: 0;
+  font-size: clamp(42px, 6.2vw, 82px);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  background: linear-gradient(
+    110deg,
+    #86868b 0%,
+    #f5f5f7 28%,
+    #ffffff 46%,
+    #7dd3fc 52%,
+    #f5f5f7 60%,
+    #86868b 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: appleRise 820ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both, titaniumSheen 7.5s ease-in-out infinite;
+}
+
+.heroSubtitle {
+  margin: 22px 0 0;
+  max-width: 600px;
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: #86868b;
+}
+
+.heroCtaRow {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.appleBlueBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 980px;
+  background: #0071e3;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.appleBlueBtn:hover {
+  background: #0077ed;
+  transform: scale(1.03);
+}
+
+.appleBlueBtnSm {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 20px;
+  border-radius: 980px;
+  background: #0071e3;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.appleBlueBtnSm:hover {
+  background: #0077ed;
+  transform: scale(1.03);
+}
+
+.appleLinkDark {
+  font-size: 17px;
+  color: #2997ff;
+}
+
+.appleLinkDark:hover {
+  text-decoration: underline;
+}
+
+.appleLinkDarkSm {
+  font-size: 14px;
+  color: #2997ff;
+}
+
+.appleLinkDarkSm:hover {
+  text-decoration: underline;
+}
+
+.appleLinkLight {
+  font-size: 17px;
+  color: #0066cc;
+}
+
+.appleLinkLight:hover {
+  text-decoration: underline;
+}
+
+/* Interactive 3D Sculptural Crystal Stage (No Ring, Pure Depth & Studio Reflection) */
+.heroStage {
+  position: relative;
+  width: min(540px, 100%);
+  height: 330px;
+  margin-top: 34px;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+}
+
+.stageGlow {
+  position: absolute;
+  width: 380px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 189, 248, 0.36) 0%,
+    rgba(0, 113, 227, 0.16) 46%,
     transparent 74%
   );
-  -webkit-mask-image: url('/images/brand-icon.png');
-  mask-image: url('/images/brand-icon.png');
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  transition: opacity 260ms ease;
+  filter: blur(42px);
+  pointer-events: none;
+  transition: transform 240ms ease, opacity 240ms ease;
+}
+
+.stageVisual {
+  --scroll-scale: 1;
+  --scroll-ty: 0px;
+
+  position: relative;
+  z-index: 3;
+  transform-style: preserve-3d;
+  transform: translate3d(0, var(--scroll-ty), 0) scale(var(--scroll-scale));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.crystalStack {
+  position: relative;
+  width: min(256px, 74vw);
+  aspect-ratio: 1;
+  background: url('/images/brand-icon.png') center / 84% no-repeat;
+  animation: crystalFloat 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.crystalStack[data-ready] { background: none; }
+
+.crystalStack[data-ready]::after {
+  content: '';
+  position: absolute;
+  right: 11%;
+  top: 9%;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(ellipse 12% 50%, white, #8ce9ff 28%, transparent),
+              radial-gradient(ellipse 50% 12%, white, #8ce9ff 28%, transparent);
+  filter: drop-shadow(0 0 4px #55bcff);
+}
+
+.crystalModel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  filter: drop-shadow(0 12px 22px #007de440);
 }
 
 /* 底部柔光接触影（随晶体呼吸起伏） */
@@ -907,8 +1188,8 @@
 }
 
 @keyframes crystalFloat {
-  0%, 100% { transform: translateY(0) rotateX(-6deg) rotateY(-12deg); }
-  50% { transform: translateY(-7px) rotateX(-3deg) rotateY(-6deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
 }
 
 @keyframes shadowBreathe {
@@ -956,7 +1237,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crystalStack { transform: rotateX(-5deg) rotateY(-10deg); }
+
 
   .introStep1,
   .introStep2,
@@ -966,7 +1247,6 @@
   .heroTitle,
   .crystalStack,
   .stageShadow,
-  .stageIcon,
   .stageOrbit,
   .noteCard {
     animation: none;

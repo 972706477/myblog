@@ -26,38 +26,6 @@ function normalizeTag(raw) {
   return CANONICAL_TAG[key.toLowerCase()] || key
 }
 
-// Coordinates trace the original 256 × 256 artwork. Each edge folds back
-// from the image plane to form a continuous wall of the crystal.
-const crystalProfiles = [
-  {depth: 32, points: [[37, 37], [87, 37], [89, 42], [89, 242], [86, 247], [38, 247], [36, 243], [36, 41]]},
-  {depth: 32, points: [[163, 37], [212, 37], [215, 41], [215, 243], [212, 247], [164, 247], [161, 242], [161, 42]]},
-  {depth: 12, points: [[11, 197], [89, 134], [164, 102], [240, 85], [163, 148], [87, 181]]},
-]
-
-function CrystalEdges() {
-  return crystalProfiles.map(({points, depth}, profile) => points.map(([x, y], index) => {
-    const [endX, endY] = points[(index + 1) % points.length]
-    const angle = Math.atan2(endY - y, endX - x)
-    const length = Math.hypot(endX - x, endY - y)
-    const scale = 196 / 256
-    return (
-      <span
-        key={profile + '-' + index}
-        aria-hidden="true"
-        className={s.crystalEdge}
-        style={{
-          left: x * scale,
-          top: y * scale,
-          width: length * scale + 0.35,
-          height: depth * scale,
-          transform: `rotateZ(${angle}rad) rotateX(90deg) scaleY(-1)`,
-          '--edge-light': 0.75 + 0.25 * Math.cos(angle - 0.8),
-        }}
-      />
-    )
-  }))
-}
-
 export default function AppleShowcase({projects = [], notes = [], author}) {
   const {mode} = useSiteTheme()
   const modeRef = useRef(mode)
@@ -255,35 +223,21 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     }
   }, [projIdx])
 
-  // 3. Hero 晶体 3D 鼠标陀螺仪跟手倾角 + 动态光源阴影与镜面高光折射
-  const handleStageMove = (e) => {
+  const crystalRef = useRef(null)
+  useEffect(() => {
+    const canvas = crystalRef.current
     const stage = heroStageRef.current
-    const visual = heroVisualRef.current
-    if (!stage || !visual) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const rect = stage.getBoundingClientRect()
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
-    visual.style.setProperty('--rx', `${(-ny * 20).toFixed(2)}deg`)
-    visual.style.setProperty('--ry', `${(nx * 24).toFixed(2)}deg`)
-    visual.style.setProperty('--sx', `${(-nx * 18).toFixed(1)}px`)
-    visual.style.setProperty('--sy', `${(22 - ny * 12).toFixed(1)}px`)
-    visual.style.setProperty('--shine-x', `${(50 + nx * 42).toFixed(1)}%`)
-    visual.style.setProperty('--shine-y', `${(40 + ny * 38).toFixed(1)}%`)
-    visual.style.setProperty('--shine-op', '0.76')
-  }
-
-  const handleStageLeave = () => {
-    const visual = heroVisualRef.current
-    if (!visual) return
-    visual.style.setProperty('--rx', '0deg')
-    visual.style.setProperty('--ry', '0deg')
-    visual.style.setProperty('--sx', '0px')
-    visual.style.setProperty('--sy', '24px')
-    visual.style.setProperty('--shine-x', '50%')
-    visual.style.setProperty('--shine-y', '38%')
-    visual.style.setProperty('--shine-op', '0.35')
-  }
+    if (!canvas || !stage || !canvas.getContext('webgl2', {alpha: true, antialias: true})) return
+    let active = true
+    let dispose
+    import('@/lib/crystal').then(({mountCrystal}) => {
+      if (active) dispose = mountCrystal(canvas, stage)
+    }).catch(() => { /* Keep the original artwork when WebGL is unavailable. */ })
+    return () => {
+      active = false
+      dispose?.()
+    }
+  }, [])
 
   const handleBentoMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
@@ -348,37 +302,14 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
           <div
             ref={heroStageRef}
             className={`${s.heroStage} ${s.introStep5}`}
-            onPointerMove={handleStageMove}
-            onPointerLeave={handleStageLeave}
           >
             <div ref={heroGlowRef} className={s.stageGlow} aria-hidden="true" />
             <div ref={heroVisualRef} className={s.stageVisual}>
-              <div className={s.crystalStack}>
-                <CrystalEdges />
-                {/* 主体 3D 晶体 H */}
-                <img
-                  src="/images/brand-icon.png"
-                  alt="颢华科技"
-                  width={196}
-                  height={196}
-                  draggable={false}
-                  className={s.stageIcon}
-                />
-                {/* 仅贴合 H 轮廓的镜面折射高光层 */}
-                <span className={s.crystalSpecular} aria-hidden="true" />
+              <div className={s.crystalStack} role="img" aria-label="颢华科技水晶 H">
+                <canvas ref={crystalRef} className={s.crystalModel} aria-hidden="true" />
               </div>
             </div>
-            {/* 玻璃展台底部柔光接触影 + 镜像倒影 */}
             <div className={s.stageShadow} aria-hidden="true" />
-            <img
-              src="/images/brand-icon.png"
-              alt=""
-              width={180}
-              height={180}
-              draggable={false}
-              aria-hidden="true"
-              className={s.stageReflection}
-            />
             <div className={s.stageFloor} aria-hidden="true" />
           </div>
         </div>
