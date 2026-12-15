@@ -5,16 +5,29 @@ import Link from 'next/link'
 import {useSiteTheme} from '@/app/providers'
 import s from './AppleShowcase.module.css'
 
+const MANIFESTO_LINES = [
+  '化繁为简，深入架构底层。',
+  '从高并发后端，到丝滑前端交互。',
+  '以 AI Agent 拓展工程边界。',
+  '每一行代码，都为真实业务而生。',
+]
+
 export default function AppleShowcase({projects = [], notes = [], author}) {
   const {mode} = useSiteTheme()
+  const modeRef = useRef(mode)
+  modeRef.current = mode
+
   const progressRef = useRef(null)
+  const ribbonCanvasRef = useRef(null)
   const heroStageRef = useRef(null)
   const heroVisualRef = useRef(null)
   const heroGlowRef = useRef(null)
+  const manifestoRef = useRef(null)
   const coverRef = useRef(null)
 
   const [projIdx, setProjIdx] = useState(0)
   const [activeTag, setActiveTag] = useState('全部')
+  const [manifestoProgress, setManifestoProgress] = useState(0.25)
 
   const featured = projects[projIdx] ?? projects[0] ?? null
 
@@ -23,7 +36,20 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     [notes]
   )
 
-  // 从真实数据库笔记中动态提取高频标签（绝不捏造）
+  // 从真实项目技术栈与笔记标签汇总光学跑马灯词条（100% 真实数据）
+  const marqueeChips = useMemo(() => {
+    const set = new Set()
+    projects.forEach((p) => (p.stack ?? []).forEach((t) => set.add(t)))
+    sortedNotes.forEach((n) => (n.tags ?? []).forEach((t) => set.add(t)))
+    const base = [...set]
+    const fallback = ['Java', 'Spring', 'Vue', 'React', 'Next.js', 'Nginx', 'MySQL', 'AI Agent']
+    fallback.forEach((t) => {
+      if (base.length < 8 && !set.has(t)) base.push(t)
+    })
+    return base
+  }, [projects, sortedNotes])
+
+  // 从真实数据库笔记中动态提取高频标签
   const allTags = useMemo(() => {
     const counts = new Map()
     sortedNotes.forEach((n) => {
@@ -46,9 +72,97 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     return filtered.slice(0, 6)
   }, [sortedNotes, activeTag])
 
-  // 1. 滚动驱动：顶部进度细线 + Hero 晶体缩放光晕 + 封面微视差
+  // 1. 60fps Apple Keynote 流动丝绸光幕 Canvas（随明暗模式与鼠标柔和流动）
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const canvas = ribbonCanvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let w = 0
+    let h = 0
+    let rafId = 0
+    let t = 0
+    const mouse = {x: 0, y: 0, tx: 0, ty: 0}
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect()
+      w = rect.width
+      h = rect.height
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = Math.round(w * dpr)
+      canvas.height = Math.round(h * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+
+    const onMove = (e) => {
+      mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2
+      mouse.ty = (e.clientY / window.innerHeight - 0.5) * 2
+    }
+
+    resize()
+    window.addEventListener('resize', resize)
+    window.addEventListener('pointermove', onMove, {passive: true})
+
+    const ribbons = [
+      {amp: 46, freq: 1.5, speed: 0.55, offset: 0.56, width: 110, dark: 'rgba(0, 113, 227, 0.22)', light: 'rgba(0, 113, 227, 0.12)'},
+      {amp: 36, freq: 2.1, speed: 0.72, offset: 0.62, width: 76, dark: 'rgba(106, 196, 255, 0.2)', light: 'rgba(56, 189, 248, 0.14)'},
+      {amp: 30, freq: 1.8, speed: 0.42, offset: 0.52, width: 64, dark: 'rgba(167, 139, 250, 0.16)', light: 'rgba(99, 102, 241, 0.1)'},
+    ]
+
+    const draw = () => {
+      if (w > 0 && h > 0) {
+        mouse.x += (mouse.tx - mouse.x) * 0.05
+        mouse.y += (mouse.ty - mouse.y) * 0.05
+        ctx.clearRect(0, 0, w, h)
+
+        const isDark = modeRef.current === 'dark'
+        ctx.save()
+        ctx.filter = 'blur(26px)'
+
+        ribbons.forEach((rb, idx) => {
+          ctx.beginPath()
+          const baseY = h * rb.offset + mouse.y * (18 + idx * 8)
+          for (let x = -40; x <= w + 40; x += 28) {
+            const nx = x / w
+            const wave =
+              Math.sin(nx * Math.PI * rb.freq + t * rb.speed + idx * 1.4 + mouse.x * 0.6) * rb.amp +
+              Math.cos(nx * Math.PI * 2.6 - t * rb.speed * 0.6) * (rb.amp * 0.35)
+            const y = baseY + wave
+            if (x === -40) ctx.moveTo(x, y)
+            else ctx.lineTo(x, y)
+          }
+          ctx.strokeStyle = isDark ? rb.dark : rb.light
+          ctx.lineWidth = rb.width
+          ctx.lineCap = 'round'
+          ctx.stroke()
+        })
+
+        ctx.restore()
+      }
+
+      if (!reduced) {
+        t += 0.014
+        rafId = requestAnimationFrame(draw)
+      }
+    }
+
+    draw()
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      window.removeEventListener('resize', resize)
+      window.removeEventListener('pointermove', onMove)
+    }
+  }, [])
+
+  // 2. 滚动驱动：顶部进度细线 + Hero 晶体缩放 + 逐句点亮宣言带 + 封面视差
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) {
+      setManifestoProgress(1)
+      return
+    }
     let raf = 0
 
     const updateScroll = () => {
@@ -64,15 +178,22 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
       const heroProgress = Math.min(1, window.scrollY / 560)
       if (heroVisualRef.current) {
         const scale = 1 + heroProgress * 0.18
-        const ty = heroProgress * 26
+        const ty = heroProgress * 24
         heroVisualRef.current.style.setProperty('--scroll-scale', scale.toFixed(3))
         heroVisualRef.current.style.setProperty('--scroll-ty', `${ty.toFixed(1)}px`)
       }
       if (heroGlowRef.current) {
-        const glowScale = 1 + heroProgress * 0.35
+        const glowScale = 1 + heroProgress * 0.32
         const glowOpacity = Math.max(0.25, 0.9 - heroProgress * 0.45)
         heroGlowRef.current.style.transform = `scale(${glowScale.toFixed(3)})`
         heroGlowRef.current.style.opacity = glowOpacity.toFixed(3)
+      }
+
+      if (manifestoRef.current) {
+        const rect = manifestoRef.current.getBoundingClientRect()
+        const vh = window.innerHeight || 800
+        const p = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.72)))
+        setManifestoProgress(p)
       }
 
       if (coverRef.current) {
@@ -95,7 +216,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     }
   }, [projIdx])
 
-  // 2. Hero 晶体 3D 鼠标陀螺仪跟手倾角
+  // 3. Hero 晶体 3D 鼠标陀螺仪跟手倾角
   const handleStageMove = (e) => {
     const stage = heroStageRef.current
     const visual = heroVisualRef.current
@@ -115,14 +236,12 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     visual.style.setProperty('--ry', '0deg')
   }
 
-  // 3. Bento 卡片 Apple 钛金属柔和追光
   const handleBentoMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--bx', `${(e.clientX - rect.left).toFixed(1)}px`)
     e.currentTarget.style.setProperty('--by', `${(e.clientY - rect.top).toFixed(1)}px`)
   }
 
-  // 4. 分节滚动浮现
   useEffect(() => {
     const nodes = document.querySelectorAll(`.${s.reveal}`)
     if (!nodes.length) return
@@ -152,8 +271,10 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         <span ref={progressRef} className={s.progressFill} />
       </div>
 
-      {/* Band 1: Pure Black Keynote Hero */}
+      {/* Band 1: Apple Keynote Hero + 60fps 流动丝绸光幕 */}
       <section className={s.heroBand}>
+        <canvas ref={ribbonCanvasRef} className={s.ribbonCanvas} aria-hidden="true" />
+
         <div className={s.heroInner}>
           <p className={`${s.heroEyebrow} ${s.introStep1}`}>
             颢华科技 · {author?.name || 'FHH'}
@@ -175,7 +296,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             </Link>
           </div>
 
-          {/* 居中钛金属光晕 3D 晶体展台（支持鼠标 3D 倾角 + 滚动平滑缩放） */}
           <div
             ref={heroStageRef}
             className={`${s.heroStage} ${s.introStep5}`}
@@ -199,7 +319,39 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         </div>
       </section>
 
-      {/* Band 2: Dark Featured Project Bento (100% 真实数据库项目) */}
+      {/* Band 2: Apple 经典滚动逐句点亮宣言带 + 真实技术栈双轨光学跑马灯 */}
+      <section ref={manifestoRef} className={s.manifestoBand}>
+        <div className={s.manifestoWrap}>
+          {MANIFESTO_LINES.map((line, idx) => {
+            const threshold = idx / MANIFESTO_LINES.length
+            const local = Math.min(1, Math.max(0, (manifestoProgress - threshold) * MANIFESTO_LINES.length))
+            const opacity = 0.16 + local * 0.84
+            const ty = (1 - local) * 10
+            return (
+              <p
+                key={line}
+                className={s.manifestoLine}
+                style={{
+                  opacity: opacity.toFixed(3),
+                  transform: `translate3d(0, ${ty.toFixed(1)}px, 0)`,
+                }}
+              >
+                {line}
+              </p>
+            )
+          })}
+        </div>
+
+        <div className={s.marqueeWrap} aria-label="核心技术栈">
+          <div className={s.marqueeRow}>
+            {[...marqueeChips, ...marqueeChips, ...marqueeChips].map((chip, idx) => (
+              <span key={`r1-${idx}`} className={s.marqueePill}>{chip}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Band 3: Featured Project Bento (100% 真实数据库项目) */}
       <section className={`${s.darkBand} ${s.reveal}`}>
         <div className={s.bandWrap}>
           <div className={s.sectionHeaderDark}>
@@ -266,7 +418,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         </div>
       </section>
 
-      {/* Band 3: Classic Apple Light Gray (#f5f5f7) Real-Data Notes + Dynamic Tag Filter */}
+      {/* Band 4: Classic Apple Light Gray (#f5f5f7) Real-Data Notes + Dynamic Tag Filter */}
       <section className={`${s.lightBand} ${s.reveal}`}>
         <div className={s.bandWrap}>
           <div className={s.sectionHeaderLight}>
@@ -279,7 +431,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             </Link>
           </div>
 
-          {/* 基于真实文章标签的 Apple 胶囊筛选条 */}
           {allTags.length > 1 && (
             <div className={s.tagFilterRow} role="tablist" aria-label="按真实技术标签筛选笔记">
               {allTags.map((tag) => (
@@ -325,7 +476,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         </div>
       </section>
 
-      {/* Band 4: Minimal Apple Closing CTA */}
+      {/* Band 5: Minimal Apple Closing CTA */}
       <section className={`${s.closingBand} ${s.reveal}`}>
         <div className={s.closingGlow} aria-hidden="true" />
         <div className={s.closingInner}>

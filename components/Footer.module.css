@@ -38,3 +38,71 @@
 .link:hover {
   color: var(--t-accent);
 }
+
+/* Apple 官网无割裂通栏页脚 */
+.appleDark,
+.appleLight {
+  margin-top: 0;
+  padding: 26px 0 34px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+.appleDark {
+  background: #111112;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.appleLight {
+  background: #f5f5f7;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.appleWrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.appleDark .inner,
+.appleLight .inner {
+  border-top: none;
+  padding-top: 0;
+}
+
+.appleDark .copy {
+  color: #86868b;
+  font-size: 12px;
+}
+
+.appleDark .link {
+  color: #a1a1a6;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.appleDark .link:hover {
+  color: #f5f5f7;
+}
+
+.appleLight .copy {
+  color: #6e6e73;
+  font-size: 12px;
+}
+
+.appleLight .link {
+  color: #424245;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.appleLight .link:hover {
+  color: #1d1d1f;
+}
+
+@media (max-width: 1024px) {
+  .appleWrap {
+    padding: 0 24px;
+  }
+}
