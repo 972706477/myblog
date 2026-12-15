@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <!-- Deep obsidian studio background matching .featuredCard -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050C17"/>
+      <stop offset="52%" stop-color="#0A1B30"/>
+      <stop offset="100%" stop-color="#071322"/>
+    </linearGradient>
+
+    <radialGradient id="glowLeft" cx="34%" cy="54%" r="42%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#0284C7" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#07111E" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowRight" cx="74%" cy="44%" r="36%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#0284C7" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#07111E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Precision dot grid pattern -->
+    <pattern id="dotGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="18" r="1.15" fill="#38BDF8" fill-opacity="0.16"/>
+    </pattern>
+
+    <!-- Isometric battery chassis gradients -->
+    <linearGradient id="chassisTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172C47"/>
+      <stop offset="100%" stop-color="#0C1B2E"/>
+    </linearGradient>
+    <linearGradient id="chassisLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D1E34"/>
+      <stop offset="100%" stop-color="#07101D"/>
+    </linearGradient>
+    <linearGradient id="chassisRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#112640"/>
+      <stop offset="100%" stop-color="#081424"/>
+    </linearGradient>
+
+    <!-- Active illuminated cell gradients -->
+    <linearGradient id="cellTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3C60"/>
+      <stop offset="100%" stop-color="#102540"/>
+    </linearGradient>
+    <linearGradient id="cellTopActive" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="cellLeftActive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0C3559"/>
+    </linearGradient>
+    <linearGradient id="cellRightActive" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#08243E"/>
+    </linearGradient>
+
+    <!-- Laser scan sheet gradient -->
+    <linearGradient id="scanSheet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.65"/>
+    </linearGradient>
+
+    <!-- Optical glass passport card -->
+    <linearGradient id="glassCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#112742" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#081425" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="glassBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.58"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.42"/>
+    </linearGradient>
+
+    <!-- Waveform fill & stroke -->
+    <linearGradient id="waveStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="45%" stop-color="#38BDF8"/>
+      <stop offset="80%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="waveArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Progress bar gradient -->
+    <linearGradient id="barCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="barIndigo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#020812" flood-opacity="0.72"/>
+    </filter>
+  </defs>
+
+  <!-- Base background & subtle ambient optics -->
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#dotGrid)"/>
+  <rect width="1600" height="900" fill="url(#glowLeft)"/>
+  <rect width="1600" height="900" fill="url(#glowRight)"/>
+
+  <!-- Subtle architectural calibration rings -->
+  <g fill="none" stroke="#38BDF8" stroke-opacity="0.09" stroke-width="1">
+    <circle cx="540" cy="490" r="240"/>
+    <circle cx="540" cy="490" r="350" stroke-dasharray="4 10"/>
+    <circle cx="540" cy="490" r="460" stroke-opacity="0.05"/>
+  </g>
+
+  <!-- Isometric Battery Pack Assembly (Left-Center) -->
+  <g transform="translate(80, 45)">
+    <!-- Ground shadow -->
+    <polygon points="460,720 820,535 460,350 100,535" fill="#020812" fill-opacity="0.65" filter="url(#softGlow)"/>
+
+    <!-- Outer anodized titanium chassis -->
+    <!-- Top face -->
+    <polygon points="460,290 790,460 460,630 130,460" fill="url(#chassisTop)" stroke="#7DD3FC" stroke-opacity="0.28" stroke-width="1.5"/>
+    <!-- Left face -->
+    <polygon points="130,460 460,630 460,715 130,545" fill="url(#chassisLeft)" stroke="#38BDF8" stroke-opacity="0.2" stroke-width="1.2"/>
+    <!-- Right face -->
+    <polygon points="790,460 460,630 460,715 790,545" fill="url(#chassisRight)" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1.2"/>
+
+    <!-- Side machined cooling fins (left wall) -->
+    <g stroke="#38BDF8" stroke-opacity="0.26" stroke-width="2" stroke-linecap="round">
+      <line x1="175" y1="510" x2="175" y2="544"/>
+      <line x1="205" y1="525" x2="205" y2="559"/>
+      <line x1="235" y1="541" x2="235" y2="575"/>
+      <line x1="265" y1="556" x2="265" y2="590"/>
+      <line x1="295" y1="572" x2="295" y2="606"/>
+    </g>
+
+    <!-- Recessed cell bay -->
+    <polygon points="460,322 736,464 460,606 184,464" fill="#060F1D" stroke="#38BDF8" stroke-opacity="0.2" stroke-width="1"/>
+
+    <!-- 6 Prismatic Battery Cells (2x3 isometric array) -->
+    <!-- Cell 1 (back-left) -->
+    <g transform="translate(0, -14)">
+      <polygon points="460,350 536,389 460,428 384,389" fill="url(#cellTop)" stroke="#7DD3FC" stroke-opacity="0.35" stroke-width="1.2"/>
+      <polygon points="384,389 460,428 460,478 384,439" fill="#0B1B30" stroke="#38BDF8" stroke-opacity="0.18"/>
+      <polygon points="536,389 460,428 460,478 536,439" fill="#0F2440" stroke="#38BDF8" stroke-opacity="0.22"/>
+    </g>
+
+    <!-- Cell 2 (mid-left) -->
+    <g transform="translate(-88, 31)">
+      <polygon points="460,350 536,389 460,428 384,389" fill="url(#cellTop)" stroke="#7DD3FC" stroke-opacity="0.35" stroke-width="1.2"/>
+      <polygon points="384,389 460,428 460,478 384,439" fill="#0B1B30" stroke="#38BDF8" stroke-opacity="0.18"/>
+      <polygon points="536,389 460,428 460,478 536,439" fill="#0F2440" stroke="#38BDF8" stroke-opacity="0.22"/>
+    </g>
+
+    <!-- Cell 3 (front-left) -->
+    <g transform="translate(-176, 76)">
+      <polygon points="460,350 536,389 460,428 384,389" fill="url(#cellTop)" stroke="#7DD3FC" stroke-opacity="0.35" stroke-width="1.2"/>
+      <polygon points="384,389 460,428 460,478 384,439" fill="#0B1B30" stroke="#38BDF8" stroke-opacity="0.18"/>
+      <polygon points="536,389 460,428 460,478 536,439" fill="#0F2440" stroke="#38BDF8" stroke-opacity="0.22"/>
+    </g>
+
+    <!-- Cell 4 (back-right) -->
+    <g transform="translate(92, 33)">
+      <polygon points="460,350 536,389 460,428 384,389" fill="url(#cellTop)" stroke="#7DD3FC" stroke-opacity="0.35" stroke-width="1.2"/>
+      <polygon points="384,389 460,428 460,478 384,439" fill="#0B1B30" stroke="#38BDF8" stroke-opacity="0.18"/>
+      <polygon points="536,389 460,428 460,478 536,439" fill="#0F2440" stroke="#38BDF8" stroke-opacity="0.22"/>
+    </g>
+
+    <!-- Cell 5 (ACTIVE SCANNED HERO CELL - elevated & illuminated!) -->
+    <g transform="translate(4, 62)">
+      <polygon points="460,342 536,381 460,420 384,381" fill="url(#cellTopActive)" stroke="#E0F2FE" stroke-opacity="0.9" stroke-width="1.5"/>
+      <polygon points="384,381 460,420 460,486 384,447" fill="url(#cellLeftActive)" stroke="#7DD3FC" stroke-opacity="0.5"/>
+      <polygon points="536,381 460,420 460,486 536,447" fill="url(#cellRightActive)" stroke="#7DD3FC" stroke-opacity="0.6"/>
+      <!-- Subtle top terminal bar -->
+      <line x1="435" y1="378" x2="485" y2="384" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Cell 6 (front-right) -->
+    <g transform="translate(-84, 123)">
+      <polygon points="460,350 536,389 460,428 384,389" fill="url(#cellTop)" stroke="#7DD3FC" stroke-opacity="0.4" stroke-width="1.2"/>
+      <polygon points="384,389 460,428 460,478 384,439" fill="#0B1B30" stroke="#38BDF8" stroke-opacity="0.18"/>
+      <polygon points="536,389 460,428 460,478 536,439" fill="#0F2440" stroke="#38BDF8" stroke-opacity="0.26"/>
+    </g>
+
+    <!-- Optical diagnostic laser scan plane -->
+    <polygon points="315,245 645,415 645,510 315,340" fill="url(#scanSheet)"/>
+    <line x1="315" y1="340" x2="645" y2="510" stroke="#BAE6FD" stroke-width="2.5" filter="url(#softGlow)"/>
+
+    <!-- Front luminous status light strip on right chassis bevel -->
+    <line x1="510" y1="646" x2="736" y2="530" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- Telemetry Leader Line connecting Active Cell to Glass Passport -->
+  <g fill="none">
+    <circle cx="544" cy="488" r="6" fill="#E0F2FE" filter="url(#softGlow)"/>
+    <circle cx="544" cy="488" r="14" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5"/>
+    <polyline points="558,488 730,360 878,360" stroke="#38BDF8" stroke-opacity="0.72" stroke-width="1.8" stroke-dasharray="5 5"/>
+    <circle cx="878" cy="360" r="4.5" fill="#38BDF8"/>
+  </g>
+
+  <!-- Floating Translucent Smoked-Glass Digital Battery Passport Card (Right) -->
+  <g transform="translate(888, 175)" filter="url(#cardShadow)">
+    <rect width="585" height="530" rx="24" fill="url(#glassCard)" stroke="url(#glassBorder)" stroke-width="1.6"/>
+    <!-- Top specular rim -->
+    <line x1="28" y1="1.2" x2="557" y2="1.2" stroke="#E0F2FE" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <!-- Card Header -->
+    <circle cx="44" cy="48" r="5.5" fill="#38BDF8" filter="url(#softGlow)"/>
+    <text x="64" y="53" fill="#E2E8F0" font-family="Inter, SF Pro Display, Segoe UI, sans-serif" font-size="16" font-weight="600" letter-spacing="2">HERTZ · BATTERY PASSPORT</text>
+    <rect x="444" y="32" width="106" height="32" rx="16" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <text x="497" y="53" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="14" font-weight="600">SOH 98.4%</text>
+
+    <line x1="34" y1="84" x2="551" y2="84" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="1"/>
+
+    <!-- Impedance & Voltage Telemetry Chart -->
+    <text x="36" y="116" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13" letter-spacing="1">DIAGNOSTIC TELEMETRY · IMPEDANCE SPECTRUM</text>
+    <g transform="translate(36, 134)">
+      <rect width="513" height="162" rx="14" fill="#06101E" fill-opacity="0.72" stroke="#38BDF8" stroke-opacity="0.15"/>
+      <!-- Horizontal reference lines -->
+      <g stroke="#38BDF8" stroke-opacity="0.1" stroke-width="1">
+        <line x1="16" y1="42" x2="497" y2="42"/>
+        <line x1="16" y1="82" x2="497" y2="82"/>
+        <line x1="16" y1="122" x2="497" y2="122"/>
+      </g>
+      <!-- Area under curve -->
+      <path d="M18,124 C76,120 112,54 168,60 C224,66 254,106 310,92 C366,78 408,34 495,46 L495,146 L18,146 Z" fill="url(#waveArea)"/>
+      <!-- Luminous waveform curve -->
+      <path d="M18,124 C76,120 112,54 168,60 C224,66 254,106 310,92 C366,78 408,34 495,46" fill="none" stroke="url(#waveStroke)" stroke-width="3.2" stroke-linecap="round" filter="url(#softGlow)"/>
+      <!-- Highlight telemetry node -->
+      <circle cx="412" cy="47" r="5" fill="#F0F9FF" stroke="#38BDF8" stroke-width="2.5"/>
+      <line x1="412" y1="54" x2="412" y2="146" stroke="#38BDF8" stroke-opacity="0.3" stroke-dasharray="3 4"/>
+    </g>
+
+    <!-- Bottom row: Geometric QR Identity + Health Metrics -->
+    <!-- Left: Crisp Geometric QR Identity Matrix -->
+    <g transform="translate(36, 326)">
+      <rect width="166" height="166" rx="16" fill="#06101E" fill-opacity="0.82" stroke="#38BDF8" stroke-opacity="0.28"/>
+      <!-- QR Finder Patterns -->
+      <g fill="none" stroke="#7DD3FC" stroke-width="4.5">
+        <rect x="20" y="20" width="34" height="34" rx="5"/>
+        <rect x="112" y="20" width="34" height="34" rx="5"/>
+        <rect x="20" y="112" width="34" height="34" rx="5"/>
+      </g>
+      <g fill="#38BDF8">
+        <rect x="30" y="30" width="14" height="14" rx="2.5"/>
+        <rect x="122" y="30" width="14" height="14" rx="2.5"/>
+        <rect x="30" y="122" width="14" height="14" rx="2.5"/>
+        <!-- Clean geometric QR data modules -->
+        <rect x="68" y="22" width="10" height="10" rx="2"/>
+        <rect x="86" y="22" width="12" height="10" rx="2"/>
+        <rect x="74" y="40" width="22" height="10" rx="2" fill="#7DD3FC"/>
+        <rect x="22" y="70" width="12" height="12" rx="2"/>
+        <rect x="44" y="68" width="14" height="14" rx="2.5" fill="#7DD3FC"/>
+        <rect x="68" y="68" width="26" height="26" rx="5" fill="#38BDF8" fill-opacity="0.88"/>
+        <rect x="104" y="68" width="14" height="12" rx="2"/>
+        <rect x="128" y="68" width="18" height="14" rx="2.5" fill="#818CF8"/>
+        <rect x="24" y="92" width="28" height="10" rx="2"/>
+        <rect x="106" y="92" width="16" height="12" rx="2" fill="#7DD3FC"/>
+        <rect x="132" y="92" width="14" height="24" rx="2.5"/>
+        <rect x="70" y="108" width="14" height="14" rx="2.5"/>
+        <rect x="94" y="114" width="26" height="12" rx="2.5" fill="#7DD3FC"/>
+        <rect x="68" y="132" width="24" height="14" rx="2.5" fill="#818CF8"/>
+        <rect x="102" y="134" width="16" height="12" rx="2"/>
+        <rect x="128" y="130" width="18" height="16" rx="3" fill="#38BDF8"/>
+      </g>
+    </g>
+
+    <!-- Right: Structured Battery Passport Metrics -->
+    <g transform="translate(226, 330)">
+      <text x="0" y="16" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">CELL BALANCE</text>
+      <text x="322" y="16" text-anchor="end" fill="#E0F2FE" font-family="ui-monospace, monospace" font-size="14" font-weight="600">99.1%</text>
+      <rect x="0" y="28" width="322" height="8" rx="4" fill="#102540"/>
+      <rect x="0" y="28" width="314" height="8" rx="4" fill="url(#barCyan)"/>
+
+      <text x="0" y="72" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">THERMAL STABILITY</text>
+      <text x="322" y="72" text-anchor="end" fill="#E0F2FE" font-family="ui-monospace, monospace" font-size="14" font-weight="600">24.6 °C</text>
+      <rect x="0" y="84" width="322" height="8" rx="4" fill="#102540"/>
+      <rect x="0" y="84" width="276" height="8" rx="4" fill="url(#barIndigo)"/>
+
+      <text x="0" y="128" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">PASSPORT VERIFIED</text>
+      <text x="322" y="128" text-anchor="end" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="14" font-weight="600">ID · HZ-2026</text>
+      <rect x="0" y="140" width="322" height="8" rx="4" fill="#102540"/>
+      <rect x="0" y="140" width="302" height="8" rx="4" fill="url(#barCyan)"/>
+    </g>
+  </g>
+</svg>
