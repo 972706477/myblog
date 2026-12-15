@@ -3,6 +3,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react'
 import Link from 'next/link'
 import {useSiteTheme} from '@/app/providers'
+import CrystalH3D from './CrystalH3D'
 import s from './AppleShowcase.module.css'
 
 const CANONICAL_TAG = {
@@ -313,49 +314,12 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             </Link>
           </div>
 
-          <div
-            ref={heroStageRef}
-            className={`${s.heroStage} ${s.introStep5}`}
-            onPointerMove={handleStageMove}
-            onPointerLeave={handleStageLeave}
-          >
+          <div className={`${s.heroStage} ${s.introStep5}`}>
             <div ref={heroGlowRef} className={s.stageGlow} aria-hidden="true" />
             <div ref={heroVisualRef} className={s.stageVisual}>
-              <div className={s.crystalStack}>
-                {/* 底层厚度视差投影（塑造真实 3D 实体厚度） */}
-                <img
-                  src="/images/brand-icon.png"
-                  alt=""
-                  width={196}
-                  height={196}
-                  draggable={false}
-                  aria-hidden="true"
-                  className={s.crystalBackDepth}
-                />
-                {/* 主体 3D 晶体 H */}
-                <img
-                  src="/images/brand-icon.png"
-                  alt="颢华科技"
-                  width={196}
-                  height={196}
-                  draggable={false}
-                  className={s.stageIcon}
-                />
-                {/* 仅贴合 H 轮廓的镜面折射高光层 */}
-                <span className={s.crystalSpecular} aria-hidden="true" />
-              </div>
+              <CrystalH3D height={300} />
             </div>
-            {/* 玻璃展台底部柔光接触影 + 镜像倒影 */}
-            <div className={s.stageShadow} aria-hidden="true" />
-            <img
-              src="/images/brand-icon.png"
-              alt=""
-              width={180}
-              height={180}
-              draggable={false}
-              aria-hidden="true"
-              className={s.stageReflection}
-            />
+            <span className={s.stageDragHint}>拖动可 360° 旋转</span>
             <div className={s.stageFloor} aria-hidden="true" />
           </div>
         </div>
