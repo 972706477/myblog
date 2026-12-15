@@ -320,18 +320,15 @@
   text-decoration: underline;
 }
 
-/* Interactive Studio-Lit Ray-Traced Crystal H Stage (100% Faithful, Zero Card Tilt) */
+/* Interactive 3D Sculptural Crystal Stage (No Ring, Pure Depth & Studio Reflection) */
 .heroStage {
-  --lx: 50%;
-  --ly: 42%;
-  --lop: 0.45;
-
   position: relative;
-  width: min(560px, 100%);
+  width: min(540px, 100%);
   height: 330px;
-  margin-top: 28px;
+  margin-top: 34px;
   display: grid;
   place-items: center;
+  perspective: 900px;
 }
 
 .stageGlow {
@@ -341,87 +338,80 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(56, 189, 248, 0.28) 0%,
-    rgba(139, 92, 246, 0.14) 48%,
+    rgba(56, 189, 248, 0.36) 0%,
+    rgba(0, 113, 227, 0.16) 46%,
     transparent 74%
   );
-  filter: blur(44px);
+  filter: blur(42px);
   pointer-events: none;
   transition: transform 240ms ease, opacity 240ms ease;
 }
 
-/* 随鼠标游走的工作室环境补光灯 */
-.stageLightRig {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  opacity: var(--lop);
-  background: radial-gradient(
-    220px circle at var(--lx) var(--ly),
-    rgba(125, 211, 252, 0.22) 0%,
-    rgba(167, 139, 250, 0.12) 42%,
-    transparent 72%
-  );
-  transition: opacity 280ms ease;
-}
-
 .stageVisual {
+  --rx: 0deg;
+  --ry: 0deg;
+  --sx: 0px;
+  --sy: 24px;
+  --shine-x: 50%;
+  --shine-y: 38%;
+  --shine-op: 0.35;
   --scroll-scale: 1;
   --scroll-ty: 0px;
 
   position: relative;
   z-index: 3;
-  transform: translate3d(0, var(--scroll-ty), 0) scale(var(--scroll-scale));
+  transform-style: preserve-3d;
+  transform: translate3d(0, var(--scroll-ty), 0) scale(var(--scroll-scale)) rotateX(var(--rx)) rotateY(var(--ry));
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-.crystalSculpture {
+.crystalStack {
   position: relative;
-  width: 248px;
-  height: 248px;
-  display: grid;
-  place-items: center;
-  animation: crystalFloat 4.8s ease-in-out infinite;
+  width: 196px;
+  height: 196px;
+  transform-style: preserve-3d;
+  animation: crystalFloat 4.6s ease-in-out infinite;
 }
 
-/* 黑夜模式：原图 2 高清光追原图 + 边缘羽化与 screen/lighten 无缝融入纯黑背景 */
-.crystalDarkImg {
-  width: 248px;
-  height: 248px;
-  object-fit: contain;
-  display: block;
-  mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 58%, transparent 94%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 58%, transparent 94%);
-  filter: contrast(1.06) saturate(1.08);
-}
-
-/* 白天模式：同款精抠透明蓝宝石晶体 */
-.crystalLightImg {
-  width: 204px;
-  height: 204px;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 22px 34px rgba(0, 113, 227, 0.24));
-}
-
-/* 晶体内部动态扫光折射（仅在晶体轮廓内流动） */
-.crystalCaustic {
+/* 背面 Z 轴厚度层：倾斜时露出立体厚度纵深 */
+.crystalBackDepth {
   position: absolute;
-  inset: 22px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateZ(-14px) scale(1.015);
+  filter: brightness(0.45) saturate(1.5) blur(1.2px);
+  opacity: 0.72;
   pointer-events: none;
+}
+
+.stageIcon {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transform: translateZ(0);
+  filter: contrast(1.06) saturate(1.12) drop-shadow(var(--sx) var(--sy) 32px rgba(0, 113, 227, 0.42));
+  transition: filter 220ms ease;
+}
+
+/* 严格按 H 轮廓遮罩的镜面折射高光 */
+.crystalSpecular {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(8px);
+  pointer-events: none;
+  opacity: var(--shine-op);
   mix-blend-mode: screen;
-  opacity: 0.55;
-  background: linear-gradient(
-    118deg,
-    transparent 34%,
-    rgba(224, 242, 254, 0.65) 48%,
-    rgba(167, 139, 250, 0.32) 54%,
-    transparent 66%
+  background: radial-gradient(
+    circle 105px at var(--shine-x) var(--shine-y),
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(125, 211, 252, 0.32) 42%,
+    transparent 74%
   );
-  background-size: 260% 260%;
   -webkit-mask-image: url('/images/brand-icon.png');
   mask-image: url('/images/brand-icon.png');
   -webkit-mask-size: contain;
@@ -430,66 +420,46 @@
   mask-repeat: no-repeat;
   -webkit-mask-position: center;
   mask-position: center;
-  animation: causticSweep 5.6s ease-in-out infinite;
+  transition: opacity 260ms ease;
 }
 
-/* 钻石切面周期微闪星芒 */
-.glint {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  pointer-events: none;
-  background: radial-gradient(circle, #ffffff 0%, rgba(125, 211, 252, 0.7) 30%, transparent 70%);
-  clip-path: polygon(50% 0%, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0% 50%, 42% 42%);
-  opacity: 0;
-}
-
-.glint1 {
-  top: 40%;
-  right: 33%;
-  animation: starGlint 4.4s ease-in-out 0.6s infinite;
-}
-
-.glint2 {
-  bottom: 36%;
-  left: 33%;
-  width: 14px;
-  height: 14px;
-  animation: starGlint 4.4s ease-in-out 2.8s infinite;
-}
-
-/* 底部柔光接触影 */
+/* 底部柔光接触影（随晶体呼吸起伏） */
 .stageShadow {
   position: absolute;
-  bottom: 24px;
-  width: 180px;
+  bottom: 26px;
+  width: 170px;
   height: 22px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.28) 0%, rgba(139, 92, 246, 0.1) 48%, transparent 74%);
-  filter: blur(10px);
+  background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.34) 0%, rgba(0, 113, 227, 0.12) 48%, transparent 74%);
+  filter: blur(8px);
   pointer-events: none;
   z-index: 1;
-  animation: shadowBreathe 4.8s ease-in-out infinite;
+  animation: shadowBreathe 4.6s ease-in-out infinite;
+}
+
+/* 苹果发布会玻璃展台镜像倒影 */
+.stageReflection {
+  position: absolute;
+  bottom: -24px;
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  transform: scaleY(-0.34);
+  transform-origin: center top;
+  opacity: 0.26;
+  filter: blur(2.5px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, transparent 62%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72) 0%, transparent 62%);
+  pointer-events: none;
+  z-index: 1;
 }
 
 .stageFloor {
   position: absolute;
-  bottom: 16px;
+  bottom: 18px;
   width: min(640px, 92%);
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-}
-
-@keyframes causticSweep {
-  0%, 62% { background-position: 120% 0%; opacity: 0; }
-  74% { opacity: 0.6; }
-  100% { background-position: -30% 100%; opacity: 0; }
-}
-
-@keyframes starGlint {
-  0%, 72%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-  84% { opacity: 0.95; transform: scale(1.15) rotate(35deg); }
-  92% { opacity: 0.2; transform: scale(0.7) rotate(65deg); }
 }
 
 /* Shared Full-Bleed Band Container */
