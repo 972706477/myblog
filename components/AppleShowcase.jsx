@@ -280,8 +280,8 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             <Link href="/projects" className={s.appleBlueBtn}>
               探索作品
             </Link>
-            <Link href="/notes" className={s.appleLinkDark}>
-              阅读技术笔记 <span aria-hidden="true">›</span>
+            <Link href="/notes" className={s.appleOutlineBtn}>
+              技术笔记
             </Link>
           </div>
 
