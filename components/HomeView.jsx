@@ -57,10 +57,10 @@ export default function HomeView({projects = [], notes = [], author}) {
             <HeroCrystalStage />
             <div className={s.introTextGroup}>
               <h1 id="home-title" className={s.heroTitle}>
-                把复杂系统，做成<span className={s.heroNameHolo}>极简体验</span>。
+                把复杂系统，做成<span className={s.heroNameHolo}>极简体验</span>
               </h1>
               <p className={s.heroBio}>
-                {author.name} · 全栈开发，专注业务架构、工程提效与 AI Agent 落地，收录真实项目与线上复盘。
+                {author.name} · 全栈开发，专注业务架构、工程提效与 AI Agent 落地，收录真实项目与复盘。
               </p>
             </div>
           </div>
@@ -117,7 +117,7 @@ export default function HomeView({projects = [], notes = [], author}) {
                 </div>
               </div>
               <p className={s.profileNote}>
-                独立项目实验与前端工程笔记。翻看卡片右侧边缘，可以获取联系方式。
+                专注全栈系统架构、工程化提效与 AI 落地实践。翻看卡片右侧边缘，可以获取联系方式。
               </p>
             </div>
 

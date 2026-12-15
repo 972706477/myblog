@@ -70,7 +70,6 @@
 
 .heroBio {
   margin: 0;
-  max-width: 60ch;
   font-size: var(--text-body);
   font-weight: 400;
   line-height: 1.65;
@@ -275,14 +274,16 @@
 .monogram {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
-  background-color: var(--t-accent-soft);
-  border: 1px solid var(--t-line-strong);
-  color: var(--t-accent);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #07111e 0%, #0d2538 100%);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.25), 0 8px 18px -6px rgba(2, 132, 199, 0.38);
+  color: #7dd3fc;
   display: grid;
   place-items: center;
   font-size: var(--text-heading);
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .profileIdentity {

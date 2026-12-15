@@ -2,7 +2,7 @@
 export const author = {
   name: 'Alex',
   bio: '喜欢折腾各种小玩意的前端新手，正在学习 React。做点工具、写点笔记。',
-  role: '前端爱好者 / 独立开发者',
+  role: '全栈工程师 / AI 工程实践',
 }
 
 export const site = {
