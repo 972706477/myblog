@@ -269,12 +269,12 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             颢华科技
           </p>
           <h1 className={`${s.heroTitle} ${s.introStep2}`}>
-            认真写代码，
+            认真写代码
             <br />
-            把想法做成作品。
+            把想法做成作品
           </h1>
           <p className={`${s.heroSubtitle} ${s.introStep3}`}>
-            全栈开发 · 这里记录我做过的真实项目、线上踩过的坑，以及日常整理的一些技术笔记。
+            全栈开发 · 这里记录做过的真实项目、踩过的坑，以及日常整理的技术笔记
           </p>
           <div className={`${s.heroCtaRow} ${s.introStep4}`}>
             <Link href="/projects" className={s.appleBlueBtn}>
