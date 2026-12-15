@@ -56,14 +56,12 @@ export default function HomeView({projects = [], notes = [], author}) {
           <div className={s.introBrandRow}>
             <HeroCrystalStage />
             <div className={s.introTextGroup}>
-              <div className={s.brandPill}>
-                <span className={s.brandPillDot} aria-hidden="true" />
-                <span>颢华科技 · 独立开发与技术实验室</span>
-              </div>
               <h1 id="home-title" className={s.heroTitle}>
-                你好，我是 <span className={s.heroNameHolo}>{author.name}</span>
+                把复杂系统，做成<span className={s.heroNameHolo}>极简体验</span>。
               </h1>
-              <p className={s.heroBio}>{author.bio}</p>
+              <p className={s.heroBio}>
+                {author.name} · 全栈开发，专注业务架构、工程提效与 AI Agent 落地，收录真实项目与线上复盘。
+              </p>
             </div>
           </div>
         </div>
