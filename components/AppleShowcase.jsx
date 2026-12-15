@@ -189,20 +189,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         progressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`
       }
 
-      const heroProgress = Math.min(1, window.scrollY / 560)
-      if (heroVisualRef.current) {
-        const scale = 1 + heroProgress * 0.18
-        const ty = heroProgress * 24
-        heroVisualRef.current.style.setProperty('--scroll-scale', scale.toFixed(3))
-        heroVisualRef.current.style.setProperty('--scroll-ty', `${ty.toFixed(1)}px`)
-      }
-      if (heroGlowRef.current) {
-        const glowScale = 1 + heroProgress * 0.32
-        const glowOpacity = Math.max(0.25, 0.9 - heroProgress * 0.45)
-        heroGlowRef.current.style.transform = `scale(${glowScale.toFixed(3)})`
-        heroGlowRef.current.style.opacity = glowOpacity.toFixed(3)
-      }
-
       if (coverRef.current) {
         const rect = coverRef.current.getBoundingClientRect()
         const center = rect.top + rect.height * 0.5 - window.innerHeight * 0.5
