@@ -5,7 +5,7 @@ import {recommend} from '@/lib/recommendations'
 import {findRouteSlugIndex} from '@/lib/route-slug'
 import {notFound} from 'next/navigation'
 import NoteDetail from '@/components/NoteDetail'
-import {getAllNotes, getAllProjects} from '@/lib/data'
+import {getAllNotes, getAllProjects, getSiteInfo} from '@/lib/data'
 
 // 每篇笔记的浏览器标题
 export async function generateMetadata({params}) {
@@ -17,7 +17,7 @@ export async function generateMetadata({params}) {
 
 export default async function Page({params}) {
   const {slug} = await params
-  const [notes, projects] = await Promise.all([getAllNotes(), getAllProjects()])
+  const [notes, projects, site] = await Promise.all([getAllNotes(), getAllProjects(), getSiteInfo()])
   const index = findRouteSlugIndex(notes, slug)
   if (index === -1) notFound()
 
@@ -30,6 +30,7 @@ export default async function Page({params}) {
   return (
     <NoteDetail
       note={note}
+      author={site.author}
       recommendations={
         <>
           <ContentRecommendations heading="关联项目" items={related.map(item => ({

@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className={s.footer}>
       <div className="m3-container">
         <div className={s.inner}>
-          <p className={s.copy}>© 2026 我的博客 · 作品与技术笔记</p>
+          <p className={s.copy}>© 2026 颢华科技 · 作品与技术笔记</p>
           <nav className={s.links} aria-label="页脚导航">
             <Link href="/" className={s.link}>首页</Link>
             <Link href="/projects" className={s.link}>作品</Link>

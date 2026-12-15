@@ -52,10 +52,21 @@ export default function HomeView({projects = [], notes = [], author}) {
       {/* 顶部科技风导语通栏 */}
       <header className={`m3-grid ${s.introBand}`}>
         <div className={s.introTitleCol}>
-          <h1 id="home-title" className={s.heroTitle}>
-            你好，我是 <span>{author.name}</span>
-          </h1>
-          <p className={s.heroBio}>{author.bio}</p>
+          <div className={s.introBrandRow}>
+            <img
+              src="/images/brand-icon.png"
+              alt="颢华科技"
+              width={64}
+              height={64}
+              className={s.heroBrandIcon}
+            />
+            <div className={s.introTextGroup}>
+              <h1 id="home-title" className={s.heroTitle}>
+                你好，我是 <span>{author.name}</span>
+              </h1>
+              <p className={s.heroBio}>{author.bio}</p>
+            </div>
+          </div>
         </div>
         <div className={s.introActionCol}>
           <Link className="m3-btn-filled" href="/projects">

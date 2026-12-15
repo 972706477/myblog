@@ -6,7 +6,7 @@ import {Markdown} from '@astryxdesign/core/Markdown'
 import {createMarkdownHeadingLinks} from '@astryxdesign/core/Markdown/plugins'
 import {Outline, useOutlineFromMarkdown} from '@astryxdesign/core/Outline'
 import ReadingProgress from './ReadingProgress'
-import {author} from '@/author.js'
+import {author as fallbackAuthor} from '@/author.js'
 import s from './DetailView.module.css'
 
 function ChevronLeft() {
@@ -26,7 +26,7 @@ function ChevronRight() {
 }
 
 // 笔记详情视图：12 列科技阅读栅格（8 列正文 + 4 列粘性目录）
-export default function NoteDetail({note, newer, older, recommendations}) {
+export default function NoteDetail({note, author = fallbackAuthor, newer, older, recommendations}) {
   const headingPlugins = useMemo(() => [createMarkdownHeadingLinks()], [])
   const tocItems = useOutlineFromMarkdown(note.content, {plugins: headingPlugins})
 

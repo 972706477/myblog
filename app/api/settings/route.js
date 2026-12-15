@@ -23,7 +23,7 @@ export async function PUT(request) {
   try {
     const body = await request.json()
     const saved = await db.dbSaveSettings({
-      siteTitle: body.siteTitle ?? '我的博客',
+      siteTitle: body.siteTitle ?? '颢华科技',
       authorName: body.authorName ?? 'Alex',
       authorBio: body.authorBio ?? '',
     })

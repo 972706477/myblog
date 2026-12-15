@@ -3,8 +3,8 @@ import {Providers} from './providers'
 
 export const metadata = {
   title: {
-    default: '我的博客',
-    template: '%s · 我的博客',
+    default: '颢华科技',
+    template: '%s · 颢华科技',
   },
   description: '作品 + 笔记：做过的项目、折腾过的玩意，以及前端学习记录。',
 }

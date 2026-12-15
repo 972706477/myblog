@@ -62,7 +62,7 @@ CREATE TABLE IF NOT EXISTS notes (
 -- ---- site_settings 表（站点设置，只有一行）----
 CREATE TABLE IF NOT EXISTS site_settings (
   id          TINYINT UNSIGNED PRIMARY KEY DEFAULT 1 COMMENT '固定为 1，只有一行',
-  site_title  VARCHAR(255) NOT NULL DEFAULT '我的博客',
+  site_title  VARCHAR(255) NOT NULL DEFAULT '颢华科技',
   author_name VARCHAR(128) NOT NULL DEFAULT 'Alex',
   author_bio  TEXT NOT NULL,
   updated_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS site_settings (
 
 -- ---- 初始设置行 ----
 INSERT INTO site_settings (id, site_title, author_name, author_bio)
-VALUES (1, '我的博客', 'Alex', '喜欢折腾各种小玩意的前端新手，正在学习 React。做点工具、写点笔记。')
+VALUES (1, '颢华科技', 'Alex', '喜欢折腾各种小玩意的前端新手，正在学习 React。做点工具、写点笔记。')
 ON DUPLICATE KEY UPDATE site_title = VALUES(site_title);
 
 CREATE TABLE IF NOT EXISTS project_notes (

@@ -42,6 +42,15 @@
   place-items: center;
 }
 
+.brandIcon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.24);
+}
+
 .nav {
   display: flex;
   align-items: center;

@@ -6,6 +6,6 @@ export const author = {
 }
 
 export const site = {
-  title: '我的博客',
+  title: '颢华科技',
   tagline: '记录做过的项目、玩意和学习笔记',
 }

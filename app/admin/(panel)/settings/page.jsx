@@ -78,7 +78,7 @@ export default function Settings() {
             label="站点标题"
             value={form.siteTitle}
             onChange={update('siteTitle')}
-            placeholder="我的博客"
+            placeholder="颢华科技"
           />
           <TextInput
             label="作者名"

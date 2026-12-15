@@ -23,6 +23,29 @@
   gap: 10px;
 }
 
+.introBrandRow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.heroBrandIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 15px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 10px 24px -8px rgba(2, 132, 199, 0.35);
+}
+
+.introTextGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
 .heroTitle {
   margin: 0;
   font-size: clamp(34px, 3.8vw, 50px);
