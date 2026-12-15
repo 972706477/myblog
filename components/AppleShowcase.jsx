@@ -223,7 +223,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     }
   }, [projIdx])
 
-  // 3. Hero 晶体 3D 鼠标陀螺仪跟手倾角
+  // 3. Hero 晶体 3D 鼠标陀螺仪跟手倾角 + 动态光源阴影与镜面高光折射
   const handleStageMove = (e) => {
     const stage = heroStageRef.current
     const visual = heroVisualRef.current
@@ -232,8 +232,13 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     const rect = stage.getBoundingClientRect()
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
-    visual.style.setProperty('--rx', `${(-ny * 16).toFixed(2)}deg`)
-    visual.style.setProperty('--ry', `${(nx * 18).toFixed(2)}deg`)
+    visual.style.setProperty('--rx', `${(-ny * 20).toFixed(2)}deg`)
+    visual.style.setProperty('--ry', `${(nx * 24).toFixed(2)}deg`)
+    visual.style.setProperty('--sx', `${(-nx * 18).toFixed(1)}px`)
+    visual.style.setProperty('--sy', `${(22 - ny * 12).toFixed(1)}px`)
+    visual.style.setProperty('--shine-x', `${(50 + nx * 42).toFixed(1)}%`)
+    visual.style.setProperty('--shine-y', `${(40 + ny * 38).toFixed(1)}%`)
+    visual.style.setProperty('--shine-op', '1')
   }
 
   const handleStageLeave = () => {
@@ -241,6 +246,11 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     if (!visual) return
     visual.style.setProperty('--rx', '0deg')
     visual.style.setProperty('--ry', '0deg')
+    visual.style.setProperty('--sx', '0px')
+    visual.style.setProperty('--sy', '24px')
+    visual.style.setProperty('--shine-x', '50%')
+    visual.style.setProperty('--shine-y', '38%')
+    visual.style.setProperty('--shine-op', '0.35')
   }
 
   const handleBentoMove = (e) => {
@@ -310,17 +320,42 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             onPointerLeave={handleStageLeave}
           >
             <div ref={heroGlowRef} className={s.stageGlow} aria-hidden="true" />
-            <div className={s.stageOrbit} aria-hidden="true" />
             <div ref={heroVisualRef} className={s.stageVisual}>
-              <img
-                src="/images/brand-icon.png"
-                alt="颢华科技"
-                width={184}
-                height={184}
-                draggable={false}
-                className={s.stageIcon}
-              />
+              <div className={s.crystalStack}>
+                {/* 底层厚度视差投影（塑造真实 3D 实体厚度） */}
+                <img
+                  src="/images/brand-icon.png"
+                  alt=""
+                  width={196}
+                  height={196}
+                  draggable={false}
+                  aria-hidden="true"
+                  className={s.crystalBackDepth}
+                />
+                {/* 主体 3D 晶体 H */}
+                <img
+                  src="/images/brand-icon.png"
+                  alt="颢华科技"
+                  width={196}
+                  height={196}
+                  draggable={false}
+                  className={s.stageIcon}
+                />
+                {/* 仅贴合 H 轮廓的镜面折射高光层 */}
+                <span className={s.crystalSpecular} aria-hidden="true" />
+              </div>
             </div>
+            {/* 玻璃展台底部柔光接触影 + 镜像倒影 */}
+            <div className={s.stageShadow} aria-hidden="true" />
+            <img
+              src="/images/brand-icon.png"
+              alt=""
+              width={180}
+              height={180}
+              draggable={false}
+              aria-hidden="true"
+              className={s.stageReflection}
+            />
             <div className={s.stageFloor} aria-hidden="true" />
           </div>
         </div>
