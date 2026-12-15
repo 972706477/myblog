@@ -30,13 +30,11 @@
 }
 
 .heroBrandIcon {
-  width: 64px;
-  height: 64px;
-  border-radius: 15px;
-  object-fit: cover;
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
   flex-shrink: 0;
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  box-shadow: 0 10px 24px -8px rgba(2, 132, 199, 0.35);
+  filter: drop-shadow(0 8px 18px rgba(2, 132, 199, 0.28));
 }
 
 .introTextGroup {
