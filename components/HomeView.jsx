@@ -3,6 +3,7 @@
 import {useEffect, useRef, useState} from 'react'
 import Link from 'next/link'
 import AnimatedIcon from './AnimatedIcon'
+import HeroCrystalStage from './HeroCrystalStage'
 import ProfilePeel from './ProfilePeel'
 import s from './HomeView.module.css'
 import {QuietGlass, FeaturedBackdrop} from './QuietEffects'
@@ -53,16 +54,14 @@ export default function HomeView({projects = [], notes = [], author}) {
       <header className={`m3-grid ${s.introBand}`}>
         <div className={s.introTitleCol}>
           <div className={s.introBrandRow}>
-            <img
-              src="/images/brand-icon.png"
-              alt="颢华科技"
-              width={64}
-              height={64}
-              className={s.heroBrandIcon}
-            />
+            <HeroCrystalStage />
             <div className={s.introTextGroup}>
+              <div className={s.brandPill}>
+                <span className={s.brandPillDot} aria-hidden="true" />
+                <span>颢华科技 · 独立开发与技术实验室</span>
+              </div>
               <h1 id="home-title" className={s.heroTitle}>
-                你好，我是 <span>{author.name}</span>
+                你好，我是 <span className={s.heroNameHolo}>{author.name}</span>
               </h1>
               <p className={s.heroBio}>{author.bio}</p>
             </div>

@@ -26,15 +26,81 @@
 .introBrandRow {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 22px;
 }
 
-.heroBrandIcon {
-  width: 68px;
-  height: 68px;
-  object-fit: contain;
-  flex-shrink: 0;
-  filter: drop-shadow(0 8px 18px rgba(2, 132, 199, 0.28));
+.brandPill {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--t-accent);
+  background: var(--t-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--t-accent) 26%, transparent);
+}
+
+.brandPill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: pillShimmer 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.brandPillDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--t-accent);
+  box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.7);
+  animation: beaconPulse 2.4s ease-out infinite;
+}
+
+.heroNameHolo {
+  background: linear-gradient(100deg, #0284c7 0%, #38bdf8 36%, #6366f1 68%, #0284c7 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: holoTextFlow 6s linear infinite;
+}
+
+@keyframes pillShimmer {
+  0%, 72% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes beaconPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.65);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(56, 189, 248, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0);
+  }
+}
+
+@keyframes holoTextFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
 }
 
 .introTextGroup {
