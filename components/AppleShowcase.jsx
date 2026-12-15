@@ -469,14 +469,14 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
       <section className={`${s.closingBand} ${s.reveal}`}>
         <div className={s.closingGlow} aria-hidden="true" />
         <div className={s.closingInner}>
-          <h2>欢迎交流，一起做点有意思的东西。</h2>
-          <p>{author?.name || 'FHH'} · 全栈开发 · 颢华科技</p>
+          <h2>更多作品，持续更新中</h2>
+          <p>{author?.name || 'FHH'} 的个人作品集与技术记录 · 欢迎进一步了解与交流</p>
           <div className={s.heroCtaRow}>
             <Link href="/about" className={s.appleBlueBtn}>
               关于我与联系方式
             </Link>
-            <Link href="/notes" className={s.appleLinkDark}>
-              浏览全部笔记 <span aria-hidden="true">›</span>
+            <Link href="/projects" className={s.appleLinkDark}>
+              浏览全部作品 <span aria-hidden="true">›</span>
             </Link>
           </div>
         </div>
