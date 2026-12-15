@@ -10,67 +10,114 @@
   transition: height 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease, border-color 260ms ease;
 }
 
-/* Apple 官网风格 48px 纯黑半透明全局导航 */
-.appleHeader {
+/* Apple 官网风格 48px 半透明全局导航（自动响应明暗模式） */
+.appleHeaderDark,
+.appleHeaderLight {
   height: 48px;
-  background-color: rgba(22, 22, 23, 0.82);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.appleHeaderDark {
+  background-color: rgba(22, 22, 23, 0.82);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.appleHeader .brand {
-  color: #f5f5f7;
+.appleHeaderLight {
+  background-color: rgba(251, 251, 253, 0.82);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.appleHeaderDark .brand,
+.appleHeaderLight .brand {
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-.appleHeader .brandIcon {
+.appleHeaderDark .brand { color: #f5f5f7; }
+.appleHeaderLight .brand { color: #1d1d1f; }
+
+.appleHeaderDark .brandIcon,
+.appleHeaderLight .brandIcon {
   width: 22px;
   height: 22px;
 }
 
-.appleHeader .navItem {
+.appleHeaderDark .navItem,
+.appleHeaderLight .navItem {
   height: 48px;
   font-size: 13px;
   font-weight: 400;
-  color: rgba(245, 245, 247, 0.78);
 }
 
-.appleHeader .navItem:hover,
-.appleHeader .navItem[aria-current="page"] {
-  color: #ffffff;
-}
+.appleHeaderDark .navItem { color: rgba(245, 245, 247, 0.78); }
+.appleHeaderDark .navItem:hover,
+.appleHeaderDark .navItem[aria-current="page"] { color: #ffffff; }
 
-.appleHeader .navIndicator {
+.appleHeaderLight .navItem { color: rgba(29, 29, 31, 0.72); }
+.appleHeaderLight .navItem:hover,
+.appleHeaderLight .navItem[aria-current="page"] { color: #1d1d1f; }
+
+.appleHeaderDark .navIndicator {
   background-color: rgba(255, 255, 255, 0.9);
   box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
 }
 
-.appleHeader .searchBtn,
-.appleHeader .modeBtn {
+.appleHeaderLight .navIndicator {
+  background-color: #1d1d1f;
+  box-shadow: none;
+}
+
+.appleHeaderDark .searchBtn,
+.appleHeaderDark .modeBtn,
+.appleHeaderLight .searchBtn,
+.appleHeaderLight .modeBtn {
   height: 30px;
   border-radius: 980px;
+}
+
+.appleHeaderDark .modeBtn,
+.appleHeaderLight .modeBtn {
+  width: 30px;
+}
+
+.appleHeaderDark .searchBtn,
+.appleHeaderDark .modeBtn {
   background-color: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.14);
   color: rgba(245, 245, 247, 0.86);
 }
 
-.appleHeader .modeBtn {
-  width: 30px;
-}
-
-.appleHeader .searchBtn:hover,
-.appleHeader .modeBtn:hover {
+.appleHeaderDark .searchBtn:hover,
+.appleHeaderDark .modeBtn:hover {
   background-color: rgba(255, 255, 255, 0.16);
   border-color: rgba(255, 255, 255, 0.28);
   color: #ffffff;
 }
 
-.appleHeader .kbd {
+.appleHeaderDark .kbd {
   background-color: rgba(255, 255, 255, 0.12);
   color: rgba(245, 245, 247, 0.72);
+  font-size: 11px;
+}
+
+.appleHeaderLight .searchBtn,
+.appleHeaderLight .modeBtn {
+  background-color: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #1d1d1f;
+}
+
+.appleHeaderLight .searchBtn:hover,
+.appleHeaderLight .modeBtn:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.appleHeaderLight .kbd {
+  background-color: rgba(0, 0, 0, 0.06);
+  color: #6e6e73;
   font-size: 11px;
 }
 

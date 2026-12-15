@@ -5,7 +5,111 @@
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro SC", "PingFang SC", "Helvetica Neue", sans-serif;
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: tabular-nums;
-  overflow-x: hidden;
+  overflow-x: clip;
+  transition: background-color 320ms ease, color 320ms ease;
+}
+
+/* Apple Studio Light Mode（响应白天模式切换） */
+.page[data-apple-mode="light"] {
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+.page[data-apple-mode="light"] .progressTrack {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.page[data-apple-mode="light"] .progressFill {
+  background: linear-gradient(90deg, #0071e3, #38bdf8);
+}
+
+.page[data-apple-mode="light"] .heroBand,
+.page[data-apple-mode="light"] .darkBand,
+.page[data-apple-mode="light"] .closingBand {
+  background: #ffffff;
+}
+
+.page[data-apple-mode="light"] .heroEyebrow,
+.page[data-apple-mode="light"] .heroSubtitle,
+.page[data-apple-mode="light"] .kickerDark,
+.page[data-apple-mode="light"] .closingInner p {
+  color: #6e6e73;
+}
+
+.page[data-apple-mode="light"] .heroTitle {
+  background: linear-gradient(
+    110deg,
+    #1d1d1f 0%,
+    #1d1d1f 35%,
+    #0071e3 50%,
+    #1d1d1f 65%,
+    #424245 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.page[data-apple-mode="light"] .appleLinkDark,
+.page[data-apple-mode="light"] .appleLinkDarkSm,
+.page[data-apple-mode="light"] .bentoTag {
+  color: #0066cc;
+}
+
+.page[data-apple-mode="light"] .stageOrbit {
+  border-color: rgba(0, 0, 0, 0.07);
+}
+
+.page[data-apple-mode="light"] .stageFloor {
+  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.14), transparent);
+}
+
+.page[data-apple-mode="light"] .sectionTitleDark,
+.page[data-apple-mode="light"] .bentoHeroText h3,
+.page[data-apple-mode="light"] .closingInner h2 {
+  color: #1d1d1f;
+}
+
+.page[data-apple-mode="light"] .bentoHeroCard {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.page[data-apple-mode="light"] .bentoHeroText p {
+  color: #6e6e73;
+}
+
+.page[data-apple-mode="light"] .stackPills span {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #424245;
+}
+
+.page[data-apple-mode="light"] .bentoSheen {
+  background: radial-gradient(
+    420px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(0, 113, 227, 0.07),
+    transparent 65%
+  );
+}
+
+.page[data-apple-mode="light"] .darkSeg {
+  background: #e8e8ed;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.page[data-apple-mode="light"] .darkSegBtn {
+  color: #6e6e73;
+}
+
+.page[data-apple-mode="light"] .darkSegActive {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.page[data-apple-mode="light"] .closingGlow {
+  background: radial-gradient(ellipse at center, rgba(0, 113, 227, 0.1), transparent 70%);
 }
 
 .page a {

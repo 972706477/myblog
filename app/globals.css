@@ -25,8 +25,34 @@
 @import '@astryxdesign/theme-y2k/theme.css';
 
 /* 这几份样式表不会设置正文字体，需要我们在 body 上指定 */
+html {
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.42) transparent;
+}
+
 body {
   font-family: var(--font-family-body);
+  overflow-x: clip;
+}
+
+/* 精致 macOS 风格细滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.38);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.65);
 }
 
 @import './m3.css';

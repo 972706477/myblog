@@ -110,7 +110,7 @@ export default function BlogNav() {
 
   return (
     <>
-      <header className={`${s.header} ${isAppleRoute ? s.appleHeader : ''}`}>
+      <header className={`${s.header} ${isAppleRoute ? (isDark ? s.appleHeaderDark : s.appleHeaderLight) : ''}`}>
         <div className={`m3-container ${s.inner}`}>
           <div className={s.left}>
             <Link href="/" className={s.brand} aria-label="颢华科技首页">

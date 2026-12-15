@@ -2,9 +2,11 @@
 
 import {useEffect, useMemo, useRef, useState} from 'react'
 import Link from 'next/link'
+import {useSiteTheme} from '@/app/providers'
 import s from './AppleShowcase.module.css'
 
 export default function AppleShowcase({projects = [], notes = [], author}) {
+  const {mode} = useSiteTheme()
   const progressRef = useRef(null)
   const heroStageRef = useRef(null)
   const heroVisualRef = useRef(null)
@@ -144,7 +146,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   }, [])
 
   return (
-    <div className={s.page}>
+    <div className={s.page} data-apple-mode={mode}>
       {/* Apple 48px 导航下方极细滚动进度光条 */}
       <div className={s.progressTrack} aria-hidden="true">
         <span ref={progressRef} className={s.progressFill} />
