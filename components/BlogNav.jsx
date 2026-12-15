@@ -1,10 +1,11 @@
 'use client'
 
-import {useEffect, useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 import Link from 'next/link'
 import {usePathname} from 'next/navigation'
 import {useSiteTheme} from '@/app/providers'
 import SearchPalette from './SearchPalette.jsx'
+import GeekTerminal from './GeekTerminal'
 import AnimatedIcon from './AnimatedIcon'
 import s from './BlogNav.module.css'
 
@@ -38,11 +39,25 @@ function MoonIcon() {
   )
 }
 
-// 顶部科技风应用栏：几何标志 + 无衬线字标 + 底线导航 + 搜索与明暗切换
+function TerminalIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <polyline points="4 17 10 11 4 5" />
+      <line x1="12" y1="19" x2="20" y2="19" />
+    </svg>
+  )
+}
+
+// 顶部科技风应用栏：几何标志 + 无衬线字标 + 弹性滑块导航 + 搜索/终端/明暗切换
 export default function BlogNav() {
   const pathname = usePathname()
   const {mode, changeMode} = useSiteTheme()
   const [searchOpen, setSearchOpen] = useState(false)
+  const [terminalOpen, setTerminalOpen] = useState(false)
+
+  const navRef = useRef(null)
+  const itemRefs = useRef([])
+  const [indicator, setIndicator] = useState({left: 0, width: 0, ready: false})
 
   const menuItems = [
     {label: '首页', href: '/', match: (p) => p === '/'},
@@ -51,11 +66,36 @@ export default function BlogNav() {
     {label: '关于', href: '/about', match: (p) => p === '/about'},
   ]
 
+  const activeIndex = menuItems.findIndex((item) => item.match(pathname))
+
+  const moveIndicatorTo = useCallback((idx) => {
+    const el = itemRefs.current[idx]
+    if (!el) {
+      setIndicator((prev) => ({...prev, ready: false}))
+      return
+    }
+    setIndicator({
+      left: el.offsetLeft + 12,
+      width: Math.max(12, el.offsetWidth - 24),
+      ready: true,
+    })
+  }, [])
+
+  useEffect(() => {
+    moveIndicatorTo(activeIndex)
+    const onResize = () => moveIndicatorTo(activeIndex)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [activeIndex, moveIndicatorTo])
+
   useEffect(() => {
     const onKeyDown = (event) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         setSearchOpen(true)
+      } else if ((event.metaKey || event.ctrlKey) && event.key === '\\') {
+        event.preventDefault()
+        setTerminalOpen((prev) => !prev)
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -77,20 +117,38 @@ export default function BlogNav() {
               <span>颢华科技</span>
             </Link>
 
-            <nav className={s.nav} aria-label="主导航">
-              {menuItems.map((item) => {
-                const active = item.match(pathname)
+            <nav
+              ref={navRef}
+              className={s.nav}
+              aria-label="主导航"
+              onMouseLeave={() => moveIndicatorTo(activeIndex)}
+            >
+              {menuItems.map((item, idx) => {
+                const active = idx === activeIndex
                 return (
                   <Link
                     key={item.href}
+                    ref={(node) => {
+                      itemRefs.current[idx] = node
+                    }}
                     href={item.href}
                     className={s.navItem}
                     aria-current={active ? 'page' : undefined}
+                    onMouseEnter={() => moveIndicatorTo(idx)}
                   >
                     {item.label}
                   </Link>
                 )
               })}
+              <span
+                className={s.navIndicator}
+                aria-hidden="true"
+                style={{
+                  opacity: indicator.ready ? 1 : 0,
+                  width: `${indicator.width}px`,
+                  transform: `translateX(${indicator.left}px)`,
+                }}
+              />
             </nav>
           </div>
 
@@ -110,6 +168,16 @@ export default function BlogNav() {
             <button
               type="button"
               className={s.modeBtn}
+              onClick={() => setTerminalOpen(true)}
+              aria-label="打开极客交互终端（Ctrl+\）"
+              title="打开极客交互终端（Ctrl + \）"
+            >
+              <TerminalIcon />
+            </button>
+
+            <button
+              type="button"
+              className={s.modeBtn}
               onClick={toggleMode}
               aria-label={isDark ? '切换到浅色模式' : '切换到暗色模式'}
               title={isDark ? '切换到浅色模式' : '切换到暗色模式'}
@@ -121,6 +189,7 @@ export default function BlogNav() {
       </header>
 
       <SearchPalette isOpen={searchOpen} onOpenChange={setSearchOpen} />
+      <GeekTerminal isOpen={terminalOpen} onClose={() => setTerminalOpen(false)} />
     </>
   )
 }

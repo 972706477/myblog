@@ -51,10 +51,23 @@
 }
 
 .nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
   height: 100%;
+}
+
+.navIndicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--t-accent);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), width 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
 }
 
 .navItem {
@@ -78,16 +91,6 @@
 .navItem[aria-current="page"] {
   color: var(--t-accent);
   font-weight: 600;
-}
-
-.navItem[aria-current="page"]::after {
-  content: '';
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 0;
-  height: 2px;
-  background-color: var(--t-accent);
 }
 
 .actions {

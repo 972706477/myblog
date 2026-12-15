@@ -42,10 +42,9 @@
   flex-direction: column;
   background-color: var(--t-bg);
   background-image:
-    radial-gradient(ellipse 75% 420px at 50% 0%, var(--t-accent-soft), transparent 72%),
-    radial-gradient(var(--t-grid-dot) 1px, transparent 1px);
-  background-size: 100% 100%, 24px 24px;
-  background-position: top center, 0 0;
+    radial-gradient(ellipse 75% 420px at 50% 0%, var(--t-accent-soft), transparent 72%);
+  background-size: 100% 100%;
+  background-position: top center;
   color: var(--t-ink);
   font-family: var(--t-font-sans);
   font-size: var(--text-body);

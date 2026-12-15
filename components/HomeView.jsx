@@ -4,6 +4,7 @@ import {useEffect, useRef, useState} from 'react'
 import Link from 'next/link'
 import AnimatedIcon from './AnimatedIcon'
 import HeroCrystalStage from './HeroCrystalStage'
+import MagneticButton from './MagneticButton'
 import ProfilePeel from './ProfilePeel'
 import s from './HomeView.module.css'
 import {QuietGlass, FeaturedBackdrop} from './QuietEffects'
@@ -75,11 +76,13 @@ export default function HomeView({projects = [], notes = [], author}) {
           </div>
         </div>
         <div className={s.introActionCol}>
-          <Link className="m3-btn-filled" href="/projects">
-            <AnimatedIcon name="文件夹" size={18} />
-            <span>探索作品</span>
-            <Arrow />
-          </Link>
+          <MagneticButton strength={6}>
+            <Link className="m3-btn-filled" href="/projects">
+              <AnimatedIcon name="文件夹" size={18} />
+              <span>探索作品</span>
+              <Arrow />
+            </Link>
+          </MagneticButton>
         </div>
       </header>
 
