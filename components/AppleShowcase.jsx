@@ -5,12 +5,26 @@ import Link from 'next/link'
 import {useSiteTheme} from '@/app/providers'
 import s from './AppleShowcase.module.css'
 
-const MANIFESTO_LINES = [
-  '化繁为简，深入架构底层。',
-  '从高并发后端，到丝滑前端交互。',
-  '以 AI Agent 拓展工程边界。',
-  '每一行代码，都为真实业务而生。',
-]
+const CANONICAL_TAG = {
+  java: 'Java',
+  vue: 'Vue',
+  react: 'React',
+  nextjs: 'Next.js',
+  'next.js': 'Next.js',
+  javascript: 'JavaScript',
+  typescript: 'TypeScript',
+  nginx: 'Nginx',
+  php: 'PHP',
+  css: 'CSS',
+  mysql: 'MySQL',
+  spring: 'Spring',
+  agent: 'AI Agent',
+}
+
+function normalizeTag(raw) {
+  const key = String(raw || '').trim()
+  return CANONICAL_TAG[key.toLowerCase()] || key
+}
 
 export default function AppleShowcase({projects = [], notes = [], author}) {
   const {mode} = useSiteTheme()
@@ -22,12 +36,10 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   const heroStageRef = useRef(null)
   const heroVisualRef = useRef(null)
   const heroGlowRef = useRef(null)
-  const manifestoRef = useRef(null)
   const coverRef = useRef(null)
 
   const [projIdx, setProjIdx] = useState(0)
   const [activeTag, setActiveTag] = useState('全部')
-  const [manifestoProgress, setManifestoProgress] = useState(0.25)
 
   const featured = projects[projIdx] ?? projects[0] ?? null
 
@@ -36,17 +48,22 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     [notes]
   )
 
-  // 从真实项目技术栈与笔记标签汇总光学跑马灯词条（100% 真实数据）
+  // 从真实项目技术栈与笔记标签汇总，按忽略大小写去重并规范大小写（避免 java/JAVA、vue/Vue 重复）
   const marqueeChips = useMemo(() => {
-    const set = new Set()
-    projects.forEach((p) => (p.stack ?? []).forEach((t) => set.add(t)))
-    sortedNotes.forEach((n) => (n.tags ?? []).forEach((t) => set.add(t)))
-    const base = [...set]
-    const fallback = ['Java', 'Spring', 'Vue', 'React', 'Next.js', 'Nginx', 'MySQL', 'AI Agent']
+    const seen = new Map()
+    const add = (raw) => {
+      const label = normalizeTag(raw)
+      if (!label) return
+      const key = label.toLowerCase()
+      if (!seen.has(key)) seen.set(key, label)
+    }
+    projects.forEach((p) => (p.stack ?? []).forEach(add))
+    sortedNotes.forEach((n) => (n.tags ?? []).forEach(add))
+    const fallback = ['Java', 'Vue', 'React', 'Next.js', 'Nginx', 'MySQL', 'AI Agent']
     fallback.forEach((t) => {
-      if (base.length < 8 && !set.has(t)) base.push(t)
+      if (seen.size < 8) add(t)
     })
-    return base
+    return [...seen.values()]
   }, [projects, sortedNotes])
 
   // 从真实数据库笔记中动态提取高频标签
@@ -156,13 +173,10 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     }
   }, [])
 
-  // 2. 滚动驱动：顶部进度细线 + Hero 晶体缩放 + 逐句点亮宣言带 + 封面视差
+  // 2. 滚动驱动：顶部进度细线 + Hero 晶体缩放 + 封面视差
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) {
-      setManifestoProgress(1)
-      return
-    }
+    if (reduced) return
     let raf = 0
 
     const updateScroll = () => {
@@ -187,13 +201,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         const glowOpacity = Math.max(0.25, 0.9 - heroProgress * 0.45)
         heroGlowRef.current.style.transform = `scale(${glowScale.toFixed(3)})`
         heroGlowRef.current.style.opacity = glowOpacity.toFixed(3)
-      }
-
-      if (manifestoRef.current) {
-        const rect = manifestoRef.current.getBoundingClientRect()
-        const vh = window.innerHeight || 800
-        const p = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.72)))
-        setManifestoProgress(p)
       }
 
       if (coverRef.current) {
@@ -280,12 +287,12 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             颢华科技 · {author?.name || 'FHH'}
           </p>
           <h1 className={`${s.heroTitle} ${s.introStep2}`}>
-            把复杂系统，
+            认真写代码，
             <br />
-            做到如直觉般自然。
+            把想法做成作品。
           </h1>
           <p className={`${s.heroSubtitle} ${s.introStep3}`}>
-            {author?.role || '全栈工程师 / AI 工程实践'}。以严谨的架构设计与精细的交互工艺，打造经得起线上考验的软件产品。
+            全栈开发 · 这里记录我做过的真实项目、线上踩过的坑，以及日常整理的一些技术笔记。
           </p>
           <div className={`${s.heroCtaRow} ${s.introStep4}`}>
             <Link href="/projects" className={s.appleBlueBtn}>
@@ -319,33 +326,15 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         </div>
       </section>
 
-      {/* Band 2: Apple 经典滚动逐句点亮宣言带 + 真实技术栈双轨光学跑马灯 */}
-      <section ref={manifestoRef} className={s.manifestoBand}>
-        <div className={s.manifestoWrap}>
-          {MANIFESTO_LINES.map((line, idx) => {
-            const threshold = idx / MANIFESTO_LINES.length
-            const local = Math.min(1, Math.max(0, (manifestoProgress - threshold) * MANIFESTO_LINES.length))
-            const opacity = 0.16 + local * 0.84
-            const ty = (1 - local) * 10
-            return (
-              <p
-                key={line}
-                className={s.manifestoLine}
-                style={{
-                  opacity: opacity.toFixed(3),
-                  transform: `translate3d(0, ${ty.toFixed(1)}px, 0)`,
-                }}
-              >
-                {line}
-              </p>
-            )
-          })}
-        </div>
-
-        <div className={s.marqueeWrap} aria-label="核心技术栈">
+      {/* Band 2: 去重规范后的极简技术栈光学轨道 */}
+      <section className={s.stackStripBand} aria-label="常用技术栈">
+        <div className={s.marqueeWrap}>
           <div className={s.marqueeRow}>
             {[...marqueeChips, ...marqueeChips, ...marqueeChips].map((chip, idx) => (
-              <span key={`r1-${idx}`} className={s.marqueePill}>{chip}</span>
+              <span key={`r1-${idx}`} className={s.marqueePill}>
+                <span className={s.marqueeDot} aria-hidden="true" />
+                <span>{chip}</span>
+              </span>
             ))}
           </div>
         </div>
@@ -480,8 +469,8 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
       <section className={`${s.closingBand} ${s.reveal}`}>
         <div className={s.closingGlow} aria-hidden="true" />
         <div className={s.closingInner}>
-          <h2>期待与你一起，构建下一代产品。</h2>
-          <p>{author?.name || 'FHH'} · {author?.role || '全栈工程师 / AI 工程实践'} · 颢华科技</p>
+          <h2>欢迎交流，一起做点有意思的东西。</h2>
+          <p>{author?.name || 'FHH'} · 全栈开发 · 颢华科技</p>
           <div className={s.heroCtaRow}>
             <Link href="/about" className={s.appleBlueBtn}>
               关于我与联系方式
