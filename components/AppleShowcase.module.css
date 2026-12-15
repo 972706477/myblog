@@ -363,7 +363,15 @@
   aspect-ratio: 1;
   background: url('/images/brand-icon.png') center / 84% no-repeat;
   animation: crystalFloat 5s ease-in-out infinite;
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.crystalStack:active {
+  cursor: grabbing;
 }
 
 .crystalStack[data-ready] { background: none; }
@@ -684,7 +692,15 @@
   aspect-ratio: 1;
   background: url('/images/brand-icon.png') center / 84% no-repeat;
   animation: crystalFloat 5s ease-in-out infinite;
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.crystalStack:active {
+  cursor: grabbing;
 }
 
 .crystalStack[data-ready] { background: none; }
