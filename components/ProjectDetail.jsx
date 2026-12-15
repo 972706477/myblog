@@ -6,7 +6,6 @@ import {Markdown} from '@astryxdesign/core/Markdown'
 import {createMarkdownHeadingLinks} from '@astryxdesign/core/Markdown/plugins'
 import {Outline, useOutlineFromMarkdown} from '@astryxdesign/core/Outline'
 import ReadingProgress from './ReadingProgress'
-import HertzLiveCover from './HertzLiveCover'
 import {author as fallbackAuthor} from '@/author.js'
 import s from './DetailView.module.css'
 
@@ -71,10 +70,8 @@ export default function ProjectDetail({project, author = fallbackAuthor, newer, 
       <div className={`m3-grid ${s.contentGrid}`}>
         <article className={s.articleCol}>
           <div className={s.articleSurface}>
-            {project.slug === 'hertz-battery-system' ? (
-              <HertzLiveCover variant="detail" />
-            ) : (
-              project.coverUrl && <img src={project.coverUrl} alt="" className={s.coverHero} />
+            {project.coverUrl && (
+              <img src={project.coverUrl} alt="" className={s.coverHero} />
             )}
             <Markdown headingLevelStart={2} plugins={headingPlugins} contentWidth="100%">
               {project.content}

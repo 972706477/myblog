@@ -4,7 +4,6 @@ import {useEffect, useRef, useState} from 'react'
 import Link from 'next/link'
 import AnimatedIcon from './AnimatedIcon'
 import HeroCrystalStage from './HeroCrystalStage'
-import HertzLiveCover from './HertzLiveCover'
 import ProfilePeel from './ProfilePeel'
 import s from './HomeView.module.css'
 import {QuietGlass, FeaturedBackdrop} from './QuietEffects'
@@ -95,11 +94,7 @@ export default function HomeView({projects = [], notes = [], author}) {
             >
               <FeaturedBackdrop enabled />
               <span className={s.cardSpotlight} aria-hidden="true" />
-              {featured.slug === 'hertz-battery-system' ? (
-                <HertzLiveCover variant="featured" />
-              ) : (
-                featured.coverUrl && <FeaturedCover src={featured.coverUrl} />
-              )}
+              {featured.coverUrl && <FeaturedCover src={featured.coverUrl} />}
               <div className={s.featuredContent}>
                 <span className={s.featuredEyebrow}>FEATURED · 精选作品</span>
                 <h2>{featured.name}</h2>
