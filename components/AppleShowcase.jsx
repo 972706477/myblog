@@ -3,7 +3,6 @@
 import {useEffect, useMemo, useRef, useState} from 'react'
 import Link from 'next/link'
 import {useSiteTheme} from '@/app/providers'
-import CrystalH3D from './CrystalH3D'
 import s from './AppleShowcase.module.css'
 
 const CANONICAL_TAG = {
@@ -224,34 +223,25 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     }
   }, [projIdx])
 
-  // 3. Hero 晶体 3D 鼠标陀螺仪跟手倾角 + 动态光源阴影与镜面高光折射
+  // 3. 鼠标移动时，驱动围绕真光追晶体 H 的工作室光源与切面扫光（绝不做假卡片倾斜）
   const handleStageMove = (e) => {
     const stage = heroStageRef.current
-    const visual = heroVisualRef.current
-    if (!stage || !visual) return
+    if (!stage) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const rect = stage.getBoundingClientRect()
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
-    visual.style.setProperty('--rx', `${(-ny * 20).toFixed(2)}deg`)
-    visual.style.setProperty('--ry', `${(nx * 24).toFixed(2)}deg`)
-    visual.style.setProperty('--sx', `${(-nx * 18).toFixed(1)}px`)
-    visual.style.setProperty('--sy', `${(22 - ny * 12).toFixed(1)}px`)
-    visual.style.setProperty('--shine-x', `${(50 + nx * 42).toFixed(1)}%`)
-    visual.style.setProperty('--shine-y', `${(40 + ny * 38).toFixed(1)}%`)
-    visual.style.setProperty('--shine-op', '1')
+    const px = ((e.clientX - rect.left) / rect.width) * 100
+    const py = ((e.clientY - rect.top) / rect.height) * 100
+    stage.style.setProperty('--lx', `${px.toFixed(1)}%`)
+    stage.style.setProperty('--ly', `${py.toFixed(1)}%`)
+    stage.style.setProperty('--lop', '1')
   }
 
   const handleStageLeave = () => {
-    const visual = heroVisualRef.current
-    if (!visual) return
-    visual.style.setProperty('--rx', '0deg')
-    visual.style.setProperty('--ry', '0deg')
-    visual.style.setProperty('--sx', '0px')
-    visual.style.setProperty('--sy', '24px')
-    visual.style.setProperty('--shine-x', '50%')
-    visual.style.setProperty('--shine-y', '38%')
-    visual.style.setProperty('--shine-op', '0.35')
+    const stage = heroStageRef.current
+    if (!stage) return
+    stage.style.setProperty('--lx', '50%')
+    stage.style.setProperty('--ly', '42%')
+    stage.style.setProperty('--lop', '0.45')
   }
 
   const handleBentoMove = (e) => {
@@ -314,12 +304,43 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             </Link>
           </div>
 
-          <div className={`${s.heroStage} ${s.introStep5}`}>
+          <div
+            ref={heroStageRef}
+            className={`${s.heroStage} ${s.introStep5}`}
+            onPointerMove={handleStageMove}
+            onPointerLeave={handleStageLeave}
+          >
             <div ref={heroGlowRef} className={s.stageGlow} aria-hidden="true" />
+            <div className={s.stageLightRig} aria-hidden="true" />
             <div ref={heroVisualRef} className={s.stageVisual}>
-              <CrystalH3D height={300} />
+              <div className={s.crystalSculpture}>
+                {mode === 'dark' ? (
+                  <img
+                    src="/images/crystal-h-dark.jpg"
+                    alt="颢华科技"
+                    width={260}
+                    height={260}
+                    draggable={false}
+                    className={s.crystalDarkImg}
+                  />
+                ) : (
+                  <img
+                    src="/images/brand-icon.png"
+                    alt="颢华科技"
+                    width={210}
+                    height={210}
+                    draggable={false}
+                    className={s.crystalLightImg}
+                  />
+                )}
+                {/* 严格贴合晶体轮廓的动态光学折射扫光 */}
+                <span className={s.crystalCaustic} aria-hidden="true" />
+                {/* 钻石光刃交点微闪星芒 */}
+                <span className={`${s.glint} ${s.glint1}`} aria-hidden="true" />
+                <span className={`${s.glint} ${s.glint2}`} aria-hidden="true" />
+              </div>
             </div>
-            <span className={s.stageDragHint}>拖动可 360° 旋转</span>
+            <div className={s.stageShadow} aria-hidden="true" />
             <div className={s.stageFloor} aria-hidden="true" />
           </div>
         </div>
