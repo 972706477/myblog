@@ -374,17 +374,22 @@
   animation: crystalFloat 4.6s ease-in-out infinite;
 }
 
-/* 背面 Z 轴厚度层：倾斜时露出立体厚度纵深 */
-.crystalBackDepth {
+.crystalEdge {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transform: translateZ(-14px) scale(1.015);
-  filter: brightness(0.45) saturate(1.5) blur(1.2px);
-  opacity: 0.72;
+  transform-origin: 0 0;
+  backface-visibility: hidden;
   pointer-events: none;
+  background:
+    linear-gradient(165deg, transparent 34%, #a8efffc9 35%, #5182d433 44%, transparent 45%),
+    linear-gradient(12deg, #0e2b6f 8%, transparent 38%, #a09af480 54%, transparent 55%),
+    linear-gradient(180deg, #defaff, #49b9ee 7%, #245ca1 30%, #132c61 72%, #458cd2 94%, #95e6ff);
+  filter: brightness(var(--edge-light));
+}
+
+.crystalEdge:nth-child(even) {
+  background:
+    linear-gradient(8deg, transparent 39%, #76d9ff88 40%, transparent 64%),
+    linear-gradient(175deg, #cefaff, #4279b7 26%, #172c67 51%, #6c60a5 78%, #b7edff);
 }
 
 .stageIcon {
@@ -402,12 +407,12 @@
 .crystalSpecular {
   position: absolute;
   inset: 0;
-  transform: translateZ(8px);
+  transform: translateZ(0.6px);
   pointer-events: none;
   opacity: var(--shine-op);
   mix-blend-mode: screen;
-  background: radial-gradient(
-    circle 105px at var(--shine-x) var(--shine-y),
+  background: linear-gradient(112deg, transparent calc(var(--shine-x) - 11%), #cbfaff22 calc(var(--shine-x) - 5%), #ffffffbd var(--shine-x), #b9e7ff30 calc(var(--shine-x) + 2%), transparent calc(var(--shine-x) + 9%)), radial-gradient(
+    circle 75px at var(--shine-x) var(--shine-y),
     rgba(255, 255, 255, 0.78) 0%,
     rgba(125, 211, 252, 0.32) 42%,
     transparent 74%
@@ -902,8 +907,8 @@
 }
 
 @keyframes crystalFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-9px); }
+  0%, 100% { transform: translateY(0) rotateX(-6deg) rotateY(-12deg); }
+  50% { transform: translateY(-7px) rotateX(-3deg) rotateY(-6deg); }
 }
 
 @keyframes shadowBreathe {
@@ -951,12 +956,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .crystalStack { transform: rotateX(-5deg) rotateY(-10deg); }
+
   .introStep1,
   .introStep2,
   .introStep3,
   .introStep4,
   .introStep5,
   .heroTitle,
+  .crystalStack,
+  .stageShadow,
   .stageIcon,
   .stageOrbit,
   .noteCard {

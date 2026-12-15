@@ -26,6 +26,38 @@ function normalizeTag(raw) {
   return CANONICAL_TAG[key.toLowerCase()] || key
 }
 
+// Coordinates trace the original 256 × 256 artwork. Each edge folds back
+// from the image plane to form a continuous wall of the crystal.
+const crystalProfiles = [
+  {depth: 32, points: [[37, 37], [87, 37], [89, 42], [89, 242], [86, 247], [38, 247], [36, 243], [36, 41]]},
+  {depth: 32, points: [[163, 37], [212, 37], [215, 41], [215, 243], [212, 247], [164, 247], [161, 242], [161, 42]]},
+  {depth: 12, points: [[11, 197], [89, 134], [164, 102], [240, 85], [163, 148], [87, 181]]},
+]
+
+function CrystalEdges() {
+  return crystalProfiles.map(({points, depth}, profile) => points.map(([x, y], index) => {
+    const [endX, endY] = points[(index + 1) % points.length]
+    const angle = Math.atan2(endY - y, endX - x)
+    const length = Math.hypot(endX - x, endY - y)
+    const scale = 196 / 256
+    return (
+      <span
+        key={profile + '-' + index}
+        aria-hidden="true"
+        className={s.crystalEdge}
+        style={{
+          left: x * scale,
+          top: y * scale,
+          width: length * scale + 0.35,
+          height: depth * scale,
+          transform: `rotateZ(${angle}rad) rotateX(90deg) scaleY(-1)`,
+          '--edge-light': 0.75 + 0.25 * Math.cos(angle - 0.8),
+        }}
+      />
+    )
+  }))
+}
+
 export default function AppleShowcase({projects = [], notes = [], author}) {
   const {mode} = useSiteTheme()
   const modeRef = useRef(mode)
@@ -238,7 +270,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     visual.style.setProperty('--sy', `${(22 - ny * 12).toFixed(1)}px`)
     visual.style.setProperty('--shine-x', `${(50 + nx * 42).toFixed(1)}%`)
     visual.style.setProperty('--shine-y', `${(40 + ny * 38).toFixed(1)}%`)
-    visual.style.setProperty('--shine-op', '1')
+    visual.style.setProperty('--shine-op', '0.76')
   }
 
   const handleStageLeave = () => {
@@ -322,16 +354,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             <div ref={heroGlowRef} className={s.stageGlow} aria-hidden="true" />
             <div ref={heroVisualRef} className={s.stageVisual}>
               <div className={s.crystalStack}>
-                {/* 底层厚度视差投影（塑造真实 3D 实体厚度） */}
-                <img
-                  src="/images/brand-icon.png"
-                  alt=""
-                  width={196}
-                  height={196}
-                  draggable={false}
-                  aria-hidden="true"
-                  className={s.crystalBackDepth}
-                />
+                <CrystalEdges />
                 {/* 主体 3D 晶体 H */}
                 <img
                   src="/images/brand-icon.png"
