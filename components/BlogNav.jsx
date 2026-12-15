@@ -61,6 +61,7 @@ export default function BlogNav() {
 
   const menuItems = [
     {label: '首页', href: '/', match: (p) => p === '/'},
+    {label: '展厅', href: '/showcase', match: (p) => p.startsWith('/showcase')},
     {label: '作品', href: '/projects', match: (p) => p.startsWith('/projects')},
     {label: '笔记', href: '/notes', match: (p) => p.startsWith('/notes')},
     {label: '关于', href: '/about', match: (p) => p === '/about'},
