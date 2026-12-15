@@ -27,9 +27,9 @@ function normalizeTag(raw) {
 }
 
 export default function AppleShowcase({projects = [], notes = [], author}) {
-  const {mode} = useSiteTheme()
-  const modeRef = useRef(mode)
-  modeRef.current = mode
+  const {resolvedMode} = useSiteTheme()
+  const modeRef = useRef(resolvedMode)
+  modeRef.current = resolvedMode
 
   const progressRef = useRef(null)
   const ribbonCanvasRef = useRef(null)
@@ -268,7 +268,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   }, [])
 
   return (
-    <div className={s.page} data-apple-mode={mode}>
+    <div className={s.page} data-apple-mode={resolvedMode}>
       {/* Apple 48px 导航下方极细滚动进度光条 */}
       <div className={s.progressTrack} aria-hidden="true">
         <span ref={progressRef} className={s.progressFill} />

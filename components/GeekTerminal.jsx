@@ -28,7 +28,7 @@ function makeBar(pct) {
 
 export default function GeekTerminal({isOpen, onClose}) {
   const router = useRouter()
-  const {mode, changeMode} = useSiteTheme()
+  const {resolvedMode, changeMode} = useSiteTheme()
   const inputRef = useRef(null)
   const bodyRef = useRef(null)
 
@@ -125,7 +125,7 @@ export default function GeekTerminal({isOpen, onClose}) {
     }
 
     if (lower === 'theme') {
-      const next = mode === 'dark' ? 'light' : 'dark'
+      const next = resolvedMode === 'dark' ? 'light' : 'dark'
       changeMode(next)
       pushLines([{type: 'accent', text: `已切换至 ${next === 'dark' ? '暗色（Obsidian）' : '浅色（Optical Frost）'} 模式`}])
       return

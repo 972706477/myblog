@@ -51,7 +51,7 @@ function TerminalIcon() {
 // 顶部科技风应用栏：几何标志 + 无衬线字标 + 弹性滑块导航 + 搜索/终端/明暗切换
 export default function BlogNav() {
   const pathname = usePathname()
-  const {mode, changeMode} = useSiteTheme()
+  const {resolvedMode, changeMode} = useSiteTheme()
   const [searchOpen, setSearchOpen] = useState(false)
   const [terminalOpen, setTerminalOpen] = useState(false)
 
@@ -102,7 +102,7 @@ export default function BlogNav() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  const isDark = mode === 'dark'
+  const isDark = resolvedMode === 'dark'
   const toggleMode = () => changeMode(isDark ? 'light' : 'dark')
 
   return (

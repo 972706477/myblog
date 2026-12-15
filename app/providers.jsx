@@ -1,18 +1,19 @@
 'use client'
 
-import {useEffect, useState} from 'react'
+import {createContext, useContext, useEffect, useState} from 'react'
 import Link from 'next/link'
 import {Theme} from '@astryxdesign/core/theme'
 import {LinkProvider} from '@astryxdesign/core/Link'
 import {themeMap} from '@/themes.js'
 
-// 全局 Provider：Astryx 主题 + 链接组件（换成 next/link，走前端路由）
-//
-// 注意：主题/暗色模式的初始值在服务端和客户端首屏必须一致（避免 hydration 报错），
-// 所以统一用默认值渲染，挂载后再从 localStorage 恢复上次的选择。
+const ThemeContext = createContext(null)
+
+// 全局 Provider：Astryx 主题 + 统一解析后的 resolvedMode（'light' | 'dark'）
+// 所有组件统一读 resolvedMode，彻底杜绝 'system' 状态下导航栏与页面明暗错乱。
 export function Providers({children}) {
   const [themeName, setThemeName] = useState('neutral')
   const [mode, setMode] = useState('system')
+  const [systemDark, setSystemDark] = useState(false)
 
   useEffect(() => {
     try {
@@ -23,7 +24,15 @@ export function Providers({children}) {
     } catch {
       // 隐私模式等场景下 localStorage 不可用，忽略
     }
+
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    const sync = () => setSystemDark(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
   }, [])
+
+  const resolvedMode = mode === 'dark' ? 'dark' : mode === 'light' ? 'light' : systemDark ? 'dark' : 'light'
 
   const changeTheme = (name) => {
     setThemeName(name)
@@ -40,20 +49,15 @@ export function Providers({children}) {
   }
 
   return (
-    <Theme theme={themeMap[themeName] ?? themeMap.neutral} mode={mode}>
+    <Theme theme={themeMap[themeName] ?? themeMap.neutral} mode={resolvedMode}>
       <LinkProvider component={Link}>
-        <ThemeContext.Provider value={{themeName, changeTheme, mode, changeMode}}>
+        <ThemeContext.Provider value={{themeName, changeTheme, mode, resolvedMode, changeMode}}>
           {children}
         </ThemeContext.Provider>
       </LinkProvider>
     </Theme>
   )
 }
-
-// 把主题状态通过 context 传给导航栏（避免 props 一层层传）
-import {createContext, useContext} from 'react'
-
-const ThemeContext = createContext(null)
 
 export function useSiteTheme() {
   return useContext(ThemeContext)

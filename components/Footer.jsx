@@ -6,8 +6,8 @@ import s from './Footer.module.css'
 
 // 全站统一 Apple 官网风格无缝通栏页脚
 export default function Footer() {
-  const {mode} = useSiteTheme()
-  const appleClass = mode === 'dark' ? s.appleDark : s.appleLight
+  const {resolvedMode} = useSiteTheme()
+  const appleClass = resolvedMode === 'dark' ? s.appleDark : s.appleLight
 
   return (
     <footer className={`${s.footer} ${appleClass}`}>
