@@ -14,6 +14,7 @@
   align-items: end;
   padding-bottom: 24px;
   border-bottom: 1px solid var(--t-line);
+  animation: sectionRise 420ms var(--t-ease) both;
 }
 
 .introTitleCol {
@@ -86,6 +87,7 @@
 /* Row 1: Hero Showcase (8 cols Obsidian Optics Featured + 4 cols ProfilePeel) */
 .heroGrid {
   align-items: stretch;
+  animation: sectionRise 460ms var(--t-ease) 70ms both;
 }
 
 .featuredSlot {
@@ -129,6 +131,36 @@
   transform: translateY(-2px);
   border-color: rgba(56, 189, 248, 0.52);
   box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.32), 0 14px 36px rgba(2, 132, 199, 0.16);
+}
+
+/* Linear-style subtle mouse-follow optical spotlight (invisible at rest) */
+.cardSpotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(56, 189, 248, 0.14),
+    transparent 70%
+  );
+  transition: opacity 240ms var(--t-ease);
+}
+
+.featuredCard:hover .cardSpotlight {
+  opacity: 1;
+}
+
+.featuredEyebrow {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #7dd3fc;
+  opacity: 0.9;
 }
 
 .featuredMedia {
@@ -315,6 +347,73 @@
   color: var(--t-ink-secondary);
 }
 
+.stackBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--t-line);
+}
+
+.stackLabel {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--t-ink-muted);
+}
+
+.stackGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stackChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--t-ink-secondary);
+  background-color: var(--t-surface-subtle);
+  border: 1px solid var(--t-line);
+  transition: border-color 180ms var(--t-ease), color 180ms var(--t-ease);
+}
+
+.stackChip:hover {
+  border-color: var(--t-line-strong);
+  color: var(--t-accent);
+}
+
+.profileFoot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.peelHint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-size: var(--text-sm);
+  color: var(--t-accent);
+  background-color: var(--t-accent-soft);
+  border: 1px dashed color-mix(in srgb, var(--t-accent) 32%, transparent);
+}
+
+.peelHintArrow {
+  font-weight: 600;
+  transition: transform 200ms var(--t-ease);
+}
+
+.introCard:hover .peelHintArrow {
+  transform: translate(2px, -2px);
+}
+
 .indexRows {
   display: flex;
   flex-direction: column;
@@ -358,6 +457,7 @@
   display: flex;
   flex-direction: column;
   gap: 22px;
+  animation: sectionRise 460ms var(--t-ease) 130ms both;
 }
 
 .sectionHeader {
@@ -380,6 +480,8 @@
 }
 
 .projectItem {
+  position: relative;
+  overflow: hidden;
   grid-column: span 4;
   display: flex;
   flex-direction: column;
@@ -391,6 +493,23 @@
   border: 1px solid var(--t-line);
   color: var(--t-ink);
   transition: transform 200ms var(--t-ease), border-color 200ms var(--t-ease), box-shadow 200ms var(--t-ease);
+}
+
+.itemSpotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    var(--t-accent-soft),
+    transparent 72%
+  );
+  transition: opacity 220ms var(--t-ease);
+}
+
+.projectItem:hover .itemSpotlight {
+  opacity: 1;
 }
 
 .projectItem:hover {
@@ -460,6 +579,7 @@
 .notesSection {
   border-top: 1px solid var(--t-line);
   padding-top: 32px;
+  animation: sectionRise 460ms var(--t-ease) 160ms both;
 }
 
 .notesIntro {
@@ -504,7 +624,9 @@
   width: 2px;
   background-color: var(--t-accent);
   opacity: 0;
-  transition: opacity 180ms var(--t-ease);
+  transform: scaleY(0.35);
+  transform-origin: center;
+  transition: opacity 200ms var(--t-ease), transform 220ms var(--t-ease);
 }
 
 .noteRow:hover {
@@ -513,6 +635,7 @@
 
 .noteRow:hover::before {
   opacity: 1;
+  transform: scaleY(1);
 }
 
 .noteRowInner {
@@ -582,11 +705,56 @@
 .noteMeta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 4px;
   font-size: var(--text-sm);
   font-weight: 400;
   color: var(--t-ink-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.noteMetaLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.noteTags {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.noteTag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: var(--text-sm);
+  color: var(--t-ink-secondary);
+  background-color: var(--t-surface-subtle);
+  border: 1px solid var(--t-line);
+}
+
+@keyframes sectionRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .introBand,
+  .heroGrid,
+  .section,
+  .notesSection {
+    animation: none;
+  }
 }
 
 .fullSpan {

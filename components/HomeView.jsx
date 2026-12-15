@@ -43,6 +43,15 @@ function Arrow() {
   )
 }
 
+const CORE_STACK = ['Java', 'Spring', 'Nginx', 'Vue / React', 'AI Agent', 'MySQL']
+
+function handleSpotlightMove(event) {
+  const el = event.currentTarget
+  const rect = el.getBoundingClientRect()
+  el.style.setProperty('--mx', `${(event.clientX - rect.left).toFixed(1)}px`)
+  el.style.setProperty('--my', `${(event.clientY - rect.top).toFixed(1)}px`)
+}
+
 export default function HomeView({projects = [], notes = [], author}) {
   const featured = projects.find((p) => p.featured) ?? projects[0]
   const others = projects.filter((p) => p !== featured).slice(0, 3)
@@ -78,10 +87,16 @@ export default function HomeView({projects = [], notes = [], author}) {
       <section className={`m3-grid ${s.heroGrid}`} aria-label="精选作品与个人名片">
         <div className={s.featuredSlot}>
           {featured ? (
-            <Link className={s.featuredCard} href={`/projects/${featured.slug}`}>
+            <Link
+              className={s.featuredCard}
+              href={`/projects/${featured.slug}`}
+              onPointerMove={handleSpotlightMove}
+            >
               <FeaturedBackdrop enabled />
+              <span className={s.cardSpotlight} aria-hidden="true" />
               {featured.coverUrl && <FeaturedCover src={featured.coverUrl} />}
               <div className={s.featuredContent}>
+                <span className={s.featuredEyebrow}>FEATURED · 精选作品</span>
                 <h2>{featured.name}</h2>
                 <p>{featured.tagline}</p>
               </div>
@@ -117,41 +132,64 @@ export default function HomeView({projects = [], notes = [], author}) {
                 </div>
               </div>
               <p className={s.profileNote}>
-                专注全栈系统架构、工程化提效与 AI 落地实践。翻看卡片右侧边缘，可以获取联系方式。
+                专注全栈系统架构、工程化提效与 AI 落地实践。
               </p>
+
+              <div className={s.stackBlock} aria-label="核心技术栈">
+                <span className={s.stackLabel}>核心技术栈</span>
+                <div className={s.stackGrid}>
+                  {CORE_STACK.map((item) => (
+                    <span key={item} className={s.stackChip}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div className={s.indexRows}>
-              <Link href="/projects" className={s.indexRow}>
-                <span>作品集</span>
-                <strong>{projects.length} 个</strong>
-              </Link>
-              <Link href="/notes" className={s.indexRow}>
-                <span>技术笔记</span>
-                <strong>{notes.length} 篇</strong>
-              </Link>
+            <div className={s.profileFoot}>
+              <div className={s.indexRows}>
+                <Link href="/projects" className={s.indexRow}>
+                  <span>作品集</span>
+                  <strong>{projects.length} 个</strong>
+                </Link>
+                <Link href="/notes" className={s.indexRow}>
+                  <span>技术笔记</span>
+                  <strong>{notes.length} 篇</strong>
+                </Link>
+              </div>
+              <div className={s.peelHint} aria-hidden="true">
+                <span>右侧边缘揭角 · 查看微信与电话</span>
+                <span className={s.peelHintArrow}>↗</span>
+              </div>
             </div>
           </ProfilePeel>
         </div>
       </section>
 
-      {/* 第二行：更多作品 */}
-      <section className={s.section} aria-labelledby="work-title">
-        <header className={s.sectionHeader}>
-          <h2 id="work-title" className={s.sectionTitle}>
-            <AnimatedIcon name="文件夹" size={22} />
-            <span>把想法，做成作品。</span>
-          </h2>
-          <Link className="m3-btn-text" href="/projects">
-            <span>全部作品</span>
-            <Arrow />
-          </Link>
-        </header>
+      {/* 第二行：更多作品（有多个项目时自动展示，避免空占位） */}
+      {others.length > 0 && (
+        <section className={s.section} aria-labelledby="work-title">
+          <header className={s.sectionHeader}>
+            <h2 id="work-title" className={s.sectionTitle}>
+              <AnimatedIcon name="文件夹" size={22} />
+              <span>把想法，做成作品。</span>
+            </h2>
+            <Link className="m3-btn-text" href="/projects">
+              <span>全部作品</span>
+              <Arrow />
+            </Link>
+          </header>
 
-        <div className="m3-grid">
-          {others.length > 0 ? (
-            others.map((p) => (
-              <Link className={s.projectItem} key={p.slug} href={`/projects/${p.slug}`}>
+          <div className="m3-grid">
+            {others.map((p) => (
+              <Link
+                className={s.projectItem}
+                key={p.slug}
+                href={`/projects/${p.slug}`}
+                onPointerMove={handleSpotlightMove}
+              >
+                <span className={s.itemSpotlight} aria-hidden="true" />
                 <div>
                   {p.coverUrl && (
                     <QuietGlass>
@@ -168,14 +206,10 @@ export default function HomeView({projects = [], notes = [], author}) {
                   <Arrow />
                 </div>
               </Link>
-            ))
-          ) : (
-            <div className={`m3-empty ${s.fullSpan}`}>
-              <p>更多想法，正在慢慢实现。</p>
-            </div>
-          )}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 第三行：最新笔记 */}
       <section className={`m3-grid ${s.notesSection}`} aria-labelledby="notes-title">
@@ -206,9 +240,20 @@ export default function HomeView({projects = [], notes = [], author}) {
                     </div>
                     <p className={s.noteExcerpt}>{n.excerpt}</p>
                     <div className={s.noteMeta}>
-                      <time dateTime={n.date}>{String(n.date ?? '').slice(0, 10)}</time>
-                      <span>·</span>
-                      <span>{n.readingTime} 分钟阅读</span>
+                      <div className={s.noteMetaLeft}>
+                        <time dateTime={n.date}>{String(n.date ?? '').slice(0, 10)}</time>
+                        <span>·</span>
+                        <span>{n.readingTime} 分钟阅读</span>
+                      </div>
+                      {(n.tags ?? []).length > 0 && (
+                        <div className={s.noteTags}>
+                          {n.tags.slice(0, 3).map((tag) => (
+                            <span key={tag} className={s.noteTag}>
+                              #{tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
