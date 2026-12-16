@@ -1474,23 +1474,15 @@
           </div>
         </div>
 
-        <!-- 3. 图像上传、本地 IS-Net 专业抠图与构图微调 -->
+        <!-- 3. 图像上传、智能抠图与构图微调 -->
         <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 space-y-2.5">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <label class="text-slate-200 font-semibold">③ 图层素材与构图</label>
-            <span id="segEngineBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">检测本地模型...</span>
-          </div>
-
-          <!-- 本地 IS-Net 专业抠图引擎设置 -->
-          <div class="p-2.5 rounded-lg bg-black/30 border border-white/10 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-slate-200">🧠 本地 IS-Net 抠图</span>
-              <select id="localModelSelect" class="text-[10px] px-2 py-0.5 rounded bg-black/40 border border-white/15 text-amber-200 focus:outline-none">
-                <option value="medium">高精度 IS-Net (推荐 · 发丝/动漫)</option>
-                <option value="small">极速轻量模式 (更快)</option>
-              </select>
-            </div>
-            <p class="text-[10px] text-slate-400 leading-relaxed">完全免费无限次、无需 Key；首次抠图会自动缓存模型，之后秒出透明前景。</p>
+            <span id="segEngineBadge" class="hidden"></span>
+            <select id="localModelSelect" title="抠图精细度" class="text-[10px] px-2 py-0.5 rounded bg-black/40 border border-white/15 text-amber-200 focus:outline-none">
+              <option value="medium">精细抠图（推荐）</option>
+              <option value="small">快速抠图</option>
+            </select>
           </div>
 
           <button id="btnSmartSplit" type="button" class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-gradient-to-r from-amber-500/25 via-orange-500/25 to-pink-500/25 hover:from-amber-500/35 hover:to-pink-500/35 border border-amber-400/60 text-amber-100 font-semibold cursor-pointer transition shadow-sm">
@@ -1501,7 +1493,7 @@
           <!-- 拆分微调栏 -->
           <div id="splitAdjustRow" class="hidden pt-1.5 px-2.5 py-2 rounded-lg bg-black/30 border border-white/10 space-y-1.5">
             <div class="flex justify-between items-center text-[11px] text-slate-300">
-              <span>引擎：<strong id="splitModeLabel" class="text-emerald-300">AI 语义人像抠图</strong></span>
+              <span>模式：<strong id="splitModeLabel" class="text-emerald-300">智能人像抠图</strong></span>
               <button id="toggleSplitModeBtn" type="button" class="text-sky-300 hover:underline">切换纯色边缘抠图</button>
             </div>
             <div id="toleranceSliderWrap" class="flex items-center gap-2 pt-0.5">
@@ -1509,6 +1501,33 @@
               <input id="bgTolerance" type="range" min="15" max="110" value="50" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
               <span id="toleranceValText" class="text-[10px] text-amber-200 w-6 text-right">50</span>
             </div>
+          </div>
+
+          <!-- 实时抠图边缘精修栏（无需重新上传，拖动即刻生效） -->
+          <div id="edgeRefinePanel" class="hidden pt-1.5 px-2.5 py-2 rounded-lg bg-black/30 border border-white/10 space-y-1.5">
+            <div class="flex justify-between items-center text-[11px] text-slate-300">
+              <span>抠图边缘精修</span>
+              <button id="resetEdgeRefineBtn" type="button" class="text-[10px] text-amber-300 hover:underline">重置</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400 w-12 shrink-0">边缘净化</span>
+              <input id="edgeCleanInput" type="range" min="0" max="100" step="1" value="35" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+              <span id="edgeCleanVal" class="text-[10px] text-amber-200 w-8 text-right">35</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400 w-12 shrink-0">边缘内收</span>
+              <input id="edgeShrinkInput" type="range" min="0" max="6" step="1" value="1" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+              <span id="edgeShrinkVal" class="text-[10px] text-amber-200 w-8 text-right">1px</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400 w-12 shrink-0">边缘羽化</span>
+              <input id="edgeFeatherInput" type="range" min="0" max="4" step="1" value="1" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+              <span id="edgeFeatherVal" class="text-[10px] text-amber-200 w-8 text-right">1px</span>
+            </div>
+            <label class="flex items-center gap-1.5 pt-0.5 text-[10px] text-slate-300 cursor-pointer select-none">
+              <input id="edgeDespeckleChk" type="checkbox" checked class="accent-amber-400 rounded cursor-pointer" />
+              <span>自动清除周围零散杂物</span>
+            </label>
           </div>
 
           <!-- 独立替换主图或背景 -->
@@ -2167,12 +2186,9 @@
             outputConfidenceMasks: true
           });
           isAiReady = true;
-          segEngineBadge.textContent = 'AI 引擎已就绪';
-          segEngineBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
         } catch (err) {
           isAiReady = false;
           useAiMode = false;
-          segEngineBadge.textContent = '纯色抠图模式';
           splitModeLabel.textContent = '纯色边缘抠图';
           toggleSplitModeBtn.textContent = '尝试切换 AI 抠图';
           sliderLabelText.textContent = '抠图容差';
@@ -2285,14 +2301,11 @@
             const data = await resp.json();
             localServerOnline = !!data.ok;
             if (localServerOnline) {
-              segEngineBadge.textContent = '🧠 本地 IS-Net 就绪';
-              segEngineBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
               return;
             }
           }
         } catch (_) {
           localServerOnline = false;
-          segEngineBadge.textContent = '未启动本地服务';
         }
       }
       checkLocalServer();
@@ -2336,9 +2349,9 @@
             throw new Error(pollData.error || '查询后台抠图状态失败');
           }
           if (pollData.status === 'queued') {
-            smartSplitText.textContent = `⏳ 后台排队中 (第 ${pollData.queuePosition || 1} 位)...`;
+            smartSplitText.textContent = '⏳ 正在排队处理中...';
           } else if (pollData.status === 'processing') {
-            smartSplitText.textContent = '🧠 服务器后台 IS-Net 抠图中...';
+            smartSplitText.textContent = '✨ 正在智能抠图中...';
           } else if (pollData.status === 'done') {
             data = pollData;
             break;
@@ -2366,6 +2379,9 @@
 
         const fgPixels = fctx.getImageData(0, 0, w, h).data;
         const srcPixels = sctx.getImageData(0, 0, w, h).data;
+
+        // 缓存原始抠图数据，支持实时调整边缘净化/内收/羽化，无需重新上传
+        lastRawCutout = { w, h, data: new Uint8ClampedArray(fgPixels) };
 
         const bgOnlyCanvas = document.createElement('canvas');
         bgOnlyCanvas.width = w;
@@ -2395,13 +2411,238 @@
         fbctx.drawImage(bgOnlyCanvas, 0, 0, w, h);
 
         return {
-          fgUrl: trimTransparentMargins(fgCanvas),
+          fgUrl: buildRefinedCutoutUrl(lastRawCutout),
           bgUrl: finalBgCanvas.toDataURL('image/jpeg', 0.9),
           elapsedSec: data.elapsedSec
         };
       }
 
-      // 执行本地 IS-Net 专业抠图（优先）或浏览器端兜底分割
+      // ============================================================
+      // 实时抠图边缘精修引擎（边缘净化 / 自动去碎块 / 内收缩边 / 边缘羽化）
+      // ============================================================
+      const edgeRefinePanel = document.getElementById('edgeRefinePanel');
+      const edgeCleanInput = document.getElementById('edgeCleanInput');
+      const edgeShrinkInput = document.getElementById('edgeShrinkInput');
+      const edgeFeatherInput = document.getElementById('edgeFeatherInput');
+      const edgeDespeckleChk = document.getElementById('edgeDespeckleChk');
+      const edgeCleanVal = document.getElementById('edgeCleanVal');
+      const edgeShrinkVal = document.getElementById('edgeShrinkVal');
+      const edgeFeatherVal = document.getElementById('edgeFeatherVal');
+      const resetEdgeRefineBtn = document.getElementById('resetEdgeRefineBtn');
+
+      let lastRawCutout = null;
+      let edgeRefineTimer = null;
+
+      function buildRefinedCutoutUrl(raw) {
+        const { w, h, data } = raw;
+        const total = w * h;
+        const clean = parseInt(edgeCleanInput.value, 10) || 0;
+        const shrink = parseInt(edgeShrinkInput.value, 10) || 0;
+        const feather = parseInt(edgeFeatherInput.value, 10) || 0;
+        const despeckle = !!edgeDespeckleChk.checked;
+
+        let alpha = new Uint8Array(total);
+
+        // 1. 边缘净化：清除低透明度脏边并收紧过渡带
+        if (clean > 0) {
+          const lowCut = Math.round(clean * 1.85);
+          const highCut = Math.max(lowCut + 18, 255 - Math.round(clean * 0.35));
+          const invSpan = 255 / (highCut - lowCut);
+          for (let i = 0; i < total; i++) {
+            const a = data[(i << 2) + 3];
+            if (a <= lowCut) alpha[i] = 0;
+            else if (a >= highCut) alpha[i] = 255;
+            else alpha[i] = Math.round((a - lowCut) * invSpan);
+          }
+        } else {
+          for (let i = 0; i < total; i++) {
+            alpha[i] = data[(i << 2) + 3];
+          }
+        }
+
+        // 2. 自动去碎块：1/2 分辨率连通域分析，移除角落零散杂物（保留占比 ≥3% 的主体块）
+        if (despeckle && w >= 8 && h >= 8) {
+          const sw = (w + 1) >> 1;
+          const sh = (h + 1) >> 1;
+          const sTotal = sw * sh;
+          const labels = new Int32Array(sTotal);
+          const queue = new Int32Array(sTotal);
+          const areas = [0];
+          let nextLabel = 1;
+          let maxArea = 0;
+
+          for (let sy = 0; sy < sh; sy++) {
+            const y0 = sy << 1;
+            const rowOff = sy * sw;
+            for (let sx = 0; sx < sw; sx++) {
+              const idx = rowOff + sx;
+              if (labels[idx] !== 0) continue;
+              const x0 = sx << 1;
+              if (alpha[y0 * w + x0] <= 40) continue;
+
+              const curLabel = nextLabel++;
+              let head = 0, tail = 0;
+              labels[idx] = curLabel;
+              queue[tail++] = idx;
+
+              while (head < tail) {
+                const cur = queue[head++];
+                const cx = cur % sw;
+                const cy = (cur - cx) / sw;
+                if (cx > 0 && labels[cur - 1] === 0 && alpha[(cy << 1) * w + ((cx - 1) << 1)] > 40) {
+                  labels[cur - 1] = curLabel; queue[tail++] = cur - 1;
+                }
+                if (cx + 1 < sw && labels[cur + 1] === 0 && alpha[(cy << 1) * w + ((cx + 1) << 1)] > 40) {
+                  labels[cur + 1] = curLabel; queue[tail++] = cur + 1;
+                }
+                if (cy > 0 && labels[cur - sw] === 0 && alpha[((cy - 1) << 1) * w + (cx << 1)] > 40) {
+                  labels[cur - sw] = curLabel; queue[tail++] = cur - sw;
+                }
+                if (cy + 1 < sh && labels[cur + sw] === 0 && alpha[((cy + 1) << 1) * w + (cx << 1)] > 40) {
+                  labels[cur + sw] = curLabel; queue[tail++] = cur + sw;
+                }
+              }
+              areas.push(tail);
+              if (tail > maxArea) maxArea = tail;
+            }
+          }
+
+          if (maxArea > 0) {
+            const minKeepArea = Math.max(25, Math.floor(maxArea * 0.03));
+            const keep = new Uint8Array(nextLabel);
+            for (let l = 1; l < nextLabel; l++) {
+              if (areas[l] >= minKeepArea) keep[l] = 1;
+            }
+            for (let y = 0; y < h; y++) {
+              const sRow = (y >> 1) * sw;
+              const fRow = y * w;
+              for (let x = 0; x < w; x++) {
+                const l = labels[sRow + (x >> 1)];
+                if (l === 0 || !keep[l]) alpha[fRow + x] = 0;
+              }
+            }
+          }
+        }
+
+        // 3. 边缘内收（形态学腐蚀）：可分离 1D 最小值滤波，切掉外圈背景溢色
+        if (shrink > 0) {
+          const tmp = new Uint8Array(total);
+          for (let y = 0; y < h; y++) {
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+              const xStart = x > shrink ? x - shrink : 0;
+              const xEnd = x + shrink < w ? x + shrink : w - 1;
+              let minV = 255;
+              for (let k = xStart; k <= xEnd; k++) {
+                const v = alpha[row + k];
+                if (v < minV) { minV = v; if (minV === 0) break; }
+              }
+              tmp[row + x] = minV;
+            }
+          }
+          const eroded = new Uint8Array(total);
+          for (let y = 0; y < h; y++) {
+            const yStart = y > shrink ? y - shrink : 0;
+            const yEnd = y + shrink < h ? y + shrink : h - 1;
+            const row = y * w;
+            for (let x = 0; x < w; x++) {
+              let minV = 255;
+              for (let ky = yStart; ky <= yEnd; ky++) {
+                const v = tmp[ky * w + x];
+                if (v < minV) { minV = v; if (minV === 0) break; }
+              }
+              eroded[row + x] = minV;
+            }
+          }
+          alpha = eroded;
+        }
+
+        // 4. 边缘羽化：可分离滑动窗口均值滤波柔化边缘
+        if (feather > 0) {
+          const tmp = new Uint8Array(total);
+          const win = feather * 2 + 1;
+          for (let y = 0; y < h; y++) {
+            const row = y * w;
+            let sum = 0;
+            for (let k = -feather; k <= feather; k++) {
+              const cx = k < 0 ? 0 : (k >= w ? w - 1 : k);
+              sum += alpha[row + cx];
+            }
+            for (let x = 0; x < w; x++) {
+              tmp[row + x] = (sum / win) | 0;
+              const removeX = x - feather < 0 ? 0 : x - feather;
+              const addX = x + feather + 1 >= w ? w - 1 : x + feather + 1;
+              sum += alpha[row + addX] - alpha[row + removeX];
+            }
+          }
+          const blurred = new Uint8Array(total);
+          for (let x = 0; x < w; x++) {
+            let sum = 0;
+            for (let k = -feather; k <= feather; k++) {
+              const cy = k < 0 ? 0 : (k >= h ? h - 1 : k);
+              sum += tmp[cy * w + x];
+            }
+            for (let y = 0; y < h; y++) {
+              const orig = alpha[y * w + x];
+              const avg = (sum / win) | 0;
+              // 仅柔化边缘并防止向外部脏区扩散
+              blurred[y * w + x] = orig === 0 ? 0 : Math.min(orig, avg);
+              const removeY = y - feather < 0 ? 0 : y - feather;
+              const addY = y + feather + 1 >= h ? h - 1 : y + feather + 1;
+              sum += tmp[addY * w + x] - tmp[removeY * w + x];
+            }
+          }
+          alpha = blurred;
+        }
+
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = w;
+        outCanvas.height = h;
+        const octx = outCanvas.getContext('2d');
+        const outImg = octx.createImageData(w, h);
+        const od = outImg.data;
+        for (let i = 0; i < total; i++) {
+          const p = i << 2;
+          const a = alpha[i];
+          if (a === 0) {
+            od[p] = 0; od[p + 1] = 0; od[p + 2] = 0; od[p + 3] = 0;
+          } else {
+            od[p] = data[p];
+            od[p + 1] = data[p + 1];
+            od[p + 2] = data[p + 2];
+            od[p + 3] = a;
+          }
+        }
+        octx.putImageData(outImg, 0, 0);
+        return trimTransparentMargins(outCanvas);
+      }
+
+      function scheduleEdgeRefinement() {
+        edgeCleanVal.textContent = edgeCleanInput.value;
+        edgeShrinkVal.textContent = `${edgeShrinkInput.value}px`;
+        edgeFeatherVal.textContent = `${edgeFeatherInput.value}px`;
+        if (!lastRawCutout) return;
+        clearTimeout(edgeRefineTimer);
+        edgeRefineTimer = setTimeout(() => {
+          const fgUrl = buildRefinedCutoutUrl(lastRawCutout);
+          layerSubject.src = fgUrl;
+          syncFilterThumbnails(fgUrl);
+        }, 45);
+      }
+
+      [edgeCleanInput, edgeShrinkInput, edgeFeatherInput].forEach((el) => {
+        el.addEventListener('input', scheduleEdgeRefinement);
+      });
+      edgeDespeckleChk.addEventListener('change', scheduleEdgeRefinement);
+      resetEdgeRefineBtn.addEventListener('click', () => {
+        edgeCleanInput.value = '35';
+        edgeShrinkInput.value = '1';
+        edgeFeatherInput.value = '1';
+        edgeDespeckleChk.checked = true;
+        scheduleEdgeRefinement();
+      });
+
+      // 执行智能抠图（优先）或浏览器端兜底分割
       async function processImageSplit(img) {
         lastUploadedImg = img;
 
@@ -2410,26 +2651,27 @@
         }
 
         if (localServerOnline) {
-          smartSplitText.textContent = '🧠 本地 IS-Net 正在高精度抠图...';
+          smartSplitText.textContent = '✨ 正在智能抠图中...';
           try {
             const { fgUrl, bgUrl, elapsedSec } = await splitWithLocalIsnet(img);
             layerSubject.src = fgUrl;
             layerBg.src = bgUrl;
             syncFilterThumbnails(fgUrl);
             splitAdjustRow.classList.add('hidden');
-            smartSplitText.textContent = `✅ 抠图完成 (${elapsedSec || ''}s)！点击继续换图`;
-            segEngineBadge.textContent = '🧠 本地 IS-Net';
+            edgeRefinePanel.classList.remove('hidden');
+            smartSplitText.textContent = `✅ 抠图完成${elapsedSec ? ` (${elapsedSec}s)` : ''}！点击继续换图`;
             if (isFlipped) toggleCardFlip();
             return;
           } catch (err) {
             console.error(err);
-            stageHintText.textContent = `本地 IS-Net 抠图失败：${err.message}`;
-            smartSplitText.textContent = '⚠️ 本地模型异常，已回退兜底抠图';
+            stageHintText.textContent = '正在为您切换快速模式处理图片...';
+            smartSplitText.textContent = '⏳ 正在处理图片...';
           }
         } else {
-          stageHintText.textContent = '提示：后端 IS-Net 抠图服务暂未响应，已切换为浏览器端兜底抠图';
+          stageHintText.textContent = '正在为您处理图片...';
         }
 
+        edgeRefinePanel.classList.add('hidden');
         splitAdjustRow.classList.remove('hidden');
         smartSplitText.textContent = '⏳ 正在分离前景主体与背景...';
 
@@ -3974,11 +4216,11 @@
         setTimeout(() => URL.revokeObjectURL(url), 5000);
       }
 
-      // 一键导出 1080P 超清视频 (1080×1440 @ 30fps，自动选择稳定编码格式并防止 H.264 Level 越界崩溃)
+      // 一键导出超清视频 (规避 Windows Chrome GPU/MP4 硬件编码器崩溃：软件 2D 画布 + 稳定 WebM/Safari MP4)
       exportVideoBtn.addEventListener('click', async () => {
         if (isExporting) return;
         if (typeof MediaRecorder === 'undefined') {
-          stageHintText.textContent = '当前浏览器不支持 MediaRecorder 视频录制，请尝试导出 GIF';
+          stageHintText.textContent = '当前浏览器不支持视频录制，请尝试导出 GIF';
           return;
         }
         isExporting = true;
@@ -3990,36 +4232,32 @@
           const is720 = gifQualitySelect && gifQualitySelect.value === '720';
           const W = is720 ? 720 : 1080;
           const H = is720 ? 960 : 1440;
-          const fps = 30;
+          const fps = 24;
           const durationSec = 3.6;
           const totalFrames = Math.round(fps * durationSec);
 
           const canvas = document.createElement('canvas');
           canvas.width = W;
           canvas.height = H;
-          const ctx = canvas.getContext('2d');
+          // 使用 willReadFrequently 走稳定软件 2D 渲染（与 GIF 导出一致），避免 GPU 纹理回读导致浏览器崩溃
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = 'high';
 
-          // 先渲染首帧，避免 captureStream 初始拿到空帧导致部分编码器崩溃
           renderCardFrame(ctx, W, H, 0, { flipIntro: true });
 
-          // 注意：不能用 avc1.42E01E (H.264 Level 3.0 仅支持 ≤720×576，1080×1440 会导致 Chrome 编码器崩溃)
-          const mimeCandidates = [
-            'video/mp4;codecs=avc1.64002A',
-            'video/mp4;codecs=avc1.4D002A',
-            'video/webm;codecs=vp9',
-            'video/webm;codecs=vp8',
-            'video/webm',
-            'video/mp4'
-          ];
+          const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+          const mimeCandidates = isSafari
+            ? ['video/mp4', 'video/webm;codecs=vp8', 'video/webm']
+            : ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm', 'video/mp4'];
           const mimeType = mimeCandidates.find((m) => {
             try { return MediaRecorder.isTypeSupported(m); } catch { return false; }
           }) || '';
           const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
-          const bitrate = is720 ? 4000000 : 6000000;
+          const bitrate = is720 ? 3500000 : 5000000;
 
           stream = canvas.captureStream(fps);
+          const videoTrack = stream.getVideoTracks()[0];
           const recorder = new MediaRecorder(
             stream,
             mimeType ? { mimeType, videoBitsPerSecond: bitrate } : { videoBitsPerSecond: bitrate }
@@ -4038,6 +4276,9 @@
           const label = is720 ? '720P' : '1080P';
           for (let i = 0; i < totalFrames; i++) {
             renderCardFrame(ctx, W, H, i / totalFrames, { flipIntro: true });
+            if (videoTrack && typeof videoTrack.requestFrame === 'function') {
+              videoTrack.requestFrame();
+            }
             exportVideoText.textContent = `${label} 渲染 ${Math.round(((i + 1) / totalFrames) * 100)}%`;
             await new Promise((r) => setTimeout(r, 1000 / fps));
           }
@@ -4054,7 +4295,7 @@
           setTimeout(() => { exportVideoText.textContent = '一键导出视频'; }, 2400);
         } catch (err) {
           console.error(err);
-          stageHintText.textContent = `视频导出失败：${err?.message || '浏览器编码器异常，可尝试切换 720P 或导出 GIF'}`;
+          stageHintText.textContent = `视频导出失败：${err?.message || '可尝试切换 720P 或导出 GIF'}`;
           exportVideoText.textContent = '导出失败，请重试';
           setTimeout(() => { exportVideoText.textContent = '一键导出视频'; }, 2400);
         } finally {
