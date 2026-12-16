@@ -5,26 +5,135 @@ import Link from 'next/link'
 import {useSiteTheme} from '@/app/providers'
 import s from './AppleShowcase.module.css'
 
-const CANONICAL_TAG = {
-  java: 'Java',
-  vue: 'Vue',
-  react: 'React',
-  nextjs: 'Next.js',
-  'next.js': 'Next.js',
-  javascript: 'JavaScript',
-  typescript: 'TypeScript',
-  nginx: 'Nginx',
-  php: 'PHP',
-  css: 'CSS',
-  mysql: 'MySQL',
-  spring: 'Spring',
-  agent: 'AI Agent',
-}
-
-function normalizeTag(raw) {
-  const key = String(raw || '').trim()
-  return CANONICAL_TAG[key.toLowerCase()] || key
-}
+const AI_VENDORS = [
+  {
+    id: 'openai',
+    name: 'OpenAI',
+    color: 'currentColor',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2.8a4.2 4.2 0 0 1 3.7 2.2 4.2 4.2 0 0 1 4.6 5.9 4.2 4.2 0 0 1-1.9 5.5 4.2 4.2 0 0 1-6.4 4.8 4.2 4.2 0 0 1-5.6-1.9 4.2 4.2 0 0 1-2.7-6.2A4.2 4.2 0 0 1 5.6 7.6 4.2 4.2 0 0 1 12 2.8Z" />
+        <path d="M12 7.2v9.6M7.8 9.6l8.4 4.8M16.2 9.6l-8.4 4.8" />
+      </svg>
+    ),
+  },
+  {
+    id: 'claude',
+    name: 'Claude',
+    color: '#D97757',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round">
+        <path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8M8.3 3.4l7.4 17.2M15.7 3.4 8.3 20.6M3.4 8.3l17.2 7.4M20.6 8.3 3.4 15.7" />
+      </svg>
+    ),
+  },
+  {
+    id: 'gemini',
+    name: 'Gemini',
+    color: '#60A5FA',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+        <defs>
+          <linearGradient id="ai-gemini-g" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="52%" stopColor="#818CF8" />
+            <stop offset="100%" stopColor="#E879F9" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z"
+          fill="url(#ai-gemini-g)"
+        />
+      </svg>
+    ),
+  },
+  {
+    id: 'deepseek',
+    name: 'DeepSeek',
+    color: '#4D6BFE',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+        <path d="M19.8 7.2c-1.5.5-2.6 1.5-3.2 2.8-.9-1.9-2.8-3.3-5.2-3.5-3.6-.3-6.8 2.2-7.3 5.7-.5 3.6 2 6.9 5.6 7.4 3.4.5 6.6-1.4 7.7-4.5.9-.5 2-1.4 2.7-2.7.5-1 .6-2.4-.3-5.2Zm-8.8 7.4a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" />
+      </svg>
+    ),
+  },
+  {
+    id: 'cursor',
+    name: 'Cursor',
+    color: 'currentColor',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+        <path d="M12 2.5 20.5 7.4v9.2L12 21.5 3.5 16.6V7.4L12 2.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M12 2.5 20.5 7.4 12 12.3 3.5 7.4 12 2.5Z" fill="currentColor" fillOpacity="0.22" />
+        <path d="M12 12.3v9.2M12 12.3l8.5-4.9" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    id: 'qwen',
+    name: 'Qwen 通义',
+    color: '#7C6BFF',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round">
+        <polygon points="12,2.5 19.8,7 19.8,17 12,21.5 4.2,17 4.2,7" />
+        <path d="M12 7.2 16.2 9.6v4.8L12 16.8l-4.2-2.4V9.6L12 7.2Z" fill="currentColor" fillOpacity="0.26" />
+        <path d="M15.2 15.2 19.5 19.5" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    id: 'copilot',
+    name: 'GitHub Copilot',
+    color: '#79C0FF',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4.5 11.5C4.5 7.6 7.6 5 12 5s7.5 2.6 7.5 6.5v4.2c0 1.4-1.1 2.3-2.5 2.3h-2.4c-1 0-1.9-.6-2.2-1.5h-.8c-.3.9-1.2 1.5-2.2 1.5H7c-1.4 0-2.5-.9-2.5-2.3v-4.2Z" />
+        <path d="M8.5 12.2v1.6M15.5 12.2v1.6" strokeWidth="2.2" />
+      </svg>
+    ),
+  },
+  {
+    id: 'kimi',
+    name: 'Kimi',
+    color: '#38BDF8',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6.5 4.8v14.4M16.8 5.2 8.2 12l9 7.2" />
+        <circle cx="18.5" cy="5.5" r="1.6" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+  },
+  {
+    id: 'grok',
+    name: 'Grok',
+    color: 'currentColor',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <path d="M18.6 7.8A7.5 7.5 0 1 0 19.5 12h-5.8" />
+        <path d="M4.5 19.5 19.8 4.2" />
+      </svg>
+    ),
+  },
+  {
+    id: 'doubao',
+    name: '豆包',
+    color: '#3B82F6',
+    icon: (
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+        <defs>
+          <linearGradient id="ai-doubao-g" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#38BDF8" />
+            <stop offset="100%" stopColor="#2563EB" />
+          </linearGradient>
+        </defs>
+        <circle cx="12" cy="12" r="8.5" fill="url(#ai-doubao-g)" fillOpacity="0.22" stroke="url(#ai-doubao-g)" strokeWidth="1.8" />
+        <circle cx="9.3" cy="11.2" r="1.3" fill="url(#ai-doubao-g)" />
+        <circle cx="14.7" cy="11.2" r="1.3" fill="url(#ai-doubao-g)" />
+        <path d="M9.4 14.8c.7.9 1.6 1.3 2.6 1.3s1.9-.4 2.6-1.3" stroke="url(#ai-doubao-g)" strokeWidth="1.7" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+]
 
 export default function AppleShowcase({projects = [], notes = [], author}) {
   const {resolvedMode} = useSiteTheme()
@@ -47,24 +156,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     () => [...notes].sort((a, b) => String(b.date).localeCompare(String(a.date))),
     [notes]
   )
-
-  // 从真实项目技术栈与笔记标签汇总，按忽略大小写去重并规范大小写（避免 java/JAVA、vue/Vue 重复）
-  const marqueeChips = useMemo(() => {
-    const seen = new Map()
-    const add = (raw) => {
-      const label = normalizeTag(raw)
-      if (!label) return
-      const key = label.toLowerCase()
-      if (!seen.has(key)) seen.set(key, label)
-    }
-    projects.forEach((p) => (p.stack ?? []).forEach(add))
-    sortedNotes.forEach((n) => (n.tags ?? []).forEach(add))
-    const fallback = ['Java', 'Vue', 'React', 'Next.js', 'Nginx', 'MySQL', 'AI Agent']
-    fallback.forEach((t) => {
-      if (seen.size < 8) add(t)
-    })
-    return [...seen.values()]
-  }, [projects, sortedNotes])
 
   // 从真实数据库笔记中动态提取高频标签
   const allTags = useMemo(() => {
@@ -313,14 +404,20 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         </div>
       </section>
 
-      {/* Band 2: 去重规范后的极简技术栈光学轨道 */}
-      <section className={s.stackStripBand} aria-label="常用技术栈">
+      {/* Band 2: AI 厂商与工具光学轨道 */}
+      <section className={s.stackStripBand} aria-label="常用 AI 厂商与工具">
         <div className={s.marqueeWrap}>
           <div className={s.marqueeRow}>
-            {[...marqueeChips, ...marqueeChips, ...marqueeChips].map((chip, idx) => (
-              <span key={`r1-${idx}`} className={s.marqueePill}>
-                <span className={s.marqueeDot} aria-hidden="true" />
-                <span>{chip}</span>
+            {[...AI_VENDORS, ...AI_VENDORS, ...AI_VENDORS].map((vendor, idx) => (
+              <span key={`${vendor.id}-${idx}`} className={s.marqueePill}>
+                <span
+                  className={s.marqueeIcon}
+                  style={{color: vendor.color}}
+                  aria-hidden="true"
+                >
+                  {vendor.icon}
+                </span>
+                <span>{vendor.name}</span>
               </span>
             ))}
           </div>

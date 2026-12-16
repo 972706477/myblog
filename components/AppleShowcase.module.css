@@ -1264,6 +1264,19 @@
   flex-shrink: 0;
 }
 
+.marqueeIcon {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.marqueeWrap:hover .marqueeRow {
+  animation-play-state: paused;
+}
+
 @keyframes appleMarquee {
   from { transform: translateX(0); }
   to { transform: translateX(-33.333%); }
