@@ -218,7 +218,7 @@
 }
 
 .heroEyebrow {
-  margin: 0 0 38px;
+  margin: 0 0 50px;
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -281,18 +281,18 @@
 .vibeBadge {
   position: absolute;
   left: 52%;
-  top: -0.76em;
+  top: -0.82em;
   transform: translateX(-45%) rotate(-4.5deg) translateY(8px) scale(0.92);
   opacity: 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.24em;
+  gap: 0.26em;
   white-space: nowrap;
-  font-size: clamp(14px, 0.34em, 26px);
+  font-size: clamp(18px, 0.44em, 36px);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  padding: 0.24em 0.68em 0.28em;
+  padding: 0.26em 0.74em 0.3em;
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(12, 22, 42, 0.82), rgba(26, 20, 52, 0.76));
   backdrop-filter: blur(14px);
@@ -409,13 +409,13 @@
 
 @media (max-width: 640px) {
   .heroEyebrow {
-    margin-bottom: 30px;
+    margin-bottom: 38px;
   }
   .vibeBadge {
-    top: -0.84em;
+    top: -0.92em;
     left: 48%;
-    font-size: 13px;
-    padding: 3px 10px 4px;
+    font-size: 16px;
+    padding: 4px 12px 5px;
   }
 }
 
@@ -758,7 +758,7 @@
 }
 
 .heroEyebrow {
-  margin: 0 0 38px;
+  margin: 0 0 50px;
   font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -821,18 +821,18 @@
 .vibeBadge {
   position: absolute;
   left: 52%;
-  top: -0.76em;
+  top: -0.82em;
   transform: translateX(-45%) rotate(-4.5deg) translateY(8px) scale(0.92);
   opacity: 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.24em;
+  gap: 0.26em;
   white-space: nowrap;
-  font-size: clamp(14px, 0.34em, 26px);
+  font-size: clamp(18px, 0.44em, 36px);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  padding: 0.24em 0.68em 0.28em;
+  padding: 0.26em 0.74em 0.3em;
   border-radius: 999px;
   background: linear-gradient(135deg, rgba(12, 22, 42, 0.82), rgba(26, 20, 52, 0.76));
   backdrop-filter: blur(14px);
@@ -949,13 +949,13 @@
 
 @media (max-width: 640px) {
   .heroEyebrow {
-    margin-bottom: 30px;
+    margin-bottom: 38px;
   }
   .vibeBadge {
-    top: -0.84em;
+    top: -0.92em;
     left: 48%;
-    font-size: 13px;
-    padding: 3px 10px 4px;
+    font-size: 16px;
+    padding: 4px 12px 5px;
   }
 }
 
