@@ -268,8 +268,20 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
           <p className={`${s.heroEyebrow} ${s.introStep1}`}>
             颢华科技
           </p>
-          <h1 className={`${s.heroTitle} ${s.introStep2}`}>
-            认真写代码
+          <h1
+            className={`${s.heroTitle} ${s.introStep2}`}
+            aria-label="认真 vibe coding，把想法做成作品"
+          >
+            认真
+            <span className={s.strikeCodeWrap}>
+              <span className={s.strikeCodeText} aria-hidden="true">写代码</span>
+              <span className={s.strikeLaser} aria-hidden="true" />
+              <span className={s.vibeBadge} aria-hidden="true">
+                <span className={s.vibeBadgeSheen} />
+                <span className={s.vibeSpark}>✦</span>
+                <span className={s.vibeText}>vibe coding</span>
+              </span>
+            </span>
             <br />
             把想法做成作品
           </h1>
