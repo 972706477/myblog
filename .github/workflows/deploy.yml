@@ -35,6 +35,7 @@ jobs:
             set -e
             cd ${{ secrets.SERVER_PATH || '/www/wwwroot/myblog' }}
             git pull
+            export npm_config_onnxruntime_node_install_cuda=skip
             npm install
             node scripts/migrate-content.mjs
             npm run build

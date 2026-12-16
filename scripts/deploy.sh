@@ -16,6 +16,7 @@ echo "==> 拉取最新代码"
 git pull
 
 echo "==> 安装依赖"
+export npm_config_onnxruntime_node_install_cuda=skip
 npm install
 node scripts/migrate-content.mjs
 

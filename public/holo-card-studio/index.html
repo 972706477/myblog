@@ -3974,7 +3974,7 @@
         setTimeout(() => URL.revokeObjectURL(url), 5000);
       }
 
-      // 一键导出 1080P 超清视频 (1080×1440 @ 30fps，优先 MP4，不支持则自动 WebM)
+      // 一键导出 1080P 超清视频 (1080×1440 @ 30fps，自动选择稳定编码格式并防止 H.264 Level 越界崩溃)
       exportVideoBtn.addEventListener('click', async () => {
         if (isExporting) return;
         if (typeof MediaRecorder === 'undefined') {
@@ -3985,8 +3985,11 @@
         exportVideoBtn.disabled = true;
         exportGifBtn.disabled = true;
 
+        let stream = null;
         try {
-          const W = 1080, H = 1440;
+          const is720 = gifQualitySelect && gifQualitySelect.value === '720';
+          const W = is720 ? 720 : 1080;
+          const H = is720 ? 960 : 1440;
           const fps = 30;
           const durationSec = 3.6;
           const totalFrames = Math.round(fps * durationSec);
@@ -3998,44 +4001,66 @@
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = 'high';
 
+          // 先渲染首帧，避免 captureStream 初始拿到空帧导致部分编码器崩溃
+          renderCardFrame(ctx, W, H, 0, { flipIntro: true });
+
+          // 注意：不能用 avc1.42E01E (H.264 Level 3.0 仅支持 ≤720×576，1080×1440 会导致 Chrome 编码器崩溃)
           const mimeCandidates = [
-            'video/mp4;codecs=avc1.42E01E',
-            'video/mp4',
+            'video/mp4;codecs=avc1.64002A',
+            'video/mp4;codecs=avc1.4D002A',
             'video/webm;codecs=vp9',
             'video/webm;codecs=vp8',
-            'video/webm'
+            'video/webm',
+            'video/mp4'
           ];
-          const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+          const mimeType = mimeCandidates.find((m) => {
+            try { return MediaRecorder.isTypeSupported(m); } catch { return false; }
+          }) || '';
           const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+          const bitrate = is720 ? 4000000 : 6000000;
 
-          const stream = canvas.captureStream(fps);
-          const recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 12000000 } : undefined);
+          stream = canvas.captureStream(fps);
+          const recorder = new MediaRecorder(
+            stream,
+            mimeType ? { mimeType, videoBitsPerSecond: bitrate } : { videoBitsPerSecond: bitrate }
+          );
           const chunks = [];
           recorder.ondataavailable = (ev) => {
             if (ev.data && ev.data.size > 0) chunks.push(ev.data);
           };
 
-          const donePromise = new Promise((resolve) => {
+          const donePromise = new Promise((resolve, reject) => {
             recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType || 'video/webm' }));
+            recorder.onerror = (ev) => reject(ev?.error || new Error('视频编码器异常'));
           });
 
-          recorder.start();
+          recorder.start(250);
+          const label = is720 ? '720P' : '1080P';
           for (let i = 0; i < totalFrames; i++) {
             renderCardFrame(ctx, W, H, i / totalFrames, { flipIntro: true });
-            exportVideoText.textContent = `1080P 渲染 ${Math.round(((i + 1) / totalFrames) * 100)}%`;
+            exportVideoText.textContent = `${label} 渲染 ${Math.round(((i + 1) / totalFrames) * 100)}%`;
             await new Promise((r) => setTimeout(r, 1000 / fps));
           }
 
-          recorder.stop();
+          if (recorder.state !== 'inactive') {
+            recorder.stop();
+          }
           const blob = await donePromise;
-          triggerDownload(blob, `2.5D-holo-card-1080p.${ext}`);
-          exportVideoText.textContent = '✅ 1080P 视频已导出';
+          if (!blob || blob.size === 0) {
+            throw new Error('导出的视频数据为空');
+          }
+          triggerDownload(blob, `2.5D-holo-card-${label.toLowerCase()}.${ext}`);
+          exportVideoText.textContent = `✅ ${label} 视频已导出`;
           setTimeout(() => { exportVideoText.textContent = '一键导出视频'; }, 2400);
         } catch (err) {
           console.error(err);
+          stageHintText.textContent = `视频导出失败：${err?.message || '浏览器编码器异常，可尝试切换 720P 或导出 GIF'}`;
           exportVideoText.textContent = '导出失败，请重试';
           setTimeout(() => { exportVideoText.textContent = '一键导出视频'; }, 2400);
         } finally {
+          if (stream) {
+            stream.getTracks().forEach((t) => t.stop());
+          }
           isExporting = false;
           exportVideoBtn.disabled = false;
           exportGifBtn.disabled = false;
