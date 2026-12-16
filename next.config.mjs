@@ -11,8 +11,17 @@ const nextConfig = {
     '@astryxdesign/theme-gothic',
     '@astryxdesign/theme-y2k',
   ],
-  // mysql2 只在服务端用，保持外部引用（不打包进客户端）
-  serverExternalPackages: ['mysql2'],
+  // 只在服务端使用的原生/二进制依赖，保持外部引用（不打包进客户端或 webpack chunk）
+  serverExternalPackages: ['mysql2', '@imgly/background-removal-node', 'onnxruntime-node', 'sharp'],
+  // 隐藏入口：通过 /holo-card-studio 直接访问 2.5D 闪卡定制工作台，不在站点导航展示
+  async rewrites() {
+    return [
+      {
+        source: '/holo-card-studio',
+        destination: '/holo-card-studio/index.html',
+      },
+    ]
+  },
 }
 
 export default nextConfig

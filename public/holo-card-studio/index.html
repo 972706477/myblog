@@ -1,0 +1,4400 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-ui-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>2.5D 闪卡定制工作台 | HOLOGRAPHIC CARD STUDIO</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --theme-grad: linear-gradient(135deg, #f6e29c 0%, #b88935 50%, #f6e29c 100%);
+      --theme-plate-bg: linear-gradient(180deg, rgba(16, 18, 24, 0.92), #1c1610);
+      --theme-badge-bg: linear-gradient(180deg, #161820, #1c1610);
+      --theme-border-line: rgba(246, 226, 156, 0.55);
+      --theme-glow: rgba(246, 226, 156, 0.35);
+      --theme-title-grad: linear-gradient(180deg, #ffffff 0%, #f6e29c 100%);
+      --theme-sub-text: rgba(246, 226, 156, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 65% 40%, #181c28 0%, #0d1017 65%, #07090e 100%);
+      color: #f3f4f6;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.3s ease;
+    }
+
+    /* ================= 清爽白天模式 (Light Studio) ================= */
+    html[data-ui-theme="light"] body {
+      background: radial-gradient(circle at 60% 35%, #ffffff 0%, #f4f6fa 58%, #e8edf5 100%);
+      color: #0f172a;
+    }
+
+    html[data-ui-theme="light"] .ambient-glow {
+      opacity: 0.42;
+      filter: blur(65px);
+    }
+
+    html[data-ui-theme="light"] .stage {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    html[data-ui-theme="dark"] .stage {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    html[data-ui-theme="light"] .card-face {
+      box-shadow:
+        0 26px 55px -16px rgba(15, 23, 42, 0.28),
+        0 10px 24px -8px rgba(15, 23, 42, 0.14),
+        0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-ui-theme="light"] .control-panel {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 4px 0 24px rgba(15, 23, 42, 0.05);
+      scrollbar-color: rgba(15, 23, 42, 0.16) transparent;
+    }
+
+    html[data-ui-theme="light"] .control-panel::-webkit-scrollbar-thumb,
+    html[data-ui-theme="light"] .filter-strip::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.16);
+    }
+
+    html[data-ui-theme="light"] .control-panel h1 {
+      color: #0f172a !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel label,
+    html[data-ui-theme="light"] .control-panel .text-slate-200,
+    html[data-ui-theme="light"] .control-panel .text-slate-300 {
+      color: #334155 !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel .text-slate-400,
+    html[data-ui-theme="light"] #stageHintText {
+      color: #64748b !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel .text-amber-300,
+    html[data-ui-theme="light"] .control-panel .text-amber-200,
+    html[data-ui-theme="light"] .control-panel .text-amber-100 {
+      color: #b45309 !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel .text-sky-200,
+    html[data-ui-theme="light"] .control-panel .text-sky-300 {
+      color: #0369a1 !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel .text-emerald-300 {
+      color: #047857 !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel .border-white\/10,
+    html[data-ui-theme="light"] .control-panel .border-white\/15 {
+      border-color: rgba(15, 23, 42, 0.09) !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel .bg-white\/\[0\.04\] {
+      background: #f8fafc !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel .bg-black\/30,
+    html[data-ui-theme="light"] .control-panel .bg-black\/35,
+    html[data-ui-theme="light"] .control-panel .bg-black\/40,
+    html[data-ui-theme="light"] .control-panel .bg-black\/50 {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel input[type="text"],
+    html[data-ui-theme="light"] .control-panel input[type="number"] {
+      color: #0f172a !important;
+      border-color: rgba(15, 23, 42, 0.14) !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel input[type="range"] {
+      background: rgba(15, 23, 42, 0.12) !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel .bg-white\/5 {
+      background: rgba(15, 23, 42, 0.05) !important;
+      color: #475569 !important;
+    }
+
+    html[data-ui-theme="light"] .control-panel .bg-white\/5:hover {
+      background: rgba(15, 23, 42, 0.1) !important;
+      color: #0f172a !important;
+    }
+
+    html[data-ui-theme="light"] #btnSmartSplit {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7) !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+
+    html[data-ui-theme="light"] #btnSmartSplit:hover {
+      background: linear-gradient(135deg, #fef3c7, #fde68a) !important;
+    }
+
+    html[data-ui-theme="light"] #flipBtn {
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+
+    html[data-ui-theme="light"] .filter-item {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+
+    html[data-ui-theme="light"] .filter-item:hover {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.22);
+    }
+
+    html[data-ui-theme="light"] .filter-item.active {
+      background: #fffbeb;
+      border-color: #d97706;
+      box-shadow: 0 2px 10px rgba(217, 119, 6, 0.16);
+    }
+
+    html[data-ui-theme="light"] .filter-label {
+      color: #475569;
+    }
+
+    html[data-ui-theme="light"] .filter-item.active .filter-label {
+      color: #b45309;
+    }
+
+    html[data-ui-theme="light"] .color-swatch {
+      border-color: rgba(15, 23, 42, 0.15);
+    }
+
+    html[data-ui-theme="light"] .color-swatch.active {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.45);
+    }
+
+    /* 右侧顶部主题切换胶囊 & 底部操作按钮在白天模式下的清爽态 */
+    .theme-switcher {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    html[data-ui-theme="light"] .theme-switcher {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(15, 23, 42, 0.1);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .theme-pill-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-pill-btn.active {
+      background: #f59e0b;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+
+    html[data-ui-theme="light"] .theme-pill-btn:not(.active) {
+      color: #64748b;
+    }
+
+    html[data-ui-theme="light"] .theme-pill-btn:not(.active):hover {
+      color: #0f172a;
+    }
+
+    html[data-ui-theme="light"] .stage-action-btn {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      color: #1e293b !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    }
+
+    html[data-ui-theme="light"] .stage-action-btn:hover {
+      background: #ffffff !important;
+      border-color: rgba(217, 119, 6, 0.45) !important;
+      color: #b45309 !important;
+    }
+
+    html[data-ui-theme="light"] .stage-action-btn.is-active {
+      background: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      color: #047857 !important;
+    }
+
+    /* 工作台双栏主布局：左侧设置栏，右侧展示台 */
+    .studio-layout {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .studio-layout {
+        flex-direction: row;
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
+    /* 背景微弱环境光晕 */
+    .ambient-glow {
+      position: fixed;
+      right: 12%;
+      top: 15%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--theme-glow) 0%, rgba(56, 189, 248, 0.05) 45%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(40px);
+      transition: background 0.4s ease;
+    }
+
+    /* 右侧 3D 舞台透视容器 */
+    .stage {
+      flex: 1;
+      perspective: 1400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 2rem 1.5rem;
+      position: relative;
+      min-height: 580px;
+    }
+
+    /* 卡片外层倾角控制器 (处理悬停倾斜) */
+    .card-tilt-wrapper {
+      --rx: 0deg;
+      --ry: 0deg;
+      --mx: 50%;
+      --my: 50%;
+      --px: 0;
+      --py: 0;
+      width: 340px;
+      height: 495px;
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      will-change: transform;
+      border-radius: 22px;
+      transition: transform 0.08s linear, box-shadow 0.25s ease;
+    }
+
+    .card-tilt-wrapper.is-resetting {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-tilt-wrapper.drag-over {
+      box-shadow: 0 0 0 3px #fbbf24, 0 0 40px rgba(251, 191, 36, 0.6);
+    }
+
+    /* 卡片翻转器 */
+    .card-flipper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.75s cubic-bezier(0.34, 1.25, 0.64, 1);
+    }
+
+    .card-tilt-wrapper.is-flipped .card-flipper {
+      transform: rotateY(180deg);
+    }
+
+    /* 正反面公共层 */
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-style: preserve-3d;
+      box-shadow:
+        0 28px 65px -12px rgba(0, 0, 0, 0.85),
+        0 0 35px -6px var(--theme-glow),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .card-front {
+      background: #0c0e14;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #0a0c12;
+      padding: 14px;
+    }
+
+    /* 1. 背景裁切层 */
+    .card-base-clip {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      overflow: hidden;
+      transform: translateZ(0px);
+      background: #0a0c12;
+    }
+
+    .layer-bg {
+      width: 112%;
+      height: 112%;
+      object-fit: cover;
+      position: absolute;
+      top: -6%;
+      left: -6%;
+      transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -14px), 0);
+      transition: transform 0.1s ease-out;
+      pointer-events: none;
+    }
+
+    .layer-bg-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, transparent 25%, rgba(6, 8, 14, 0.72) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 28%, rgba(0, 0, 0, 0.78) 100%);
+      pointer-events: none;
+    }
+
+    /* 2. 前景主体层 (2.5D 浮雕悬浮) */
+    .layer-subject-wrapper {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transform: translateZ(48px);
+      z-index: 6;
+    }
+
+    .layer-subject {
+      --sub-scale: 1.25;
+      --sub-x: 0px;
+      --sub-y: 0px;
+      max-width: 84%;
+      max-height: 76%;
+      object-fit: contain;
+      transform: translate3d(
+        calc(var(--sub-x) + var(--px) * 20px),
+        calc(var(--sub-y) + var(--py) * 20px - 18px),
+        0
+      ) scale(var(--sub-scale));
+      filter:
+        drop-shadow(calc(var(--px) * -18px) calc(16px + var(--py) * -14px) 18px rgba(0, 0, 0, 0.75))
+        drop-shadow(0 0 12px var(--theme-glow));
+      transition: filter 0.1s ease-out;
+      will-change: transform;
+    }
+
+    /* 3. 金属雕花卡框层 */
+    .layer-frame {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      pointer-events: none;
+      transform: translateZ(24px);
+      z-index: 8;
+      padding: 8px;
+      background: var(--theme-grad);
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      box-shadow: inset 0 0 16px rgba(255, 255, 255, 0.4);
+    }
+
+    .layer-frame::after {
+      content: '';
+      position: absolute;
+      inset: 13px;
+      border-radius: 14px;
+      border: 1px solid var(--theme-border-line);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.55);
+    }
+
+    /* 4. 稀有度徽章与角标铆钉 */
+    .layer-ornaments {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transform: translateZ(38px);
+      z-index: 12;
+    }
+
+    .rarity-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--theme-badge-bg);
+      border: 1px solid var(--theme-border-line);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 14px var(--theme-glow);
+    }
+
+    .rarity-ssr {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      background: var(--theme-title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .rarity-sub {
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      color: var(--theme-sub-text);
+      font-weight: 600;
+      border-left: 1px solid var(--theme-border-line);
+      padding-left: 7px;
+    }
+
+    .corner-rivet {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--theme-grad);
+      box-shadow: 0 0 6px var(--theme-glow), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+    }
+    .rivet-tl { top: 18px; right: 18px; }
+    .rivet-tr { bottom: 18px; right: 18px; }
+    .rivet-bl { bottom: 18px; left: 18px; }
+    .rivet-br { top: 56px; right: 18px; opacity: 0.45; width: 4px; height: 4px; }
+
+    /* 5. 底部属性与标题铭牌 (最高悬浮层) */
+    .layer-info-plate {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      padding: 12px 14px 10px;
+      border-radius: 14px;
+      background: var(--theme-plate-bg);
+      border: 1px solid var(--theme-border-line);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transform: translateZ(62px);
+      z-index: 15;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* 底部铭牌可隐藏状态 */
+    .layer-info-plate.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 12px, 40px) scale(0.96);
+    }
+
+    .card-title-cn {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 900;
+      font-size: 1.12rem;
+      letter-spacing: 0.06em;
+      line-height: 1.25;
+      background: var(--theme-title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+    }
+
+    .card-subtitle-en {
+      font-family: 'Cinzel', serif;
+      font-size: 0.56rem;
+      letter-spacing: 0.2em;
+      color: var(--theme-sub-text);
+      text-align: center;
+      margin-top: 2px;
+      margin-bottom: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 12px;
+      padding: 7px 0 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+    }
+
+    .stat-bars {
+      display: flex;
+      gap: 2.5px;
+    }
+
+    .stat-seg {
+      width: 9px;
+      height: 5px;
+      border-radius: 1.5px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .stat-seg.active-fire {
+      background: linear-gradient(90deg, #fbbf24, #f97316);
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.65);
+    }
+
+    .stat-seg.active-ice {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.65);
+    }
+
+    .card-serial {
+      margin-top: 6px;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.52rem;
+      letter-spacing: 0.22em;
+      color: rgba(226, 232, 240, 0.6);
+    }
+
+    /* 6. 10款高级实体工艺与质感滤镜层 (克制、局部受光、高质感) */
+    .card-front,
+    .card-back {
+      --fx-intensity: 0.72;
+    }
+
+    /* 针对胶片 / 黑白 / 印刷等非镭射艺术滤镜，微调卡面画面本身的色调与对比度 */
+    .card-front[data-finish="vintage-film"] .card-base-clip,
+    .card-front[data-finish="vintage-film"] .layer-subject-wrapper {
+      filter: contrast(1.06) saturate(0.88) sepia(0.14);
+    }
+
+    .card-front[data-finish="silver-noir"] .card-base-clip,
+    .card-front[data-finish="silver-noir"] .layer-subject-wrapper {
+      filter: grayscale(0.94) contrast(1.16) brightness(1.02);
+    }
+
+    .card-front[data-finish="risograph"] .card-base-clip,
+    .card-front[data-finish="risograph"] .layer-subject-wrapper {
+      filter: contrast(1.1) saturate(1.08);
+    }
+
+    .card-front[data-finish="matte-velvet"] .card-base-clip {
+      filter: contrast(0.96) saturate(0.94);
+    }
+
+    .card-front[data-finish="linen-canvas"] .card-base-clip,
+    .card-front[data-finish="linen-canvas"] .layer-subject-wrapper {
+      filter: contrast(1.04) saturate(1.06) sepia(0.08);
+    }
+
+    .card-front[data-finish="celadon-glaze"] .card-base-clip,
+    .card-front[data-finish="celadon-glaze"] .layer-subject-wrapper {
+      filter: contrast(1.02) saturate(0.86) hue-rotate(-6deg);
+    }
+
+    .card-front[data-finish="cyanotype"] .card-base-clip,
+    .card-front[data-finish="cyanotype"] .layer-subject-wrapper {
+      filter: grayscale(1) sepia(1) hue-rotate(178deg) saturate(2.1) contrast(1.12) brightness(0.95);
+    }
+
+    .card-front[data-finish="copper-patina"] .card-base-clip,
+    .card-front[data-finish="copper-patina"] .layer-subject-wrapper {
+      filter: sepia(0.35) contrast(1.08) saturate(0.92);
+    }
+
+    .card-front[data-finish="crt-scanline"] .card-base-clip,
+    .card-front[data-finish="crt-scanline"] .layer-subject-wrapper {
+      filter: contrast(1.12) saturate(1.12);
+    }
+
+    .card-front[data-finish="liquid-chrome"] .card-base-clip,
+    .card-front[data-finish="liquid-chrome"] .layer-subject-wrapper {
+      filter: contrast(1.14) saturate(0.72) brightness(1.04);
+    }
+
+    .card-front[data-finish="washi-goldleaf"] .card-base-clip,
+    .card-front[data-finish="washi-goldleaf"] .layer-subject-wrapper {
+      filter: sepia(0.12) contrast(0.98) saturate(0.95);
+    }
+
+    .card-front[data-finish="cyber-teal"] .card-base-clip,
+    .card-front[data-finish="cyber-teal"] .layer-subject-wrapper {
+      filter: contrast(1.12) saturate(1.08) hue-rotate(-8deg);
+    }
+
+    .card-front[data-finish="rain-glass"] .card-base-clip {
+      filter: saturate(0.84) contrast(1.03) brightness(0.95);
+    }
+
+    .holo-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      pointer-events: none;
+      opacity: calc(var(--fx-intensity) * 0.85);
+      z-index: 20;
+      transform: translateZ(66px);
+      background-position: var(--mx) var(--my);
+      transition: opacity 0.25s ease;
+    }
+
+    /* 1. 珠光素虹：低饱和贝母/欧泊光泽，仅沿受光带柔和显现 */
+    .holo-overlay[data-style="silk-prism"] {
+      mix-blend-mode: screen;
+      background-size: 220% 220%;
+      background-image:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.22) 0%, transparent 52%),
+        linear-gradient(
+          118deg,
+          transparent 26%,
+          rgba(232, 213, 255, 0.32) 39%,
+          rgba(209, 244, 255, 0.36) 49%,
+          rgba(255, 236, 209, 0.34) 59%,
+          rgba(255, 214, 232, 0.26) 68%,
+          transparent 78%
+        );
+      -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.12) 100%);
+      mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.12) 100%);
+    }
+
+    /* 2. 拉丝钛金：精密水平金属拉丝微纹理 + 冷银各向异性扫光 */
+    .holo-overlay[data-style="brushed-titanium"] {
+      mix-blend-mode: overlay;
+      background-size: 100% 100%, 240% 240%;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.09) 0px,
+          rgba(255, 255, 255, 0.09) 1px,
+          rgba(0, 0, 0, 0.08) 1px,
+          rgba(0, 0, 0, 0.08) 2px
+        ),
+        linear-gradient(
+          112deg,
+          transparent 22%,
+          rgba(226, 232, 240, 0.18) 38%,
+          rgba(255, 255, 255, 0.65) 50%,
+          rgba(148, 163, 184, 0.22) 62%,
+          transparent 78%
+        );
+    }
+
+    /* 3. 烫金浮雕：香槟金窄带高光 + 极细斜向雕刻暗纹 */
+    .holo-overlay[data-style="gilded-foil"] {
+      mix-blend-mode: color-dodge;
+      background-size: 230% 230%, 100% 100%;
+      background-image:
+        linear-gradient(
+          122deg,
+          transparent 30%,
+          rgba(217, 175, 95, 0.25) 42%,
+          rgba(254, 243, 199, 0.62) 50%,
+          rgba(180, 130, 50, 0.28) 58%,
+          transparent 70%
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(253, 230, 138, 0.06) 0px,
+          rgba(253, 230, 138, 0.06) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+      -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.08) 100%);
+      mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(0,0,0,1) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.08) 100%);
+    }
+
+    /* 4. 磨砂亚克力：雾面微颗粒 + 柔和边缘玻璃折射 */
+    .holo-overlay[data-style="frosted-acrylic"] {
+      mix-blend-mode: screen;
+      background-image:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.24) 0%, rgba(226, 232, 240, 0.08) 38%, transparent 72%),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, transparent 28%, transparent 78%, rgba(255, 255, 255, 0.14) 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 2px rgba(255, 255, 255, 0.15);
+    }
+
+    /* 5. 哑光美术纸：纯棉艺术纸细微肌理，几乎无刺眼塑料反光 */
+    .holo-overlay[data-style="matte-velvet"] {
+      mix-blend-mode: soft-light;
+      opacity: calc(var(--fx-intensity) * 0.95);
+      background-image:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.07) 0 1px, transparent 1px 3px),
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 248, 235, 0.25), rgba(15, 23, 42, 0.18) 80%);
+    }
+
+    /* 6. 黑曜漆器：高级钢琴烤漆质感，锐利极简斜向玻璃反光带 */
+    .holo-overlay[data-style="obsidian-lacquer"] {
+      mix-blend-mode: screen;
+      background-size: 260% 260%;
+      background-image:
+        linear-gradient(
+          128deg,
+          transparent 42%,
+          rgba(255, 255, 255, 0.06) 46%,
+          rgba(255, 255, 255, 0.46) 49.5%,
+          rgba(255, 255, 255, 0.48) 51%,
+          rgba(255, 255, 255, 0.04) 54%,
+          transparent 58%
+        );
+    }
+
+    /* 7. 复古胶片：暖调暗角 + 胶片微粒 + 柔和漏光光晕 */
+    .holo-overlay[data-style="vintage-film"] {
+      mix-blend-mode: screen;
+      background-image:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 196, 140, 0.24) 0%, rgba(255, 130, 92, 0.09) 34%, transparent 65%),
+        linear-gradient(180deg, rgba(255, 228, 196, 0.08), transparent 40%, rgba(30, 20, 15, 0.22));
+    }
+
+    /* 8. 银盐黑白：冷铂金光泽，画廊银盐照片高级质感 */
+    .holo-overlay[data-style="silver-noir"] {
+      mix-blend-mode: overlay;
+      background-size: 220% 220%;
+      background-image:
+        linear-gradient(
+          115deg,
+          transparent 24%,
+          rgba(241, 245, 249, 0.38) 46%,
+          rgba(255, 255, 255, 0.65) 50%,
+          rgba(203, 213, 225, 0.28) 55%,
+          transparent 76%
+        );
+    }
+
+    /* 9. 孔版印刷：复古杂志网点肌理 + 油墨层次质感 */
+    .holo-overlay[data-style="risograph"] {
+      mix-blend-mode: overlay;
+      opacity: calc(var(--fx-intensity) * 0.9);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.26) 0.75px, transparent 0.75px),
+        radial-gradient(rgba(0, 0, 0, 0.24) 0.75px, transparent 0.75px),
+        linear-gradient(135deg, rgba(255, 240, 215, 0.14), rgba(148, 163, 184, 0.1));
+      background-size: 4px 4px, 4px 4px, 100% 100%;
+      background-position: 0 0, 2px 2px, 0 0;
+    }
+
+    /* 10. 暗纹晶棱：克制的几何菱形暗刻，仅在光源中心微微闪耀 */
+    .holo-overlay[data-style="prism-etch"] {
+      mix-blend-mode: color-dodge;
+      background-size: 26px 26px, 26px 26px, 220% 220%;
+      background-image:
+        repeating-linear-gradient(60deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 13px),
+        repeating-linear-gradient(-60deg, rgba(255, 255, 255, 0.14) 0 1px, transparent 1px 13px),
+        linear-gradient(125deg, transparent 25%, rgba(186, 230, 253, 0.42) 45%, rgba(245, 208, 254, 0.36) 56%, transparent 75%);
+      -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 48%, rgba(0,0,0,0.04) 85%);
+      mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.3) 48%, rgba(0,0,0,0.04) 85%);
+    }
+
+    /* 11. 碳纤维纹：精密斜纹碳纤维编织 + 石墨暗光 */
+    .holo-overlay[data-style="carbon-weave"] {
+      mix-blend-mode: overlay;
+      background-size: 8px 8px, 8px 8px, 220% 220%;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.12) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.12) 75%),
+        linear-gradient(-45deg, rgba(0, 0, 0, 0.28) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.28) 75%),
+        linear-gradient(120deg, transparent 28%, rgba(226, 232, 240, 0.35) 50%, transparent 72%);
+      background-position: 0 0, 4px 4px, var(--mx) var(--my);
+    }
+
+    /* 12. 油画亚麻：古典油画布经纬肌理 + 柔和罩光油反光 */
+    .holo-overlay[data-style="linen-canvas"] {
+      mix-blend-mode: soft-light;
+      opacity: calc(var(--fx-intensity) * 0.95);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255, 248, 235, 0.11) 0 1px, rgba(0, 0, 0, 0.1) 1px 2px, transparent 2px 4px),
+        repeating-linear-gradient(90deg, rgba(255, 248, 235, 0.09) 0 1px, rgba(0, 0, 0, 0.09) 1px 2px, transparent 2px 4px),
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 245, 220, 0.32), transparent 65%);
+    }
+
+    /* 13. 青瓷冰裂：宋瓷天青温润釉面 + 极淡开片冰裂光感 */
+    .holo-overlay[data-style="celadon-glaze"] {
+      mix-blend-mode: screen;
+      background-image:
+        radial-gradient(circle at var(--mx) var(--my), rgba(209, 250, 229, 0.34) 0%, rgba(167, 243, 208, 0.12) 40%, transparent 72%),
+        repeating-linear-gradient(32deg, rgba(236, 253, 245, 0.09) 0 1px, transparent 1px 38px),
+        repeating-linear-gradient(-58deg, rgba(236, 253, 245, 0.07) 0 1px, transparent 1px 44px);
+    }
+
+    /* 14. 蓝晒印相：19世纪古典普鲁士蓝晒手工相纸纹理 */
+    .holo-overlay[data-style="cyanotype"] {
+      mix-blend-mode: soft-light;
+      opacity: calc(var(--fx-intensity) * 0.92);
+      background-image:
+        repeating-linear-gradient(90deg, rgba(191, 219, 254, 0.08) 0 1px, transparent 1px 3px),
+        radial-gradient(circle at var(--mx) var(--my), rgba(219, 234, 254, 0.32), rgba(15, 23, 42, 0.35) 82%);
+    }
+
+    /* 15. 鎏铜古韵：氧化青铜与暖红铜拉丝金属光泽 */
+    .holo-overlay[data-style="copper-patina"] {
+      mix-blend-mode: overlay;
+      background-size: 100% 100%, 240% 240%;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(251, 146, 60, 0.08) 0 1px, rgba(0, 0, 0, 0.1) 1px 3px),
+        linear-gradient(122deg, transparent 22%, rgba(194, 120, 70, 0.45) 40%, rgba(254, 215, 170, 0.72) 50%, rgba(154, 82, 42, 0.42) 60%, transparent 78%);
+    }
+
+    /* 16. 复古显像：细腻 CRT 扫描线 + 荧光微光弧面反光 */
+    .holo-overlay[data-style="crt-scanline"] {
+      mix-blend-mode: overlay;
+      opacity: calc(var(--fx-intensity) * 0.9);
+      background-image:
+        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.34) 0 1px, transparent 1px 3px),
+        radial-gradient(circle at var(--mx) var(--my), rgba(186, 230, 253, 0.32) 0%, transparent 58%);
+    }
+
+    /* 17. 液态水银：冷冽高对比度镀铬液态金属流光 */
+    .holo-overlay[data-style="liquid-chrome"] {
+      mix-blend-mode: hard-light;
+      opacity: calc(var(--fx-intensity) * 0.55);
+      background-size: 260% 260%;
+      background-image:
+        linear-gradient(
+          116deg,
+          transparent 20%,
+          rgba(148, 163, 184, 0.45) 35%,
+          rgba(255, 255, 255, 0.92) 46%,
+          rgba(71, 85, 105, 0.5) 52%,
+          rgba(226, 232, 240, 0.78) 60%,
+          transparent 76%
+        );
+    }
+
+    /* 18. 和纸金箔：日式手工和纸纤维肌理 + 局部微闪金箔点缀 */
+    .holo-overlay[data-style="washi-goldleaf"] {
+      mix-blend-mode: screen;
+      background-image:
+        repeating-linear-gradient(17deg, rgba(254, 243, 199, 0.06) 0 1px, transparent 1px 9px),
+        repeating-linear-gradient(-73deg, rgba(254, 243, 199, 0.05) 0 1px, transparent 1px 11px),
+        radial-gradient(2.5px 1.6px at 22% 28%, rgba(253, 224, 71, 0.7), transparent),
+        radial-gradient(3px 2px at 74% 34%, rgba(251, 191, 36, 0.65), transparent),
+        radial-gradient(2px 3px at 38% 72%, rgba(254, 240, 138, 0.65), transparent),
+        radial-gradient(2.8px 1.8px at 81% 78%, rgba(245, 158, 11, 0.6), transparent),
+        radial-gradient(circle at var(--mx) var(--my), rgba(254, 243, 199, 0.24), transparent 56%);
+      background-size: 100% 100%, 100% 100%, 150px 150px, 170px 170px, 140px 140px, 160px 160px, 100% 100%;
+    }
+
+    /* 19. 赛博青橙：电影变形宽银幕青橙调色 + 水平镜头拉丝光斑 */
+    .holo-overlay[data-style="cyber-teal"] {
+      mix-blend-mode: screen;
+      background-image:
+        radial-gradient(ellipse 95% 8% at var(--mx) var(--my), rgba(125, 211, 252, 0.52) 0%, rgba(56, 189, 248, 0.18) 45%, transparent 80%),
+        linear-gradient(135deg, rgba(14, 165, 233, 0.16) 0%, transparent 50%, rgba(249, 115, 22, 0.18) 100%);
+    }
+
+    /* 20. 雨雾玻璃：微凉雾气玻璃折射 + 细腻雨滴高光点 */
+    .holo-overlay[data-style="rain-glass"] {
+      mix-blend-mode: screen;
+      background-image:
+        radial-gradient(2px 2.8px at 19% 24%, rgba(224, 242, 254, 0.65), transparent),
+        radial-gradient(1.5px 2.2px at 63% 18%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(2.4px 3.4px at 82% 44%, rgba(224, 242, 254, 0.6), transparent),
+        radial-gradient(1.6px 2.4px at 31% 62%, rgba(255, 255, 255, 0.55), transparent),
+        radial-gradient(2.2px 3px at 71% 76%, rgba(186, 230, 253, 0.58), transparent),
+        radial-gradient(circle at var(--mx) var(--my), rgba(224, 242, 254, 0.24) 0%, rgba(148, 163, 184, 0.1) 42%, transparent 72%);
+      background-size: 130px 150px, 110px 130px, 160px 180px, 120px 140px, 145px 165px, 100% 100%;
+    }
+
+    /* 极细微表面肌理层 (仅在部分工艺中轻柔显现，告别廉价大亮片) */
+    .stardust-layer {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      pointer-events: none;
+      z-index: 22;
+      transform: translateZ(68px);
+      mix-blend-mode: screen;
+      opacity: 0;
+      background-image:
+        radial-gradient(0.9px 0.9px at 18% 22%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(0.8px 0.8px at 78% 16%, rgba(254, 240, 138, 0.65), transparent),
+        radial-gradient(0.9px 0.9px at 42% 64%, rgba(224, 242, 254, 0.65), transparent),
+        radial-gradient(0.8px 0.8px at 84% 72%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(0.8px 0.8px at 26% 82%, rgba(255, 255, 255, 0.55), transparent);
+      background-size: 160px 160px;
+      background-position: calc(var(--px) * 22px) calc(var(--py) * 22px);
+      -webkit-mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(0,0,0,0.85) 0%, transparent 52%);
+      mask-image: radial-gradient(circle at var(--mx) var(--my), rgba(0,0,0,0.85) 0%, transparent 52%);
+      transition: opacity 0.25s ease;
+    }
+
+    .card-front[data-finish="silk-prism"] .stardust-layer,
+    .card-front[data-finish="gilded-foil"] .stardust-layer,
+    .card-front[data-finish="prism-etch"] .stardust-layer,
+    .card-front[data-finish="washi-goldleaf"] .stardust-layer,
+    .card-back[data-finish="silk-prism"] .stardust-layer,
+    .card-back[data-finish="gilded-foil"] .stardust-layer,
+    .card-back[data-finish="prism-etch"] .stardust-layer,
+    .card-back[data-finish="washi-goldleaf"] .stardust-layer {
+      opacity: calc(var(--fx-intensity) * 0.45);
+    }
+
+    /* 柔和摄影棚镜面高光层 */
+    .specular-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      pointer-events: none;
+      z-index: 25;
+      transform: translateZ(70px);
+      opacity: calc(var(--fx-intensity) * 0.65);
+      background: radial-gradient(
+        circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.06) 28%,
+        transparent 62%
+      );
+      mix-blend-mode: overlay;
+      transition: opacity 0.25s ease;
+    }
+
+    /* 哑光纸、画布、蓝晒、胶片与孔版印刷减弱塑料感镜面高光 */
+    .card-front[data-finish="matte-velvet"] .specular-glare,
+    .card-front[data-finish="risograph"] .specular-glare,
+    .card-front[data-finish="vintage-film"] .specular-glare,
+    .card-front[data-finish="linen-canvas"] .specular-glare,
+    .card-front[data-finish="cyanotype"] .specular-glare,
+    .card-front[data-finish="washi-goldleaf"] .specular-glare {
+      opacity: calc(var(--fx-intensity) * 0.16);
+    }
+
+    /* 卡牌背面全自定义容器 */
+    .card-back-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      border: 1.5px solid var(--theme-border-line);
+      background: #0b0d14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.85);
+    }
+
+    .back-pattern-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .layer-back-img {
+      --back-img-scale: 1;
+      --back-img-x: 0px;
+      --back-img-y: 0px;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translate3d(var(--back-img-x), var(--back-img-y), 0) scale(var(--back-img-scale));
+      pointer-events: none;
+      z-index: 2;
+      display: none;
+    }
+
+    .layer-back-img.is-active {
+      display: block;
+    }
+
+    .back-text-overlay {
+      --back-text-x: 0px;
+      --back-text-y: 0px;
+      --back-text-scale: 1;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      padding: 12px 18px;
+      transform: translate3d(var(--back-text-x), var(--back-text-y), 0) scale(var(--back-text-scale));
+      transition: opacity 0.2s ease;
+    }
+
+    .back-text-overlay.is-hidden {
+      opacity: 0;
+    }
+
+    .back-title-text {
+      font-family: 'Cinzel', 'Noto Serif SC', serif;
+      font-weight: 800;
+      font-size: 1.45rem;
+      letter-spacing: 0.18em;
+      line-height: 1.2;
+      background: var(--theme-title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
+
+    .back-sub-text {
+      margin-top: 3px;
+      font-family: 'Cinzel', 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      color: var(--theme-sub-text);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .back-footer-text {
+      margin-top: 18px;
+      font-family: 'Cinzel', 'Inter', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.24em;
+      color: var(--theme-sub-text);
+      opacity: 0.9;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    /* 左侧全功能工作台设置栏 */
+    .control-panel {
+      width: 100%;
+      background: rgba(15, 18, 26, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 20px 28px;
+      z-index: 30;
+      box-shadow: 10px 0 35px rgba(0, 0, 0, 0.65);
+    }
+
+    @media (min-width: 900px) {
+      .control-panel {
+        width: 390px;
+        flex-shrink: 0;
+        height: 100vh;
+        overflow-y: auto;
+        border-bottom: none;
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+      }
+    }
+
+    .control-panel::-webkit-scrollbar {
+      width: 5px;
+    }
+    .control-panel::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+    }
+
+    /* 滤镜缩略图网格 (支持20款紧凑滚动) */
+    .filter-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      max-height: 228px;
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      width: 4px;
+    }
+    .filter-strip::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+    }
+
+    .filter-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-item:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .filter-item.active {
+      background: rgba(251, 191, 36, 0.15);
+      border-color: #fbbf24;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.25);
+    }
+
+    .filter-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #141824;
+    }
+
+    .filter-thumb-foil {
+      border-radius: 6px;
+      transform: none !important;
+      opacity: 0.85 !important;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .filter-label {
+      font-size: 9px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .filter-item.active .filter-label {
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    /* 色板按钮 */
+    .color-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .color-swatch:hover {
+      transform: scale(1.1);
+    }
+
+    .color-swatch.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.8);
+      transform: scale(1.08);
+    }
+  </style>
+</head>
+<body>
+  <!-- 环境光晕 -->
+  <div class="ambient-glow"></div>
+
+  <div class="studio-layout">
+    <!-- 左侧定制控制工作台 -->
+    <aside id="controlPanel" class="control-panel">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+          <div>
+            <h1 class="text-sm font-bold tracking-wider text-amber-100">2.5D 闪卡定制工作台</h1>
+            <p class="text-[10px] text-slate-400">HOLOGRAPHIC CARD STUDIO</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="flipBtn" type="button" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 font-medium transition">
+            翻转正反
+          </button>
+          <button id="resetDemoBtn" type="button" class="text-[11px] px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition" title="恢复默认设置">
+            重置
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-body space-y-4 pt-3.5 text-xs">
+        <!-- 1. 表面工艺与质感滤镜 (20款多元材质/光学/摄影/印刷滤镜) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-slate-200 font-semibold">① 表面工艺与质感滤镜 (20款)</label>
+            <span id="currentFoilName" class="text-[10px] text-amber-300 font-semibold">珠光素虹</span>
+          </div>
+          <div id="styleSelector" class="filter-strip">
+            <button type="button" data-foil="silk-prism" data-name="珠光素虹" class="filter-item active">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="silk-prism"></div>
+              </div>
+              <span class="filter-label">珠光素虹</span>
+            </button>
+            <button type="button" data-foil="brushed-titanium" data-name="拉丝钛金" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="brushed-titanium"></div>
+              </div>
+              <span class="filter-label">拉丝钛金</span>
+            </button>
+            <button type="button" data-foil="gilded-foil" data-name="烫金浮雕" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="gilded-foil"></div>
+              </div>
+              <span class="filter-label">烫金浮雕</span>
+            </button>
+            <button type="button" data-foil="frosted-acrylic" data-name="磨砂亚克力" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="frosted-acrylic"></div>
+              </div>
+              <span class="filter-label">磨砂亚克力</span>
+            </button>
+            <button type="button" data-foil="matte-velvet" data-name="哑光美术纸" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="matte-velvet"></div>
+              </div>
+              <span class="filter-label">哑光美术纸</span>
+            </button>
+            <button type="button" data-foil="obsidian-lacquer" data-name="黑曜漆器" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="obsidian-lacquer"></div>
+              </div>
+              <span class="filter-label">黑曜漆器</span>
+            </button>
+            <button type="button" data-foil="vintage-film" data-name="复古胶片" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80 sepia-[.2]" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="vintage-film"></div>
+              </div>
+              <span class="filter-label">复古胶片</span>
+            </button>
+            <button type="button" data-foil="silver-noir" data-name="银盐黑白" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80 grayscale" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="silver-noir"></div>
+              </div>
+              <span class="filter-label">银盐黑白</span>
+            </button>
+            <button type="button" data-foil="risograph" data-name="孔版印刷" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="risograph"></div>
+              </div>
+              <span class="filter-label">孔版印刷</span>
+            </button>
+            <button type="button" data-foil="prism-etch" data-name="暗纹晶棱" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="prism-etch"></div>
+              </div>
+              <span class="filter-label">暗纹晶棱</span>
+            </button>
+            <button type="button" data-foil="carbon-weave" data-name="碳纤维纹" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-75" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="carbon-weave"></div>
+              </div>
+              <span class="filter-label">碳纤维纹</span>
+            </button>
+            <button type="button" data-foil="linen-canvas" data-name="油画亚麻" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80 sepia-[.12]" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="linen-canvas"></div>
+              </div>
+              <span class="filter-label">油画亚麻</span>
+            </button>
+            <button type="button" data-foil="celadon-glaze" data-name="青瓷冰裂" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="celadon-glaze"></div>
+              </div>
+              <span class="filter-label">青瓷冰裂</span>
+            </button>
+            <button type="button" data-foil="cyanotype" data-name="蓝晒印相" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80 grayscale brightness-90" alt="" style="filter: grayscale(1) sepia(1) hue-rotate(178deg) saturate(2);" />
+                <div class="filter-thumb-foil holo-overlay" data-style="cyanotype"></div>
+              </div>
+              <span class="filter-label">蓝晒印相</span>
+            </button>
+            <button type="button" data-foil="copper-patina" data-name="鎏铜古韵" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80 sepia-[.35]" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="copper-patina"></div>
+              </div>
+              <span class="filter-label">鎏铜古韵</span>
+            </button>
+            <button type="button" data-foil="crt-scanline" data-name="复古显像" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="crt-scanline"></div>
+              </div>
+              <span class="filter-label">复古显像</span>
+            </button>
+            <button type="button" data-foil="liquid-chrome" data-name="液态水银" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80 saturate-50" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="liquid-chrome"></div>
+              </div>
+              <span class="filter-label">液态水银</span>
+            </button>
+            <button type="button" data-foil="washi-goldleaf" data-name="和纸金箔" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80 sepia-[.15]" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="washi-goldleaf"></div>
+              </div>
+              <span class="filter-label">和纸金箔</span>
+            </button>
+            <button type="button" data-foil="cyber-teal" data-name="赛博青橙" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="cyber-teal"></div>
+              </div>
+              <span class="filter-label">赛博青橙</span>
+            </button>
+            <button type="button" data-foil="rain-glass" data-name="雨雾玻璃" class="filter-item">
+              <div class="filter-thumb">
+                <img class="filter-thumb-img w-full h-full object-cover opacity-80 saturate-75" alt="" />
+                <div class="filter-thumb-foil holo-overlay" data-style="rain-glass"></div>
+              </div>
+              <span class="filter-label">雨雾玻璃</span>
+            </button>
+          </div>
+
+          <!-- 滤镜/反光强度调节 -->
+          <div class="mt-2 flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10">
+            <span class="text-[10px] text-slate-400 whitespace-nowrap">工艺强度</span>
+            <input id="fxIntensityInput" type="range" min="0" max="1" step="0.02" value="0.72" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+            <span id="fxIntensityVal" class="text-[10px] text-amber-200 w-8 text-right">72%</span>
+          </div>
+        </div>
+
+        <!-- 2. 卡片主体颜色 (渐变色 & 纯色) -->
+        <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-slate-200 font-semibold">② 卡片主体配色</label>
+            <div class="flex items-center gap-1 bg-black/40 p-0.5 rounded-lg border border-white/10 text-[10px]">
+              <button id="modeGradBtn" type="button" class="px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-bold transition">渐变色</button>
+              <button id="modeSolidBtn" type="button" class="px-2 py-0.5 rounded-md text-slate-300 hover:text-white transition">纯色</button>
+            </div>
+          </div>
+
+          <!-- 预设渐变色色板 -->
+          <div id="gradientSwatches" class="flex items-center gap-2 overflow-x-auto py-0.5">
+            <button type="button" class="color-swatch active" data-type="gradient" data-c1="#f6e29c" data-c2="#b88935" data-dark="#1c1610" title="皇室鎏金" style="background: linear-gradient(135deg, #f6e29c, #b88935);"></button>
+            <button type="button" class="color-swatch" data-type="gradient" data-c1="#67e8f9" data-c2="#2563eb" data-dark="#0c192c" title="冰晶深海" style="background: linear-gradient(135deg, #67e8f9, #2563eb);"></button>
+            <button type="button" class="color-swatch" data-type="gradient" data-c1="#f9a8d4" data-c2="#e11d48" data-dark="#260e17" title="绯樱蔷薇" style="background: linear-gradient(135deg, #f9a8d4, #e11d48);"></button>
+            <button type="button" class="color-swatch" data-type="gradient" data-c1="#d8b4fe" data-c2="#7c3aed" data-dark="#1a102b" title="紫罗幻境" style="background: linear-gradient(135deg, #d8b4fe, #7c3aed);"></button>
+            <button type="button" class="color-swatch" data-type="gradient" data-c1="#6ee7b7" data-c2="#059669" data-dark="#0b221a" title="翡翠森灵" style="background: linear-gradient(135deg, #6ee7b7, #059669);"></button>
+            <button type="button" class="color-swatch" data-type="gradient" data-c1="#fdba74" data-c2="#ea580c" data-dark="#261209" title="烈焰熔岩" style="background: linear-gradient(135deg, #fdba74, #ea580c);"></button>
+            <button type="button" class="color-swatch" data-type="gradient" data-c1="#f8fafc" data-c2="#64748b" data-dark="#141820" title="铂金秘银" style="background: linear-gradient(135deg, #f8fafc, #64748b);"></button>
+            <button type="button" class="color-swatch" data-type="gradient" data-c1="#f472b6" data-c2="#38bdf8" data-dark="#161429" title="赛博霓虹" style="background: linear-gradient(135deg, #f472b6, #38bdf8);"></button>
+          </div>
+
+          <!-- 预设纯色色板 -->
+          <div id="solidSwatches" class="hidden flex items-center gap-2 overflow-x-auto py-0.5">
+            <button type="button" class="color-swatch" data-type="solid" data-c1="#eab308" data-dark="#1c160b" title="纯金" style="background: #eab308;"></button>
+            <button type="button" class="color-swatch" data-type="solid" data-c1="#ef4444" data-dark="#240d0d" title="赤红" style="background: #ef4444;"></button>
+            <button type="button" class="color-swatch" data-type="solid" data-c1="#38bdf8" data-dark="#0b1c26" title="天青" style="background: #38bdf8;"></button>
+            <button type="button" class="color-swatch" data-type="solid" data-c1="#a855f7" data-dark="#1b0f29" title="电紫" style="background: #a855f7;"></button>
+            <button type="button" class="color-swatch" data-type="solid" data-c1="#10b981" data-dark="#0a2119" title="翠绿" style="background: #10b981;"></button>
+            <button type="button" class="color-swatch" data-type="solid" data-c1="#f43f5e" data-dark="#260c14" title="玫红" style="background: #f43f5e;"></button>
+            <button type="button" class="color-swatch" data-type="solid" data-c1="#e2e8f0" data-dark="#15181e" title="纯银" style="background: #e2e8f0;"></button>
+            <button type="button" class="color-swatch" data-type="solid" data-c1="#71717a" data-dark="#09090b" title="黑曜" style="background: #27272a;"></button>
+          </div>
+
+          <!-- 自由取色器 -->
+          <div class="flex items-center justify-between gap-2 pt-0.5 text-[11px] text-slate-400">
+            <span>自由取色</span>
+            <div class="flex items-center gap-2">
+              <label class="flex items-center gap-1 cursor-pointer bg-black/40 px-2 py-0.5 rounded border border-white/10">
+                <span>主色</span>
+                <input id="customColor1" type="color" value="#f6e29c" class="w-4 h-4 bg-transparent border-0 cursor-pointer p-0" />
+              </label>
+              <label id="customColor2Wrap" class="flex items-center gap-1 cursor-pointer bg-black/40 px-2 py-0.5 rounded border border-white/10">
+                <span>辅色</span>
+                <input id="customColor2" type="color" value="#b88935" class="w-4 h-4 bg-transparent border-0 cursor-pointer p-0" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 图像上传、本地 IS-Net 专业抠图与构图微调 -->
+        <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-slate-200 font-semibold">③ 图层素材与构图</label>
+            <span id="segEngineBadge" class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">检测本地模型...</span>
+          </div>
+
+          <!-- 本地 IS-Net 专业抠图引擎设置 -->
+          <div class="p-2.5 rounded-lg bg-black/30 border border-white/10 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-slate-200">🧠 本地 IS-Net 抠图</span>
+              <select id="localModelSelect" class="text-[10px] px-2 py-0.5 rounded bg-black/40 border border-white/15 text-amber-200 focus:outline-none">
+                <option value="medium">高精度 IS-Net (推荐 · 发丝/动漫)</option>
+                <option value="small">极速轻量模式 (更快)</option>
+              </select>
+            </div>
+            <p class="text-[10px] text-slate-400 leading-relaxed">完全免费无限次、无需 Key；首次抠图会自动缓存模型，之后秒出透明前景。</p>
+          </div>
+
+          <button id="btnSmartSplit" type="button" class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-gradient-to-r from-amber-500/25 via-orange-500/25 to-pink-500/25 hover:from-amber-500/35 hover:to-pink-500/35 border border-amber-400/60 text-amber-100 font-semibold cursor-pointer transition shadow-sm">
+            <span id="smartSplitText">✨ 上传照片自动抠出主体与纯背景</span>
+          </button>
+          <input id="uploadSmart" type="file" accept="image/*" style="position:fixed;left:-9999px;opacity:0;" />
+
+          <!-- 拆分微调栏 -->
+          <div id="splitAdjustRow" class="hidden pt-1.5 px-2.5 py-2 rounded-lg bg-black/30 border border-white/10 space-y-1.5">
+            <div class="flex justify-between items-center text-[11px] text-slate-300">
+              <span>引擎：<strong id="splitModeLabel" class="text-emerald-300">AI 语义人像抠图</strong></span>
+              <button id="toggleSplitModeBtn" type="button" class="text-sky-300 hover:underline">切换纯色边缘抠图</button>
+            </div>
+            <div id="toleranceSliderWrap" class="flex items-center gap-2 pt-0.5">
+              <span id="sliderLabelText" class="text-[10px] text-slate-400 whitespace-nowrap">边缘羽化</span>
+              <input id="bgTolerance" type="range" min="15" max="110" value="50" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+              <span id="toleranceValText" class="text-[10px] text-amber-200 w-6 text-right">50</span>
+            </div>
+          </div>
+
+          <!-- 独立替换主图或背景 -->
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnUploadSubject" type="button" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-dashed border-amber-400/40 text-amber-200 cursor-pointer transition text-[11px]">
+              <span id="subjectStatusText">单独替换主图</span>
+            </button>
+            <input id="uploadSubject" type="file" accept="image/*" style="position:fixed;left:-9999px;opacity:0;" />
+
+            <button id="btnUploadBg" type="button" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-dashed border-sky-400/40 text-sky-200 cursor-pointer transition text-[11px]">
+              <span id="bgStatusText">单独替换背景</span>
+            </button>
+            <input id="uploadBg" type="file" accept="image/*" style="position:fixed;left:-9999px;opacity:0;" />
+          </div>
+
+          <!-- 主图大小与位置微调 -->
+          <div class="pt-1.5 px-2.5 py-2 rounded-lg bg-black/30 border border-white/10 space-y-1.5">
+            <div class="flex justify-between items-center text-[11px] text-slate-300">
+              <span>主图缩放与位移</span>
+              <button id="resetTransformBtn" type="button" class="text-[10px] text-amber-300 hover:underline">重置构图</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400 w-8">缩放</span>
+              <input id="subScaleInput" type="range" min="0.5" max="2.4" step="0.02" value="1.25" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+              <span id="subScaleVal" class="text-[10px] text-amber-200 w-9 text-right">125%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400 w-8">左右</span>
+              <input id="subXInput" type="range" min="-120" max="120" step="1" value="0" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+              <span id="subXVal" class="text-[10px] text-amber-200 w-9 text-right">0</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400 w-8">上下</span>
+              <input id="subYInput" type="range" min="-140" max="120" step="1" value="0" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+              <span id="subYVal" class="text-[10px] text-amber-200 w-9 text-right">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 卡面信息、属性条与底部铭牌全自定义 -->
+        <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-slate-200 font-semibold">④ 徽章、铭牌与属性条</label>
+            <label class="flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-300">
+              <input id="togglePlateChk" type="checkbox" checked class="accent-amber-400 rounded cursor-pointer" />
+              <span>显示底部铭牌</span>
+            </label>
+          </div>
+
+          <!-- 顶部稀有度徽章自定义 -->
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">顶部等级标</label>
+              <input id="inputRarity" type="text" value="SSR" maxlength="8"
+                class="w-full px-2 py-1 rounded-lg bg-black/50 border border-white/15 text-amber-200 font-bold focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">等级副标</label>
+              <input id="inputRaritySub" type="text" value="LIMITED HOLO" maxlength="18"
+                class="w-full px-2 py-1 rounded-lg bg-black/50 border border-white/15 text-slate-200 focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <!-- 主标题与副标题 -->
+          <div>
+            <label for="inputTitle" class="block text-[10px] text-slate-400 mb-0.5">铭牌主标题</label>
+            <input id="inputTitle" type="text" value="炎之铁锅 · 炒饭大将" maxlength="20"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-amber-100 focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label for="inputSubtitle" class="block text-[10px] text-slate-400 mb-0.5">英文副标题</label>
+            <input id="inputSubtitle" type="text" value="FIRE WOK · FRIED RICE MASTER" maxlength="34"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-black/50 border border-white/15 text-slate-200 focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <!-- 四项属性名与能量格数 (1~5格) -->
+          <div class="pt-1 border-t border-white/10 space-y-1.5">
+            <span class="block text-[10px] text-slate-400">四维属性名称与能量格 (1~5格)</span>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="flex items-center gap-1 bg-black/35 p-1.5 rounded-lg border border-white/10">
+                <input id="statLabel1" type="text" value="FLAME" maxlength="8" class="w-16 bg-transparent text-[10px] font-bold text-amber-200 focus:outline-none" />
+                <input id="statVal1" type="number" min="0" max="5" value="5" class="w-9 bg-black/50 text-center text-[10px] text-white rounded border border-white/15 py-0.5" />
+              </div>
+              <div class="flex items-center gap-1 bg-black/35 p-1.5 rounded-lg border border-white/10">
+                <input id="statLabel2" type="text" value="SKILL" maxlength="8" class="w-16 bg-transparent text-[10px] font-bold text-sky-200 focus:outline-none" />
+                <input id="statVal2" type="number" min="0" max="5" value="4" class="w-9 bg-black/50 text-center text-[10px] text-white rounded border border-white/15 py-0.5" />
+              </div>
+              <div class="flex items-center gap-1 bg-black/35 p-1.5 rounded-lg border border-white/10">
+                <input id="statLabel3" type="text" value="SPIRIT" maxlength="8" class="w-16 bg-transparent text-[10px] font-bold text-amber-200 focus:outline-none" />
+                <input id="statVal3" type="number" min="0" max="5" value="4" class="w-9 bg-black/50 text-center text-[10px] text-white rounded border border-white/15 py-0.5" />
+              </div>
+              <div class="flex items-center gap-1 bg-black/35 p-1.5 rounded-lg border border-white/10">
+                <input id="statLabel4" type="text" value="RARITY" maxlength="8" class="w-16 bg-transparent text-[10px] font-bold text-sky-200 focus:outline-none" />
+                <input id="statVal4" type="number" min="0" max="5" value="5" class="w-9 bg-black/50 text-center text-[10px] text-white rounded border border-white/15 py-0.5" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 底部收藏编号 -->
+          <div>
+            <label for="inputSerial" class="block text-[10px] text-slate-400 mb-0.5">底部收藏编号</label>
+            <input id="inputSerial" type="text" value="COLLECTOR EDITION • NO. 001 / 099" maxlength="38"
+              class="w-full px-2.5 py-1 rounded-lg bg-black/50 border border-white/15 text-slate-300 text-[11px] focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+
+        <!-- 5. 卡背设计 (20款预设)、自定义上传与文案位置 -->
+        <div class="p-3 rounded-xl bg-white/[0.04] border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-slate-200 font-semibold">⑤ 卡背设计与文案 (20款)</label>
+            <div class="flex items-center gap-1.5">
+              <span id="currentBackName" class="text-[10px] text-amber-300 font-semibold">经典纹章</span>
+              <button id="previewBackBtn" type="button" class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 transition">查看背面</button>
+            </div>
+          </div>
+
+          <!-- 20款卡背样式缩略图网格 (JS动态生成矢量缩略图) -->
+          <div id="backStyleGrid" class="filter-strip"></div>
+
+          <!-- 上传自定义卡背图片 -->
+          <div class="flex items-center gap-2">
+            <button id="btnUploadBackImg" type="button" class="flex-1 flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-dashed border-sky-400/50 text-sky-200 text-[11px] font-medium cursor-pointer transition">
+              <span id="backImgStatusText">🖼️ 上传自定义卡背图片</span>
+            </button>
+            <button id="btnClearBackImg" type="button" class="hidden py-1.5 px-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white text-[11px] transition">
+              清除
+            </button>
+            <input id="uploadBackImg" type="file" accept="image/*" style="position:fixed;left:-9999px;opacity:0;" />
+          </div>
+
+          <!-- 自定义卡背图片缩放与位移 (上传图片后自动展开) -->
+          <div id="backImgTransformBox" class="hidden px-2.5 py-2 rounded-lg bg-black/30 border border-white/10 space-y-1.5">
+            <div class="flex justify-between items-center text-[10px] text-slate-400">
+              <span>自定义卡背图缩放与位置</span>
+              <button id="resetBackImgBtn" type="button" class="text-amber-300 hover:underline">重置</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400 w-7">缩放</span>
+              <input id="backImgScaleInput" type="range" min="0.6" max="2.4" step="0.02" value="1" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+              <span id="backImgScaleVal" class="text-[10px] text-amber-200 w-9 text-right">100%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400 w-7">左右</span>
+              <input id="backImgXInput" type="range" min="-140" max="140" step="1" value="0" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+              <span id="backImgXVal" class="text-[10px] text-amber-200 w-9 text-right">0</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400 w-7">上下</span>
+              <input id="backImgYInput" type="range" min="-180" max="180" step="1" value="0" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+              <span id="backImgYVal" class="text-[10px] text-amber-200 w-9 text-right">0</span>
+            </div>
+          </div>
+
+          <!-- 卡背文案编辑与位置微调 -->
+          <div class="pt-1.5 px-2.5 py-2 rounded-lg bg-black/30 border border-white/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <label class="flex items-center gap-1.5 cursor-pointer text-[11px] text-slate-300 font-medium">
+                <input id="toggleBackTextChk" type="checkbox" checked class="accent-amber-400 rounded cursor-pointer" />
+                <span>显示卡背文案</span>
+              </label>
+              <button id="resetBackTextPosBtn" type="button" class="text-[10px] text-amber-300 hover:underline">重置文案位置</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">卡背主文字</label>
+                <input id="inputBackTitle" type="text" value="HOLO" maxlength="16"
+                  class="w-full px-2 py-1 rounded bg-black/50 border border-white/15 text-amber-100 text-[11px] focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 mb-0.5">卡背副文字</label>
+                <input id="inputBackSub" type="text" value="ARCHIVE" maxlength="20"
+                  class="w-full px-2 py-1 rounded bg-black/50 border border-white/15 text-slate-200 text-[11px] focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">卡背底部标语</label>
+              <input id="inputBackFooter" type="text" value="AUTHENTIC 2.5D FOIL CARD" maxlength="34"
+                class="w-full px-2 py-1 rounded bg-black/50 border border-white/15 text-slate-300 text-[11px] focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div class="space-y-1.5 pt-1 border-t border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] text-slate-400 w-7">大小</span>
+                <input id="backTextScaleInput" type="range" min="0.55" max="1.65" step="0.02" value="1" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+                <span id="backTextScaleVal" class="text-[10px] text-amber-200 w-9 text-right">100%</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] text-slate-400 w-7">左右</span>
+                <input id="backTextXInput" type="range" min="-110" max="110" step="1" value="0" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+                <span id="backTextXVal" class="text-[10px] text-amber-200 w-9 text-right">0</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] text-slate-400 w-7">上下</span>
+                <input id="backTextYInput" type="range" min="-170" max="170" step="1" value="0" class="w-full accent-amber-400 h-1 bg-white/20 rounded-lg cursor-pointer" />
+                <span id="backTextYVal" class="text-[10px] text-amber-200 w-9 text-right">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧 3D 展示台 -->
+    <main class="stage">
+      <!-- 右上角白天 / 黑夜模式切换 -->
+      <div class="theme-switcher" role="group" aria-label="外观模式切换">
+        <button id="themeLightBtn" type="button" class="theme-pill-btn active">☀️ 白天</button>
+        <button id="themeDarkBtn" type="button" class="theme-pill-btn">🌙 黑夜</button>
+      </div>
+
+      <div id="cardTilt" class="card-tilt-wrapper is-resetting" title="移动鼠标预览 3D 镭射视差，点击翻转卡片">
+        <div id="cardFlipper" class="card-flipper">
+          
+          <!-- 卡牌正面 -->
+          <div id="cardFront" class="card-face card-front" data-finish="silk-prism">
+            <!-- 1. 背景层 (深处视差) -->
+            <div class="card-base-clip">
+              <img id="layerBg" class="layer-bg" alt="卡片背景" />
+              <div class="layer-bg-vignette"></div>
+            </div>
+
+            <!-- 2. 前景主体层 (2.5D 浮雕悬浮) -->
+            <div class="layer-subject-wrapper">
+              <img id="layerSubject" class="layer-subject" alt="卡片主体" />
+            </div>
+
+            <!-- 3. 金属雕花卡框层 -->
+            <div class="layer-frame"></div>
+
+            <!-- 4. 稀有度徽章与角标铆钉 -->
+            <div class="layer-ornaments">
+              <div class="rarity-badge">
+                <span id="displayRarity" class="rarity-ssr">SSR</span>
+                <span id="displayRaritySub" class="rarity-sub">LIMITED HOLO</span>
+              </div>
+              <span class="corner-rivet rivet-tl"></span>
+              <span class="corner-rivet rivet-tr"></span>
+              <span class="corner-rivet rivet-bl"></span>
+              <span class="corner-rivet rivet-br"></span>
+            </div>
+
+            <!-- 5. 底部属性与标题铭牌 (最高悬浮层) -->
+            <div id="infoPlate" class="layer-info-plate">
+              <div id="displayTitle" class="card-title-cn">炎之铁锅 · 炒饭大将</div>
+              <div id="displaySubtitle" class="card-subtitle-en">FIRE WOK · FRIED RICE MASTER</div>
+
+              <div class="stats-grid">
+                <div class="stat-row">
+                  <span id="dispStatLabel1">FLAME</span>
+                  <div id="dispStatBars1" class="stat-bars">
+                    <span class="stat-seg active-fire"></span>
+                    <span class="stat-seg active-fire"></span>
+                    <span class="stat-seg active-fire"></span>
+                    <span class="stat-seg active-fire"></span>
+                    <span class="stat-seg active-fire"></span>
+                  </div>
+                </div>
+                <div class="stat-row">
+                  <span id="dispStatLabel2">SKILL</span>
+                  <div id="dispStatBars2" class="stat-bars">
+                    <span class="stat-seg active-ice"></span>
+                    <span class="stat-seg active-ice"></span>
+                    <span class="stat-seg active-ice"></span>
+                    <span class="stat-seg active-ice"></span>
+                    <span class="stat-seg"></span>
+                  </div>
+                </div>
+                <div class="stat-row">
+                  <span id="dispStatLabel3">SPIRIT</span>
+                  <div id="dispStatBars3" class="stat-bars">
+                    <span class="stat-seg active-fire"></span>
+                    <span class="stat-seg active-fire"></span>
+                    <span class="stat-seg active-fire"></span>
+                    <span class="stat-seg active-fire"></span>
+                    <span class="stat-seg"></span>
+                  </div>
+                </div>
+                <div class="stat-row">
+                  <span id="dispStatLabel4">RARITY</span>
+                  <div id="dispStatBars4" class="stat-bars">
+                    <span class="stat-seg active-ice"></span>
+                    <span class="stat-seg active-ice"></span>
+                    <span class="stat-seg active-ice"></span>
+                    <span class="stat-seg active-ice"></span>
+                    <span class="stat-seg active-ice"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="displaySerial" class="card-serial">COLLECTOR EDITION • NO. 001 / 099</div>
+            </div>
+
+            <!-- 6. 实时动态表面工艺层 + 微光肌理 + 镜面高光 -->
+            <div id="holoFront" class="holo-overlay" data-style="silk-prism"></div>
+            <div class="stardust-layer"></div>
+            <div class="specular-glare"></div>
+          </div>
+
+          <!-- 卡牌背面 -->
+          <div id="cardBack" class="card-face card-back" data-finish="silk-prism">
+            <div class="card-back-inner">
+              <canvas id="backPatternCanvas" class="back-pattern-canvas" width="624" height="934"></canvas>
+              <img id="layerBackImg" class="layer-back-img" alt="自定义卡背" />
+              <div id="backTextOverlay" class="back-text-overlay">
+                <div id="displayBackTitle" class="back-title-text">HOLO</div>
+                <div id="displayBackSub" class="back-sub-text">ARCHIVE</div>
+                <div id="displayBackFooter" class="back-footer-text">AUTHENTIC 2.5D FOIL CARD</div>
+              </div>
+            </div>
+            <div id="holoBack" class="holo-overlay" data-style="silk-prism"></div>
+            <div class="stardust-layer"></div>
+            <div class="specular-glare"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 底部导出与交互工具条 -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5 z-20">
+        <button id="exportVideoBtn" type="button" class="stage-action-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/50 text-amber-100 text-xs font-semibold transition shadow-lg backdrop-blur-md">
+          <span>🎬</span>
+          <span id="exportVideoText">一键导出视频</span>
+        </button>
+        <div class="inline-flex items-center rounded-xl overflow-hidden border border-sky-400/50 shadow-lg backdrop-blur-md">
+          <button id="exportGifBtn" type="button" class="stage-action-btn flex items-center gap-1.5 px-3.5 py-2 bg-sky-500/20 hover:bg-sky-500/30 text-sky-100 text-xs font-semibold transition border-0 rounded-none shadow-none">
+            <span>🎞️</span>
+            <span id="exportGifText">一键导出 GIF</span>
+          </button>
+          <select id="gifQualitySelect" title="选择 GIF 分辨率" class="stage-action-btn px-2 py-2 bg-sky-500/10 text-sky-200 text-[11px] font-semibold border-0 border-l border-sky-400/30 focus:outline-none cursor-pointer rounded-none shadow-none">
+            <option value="1080">1080P 超清</option>
+            <option value="720">720P 轻量</option>
+          </select>
+        </div>
+        <button id="gyroToggleBtn" type="button" class="stage-action-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 text-xs font-semibold transition shadow-lg backdrop-blur-md">
+          <span>📱</span>
+          <span id="gyroBtnText">开启陀螺仪</span>
+        </button>
+      </div>
+
+      <!-- 底部操作提示 -->
+      <p id="stageHintText" class="mt-3 text-[11px] tracking-widest text-slate-400 uppercase flex items-center gap-2 text-center">
+        <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        悬停或划动预览 2.5D 视差 • 点击翻转正反面 • 支持拖拽图片到卡面
+      </p>
+    </main>
+  </div>
+
+  <script type="module">
+    (function () {
+      const cardTilt = document.getElementById('cardTilt');
+      const inputTitle = document.getElementById('inputTitle');
+      const inputSubtitle = document.getElementById('inputSubtitle');
+      const displayTitle = document.getElementById('displayTitle');
+      const displaySubtitle = document.getElementById('displaySubtitle');
+      const inputRarity = document.getElementById('inputRarity');
+      const inputRaritySub = document.getElementById('inputRaritySub');
+      const displayRarity = document.getElementById('displayRarity');
+      const displayRaritySub = document.getElementById('displayRaritySub');
+      const inputSerial = document.getElementById('inputSerial');
+      const displaySerial = document.getElementById('displaySerial');
+      const togglePlateChk = document.getElementById('togglePlateChk');
+      const infoPlate = document.getElementById('infoPlate');
+      const flipBtn = document.getElementById('flipBtn');
+      const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+      let isFlipped = false;
+      let segmenter = null;
+      let isAiReady = false;
+      let useAiMode = true;
+      let lastUploadedImg = null;
+
+      // 0. 白天 / 黑夜模式切换与本地记忆
+      const themeLightBtn = document.getElementById('themeLightBtn');
+      const themeDarkBtn = document.getElementById('themeDarkBtn');
+
+      function setUiTheme(mode) {
+        const next = mode === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-ui-theme', next);
+        themeLightBtn.classList.toggle('active', next === 'light');
+        themeDarkBtn.classList.toggle('active', next === 'dark');
+        try { localStorage.setItem('holo_studio_theme', next); } catch (_) {}
+      }
+
+      themeLightBtn.addEventListener('click', () => setUiTheme('light'));
+      themeDarkBtn.addEventListener('click', () => setUiTheme('dark'));
+      try {
+        const savedTheme = localStorage.getItem('holo_studio_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') setUiTheme(savedTheme);
+      } catch (_) {}
+
+      // 1. 卡片 3D 倾角与实时光栅动态联动
+      cardTilt.addEventListener('mousemove', (e) => {
+        const rect = cardTilt.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const px = Math.max(0, Math.min(1, x / rect.width));
+        const py = Math.max(0, Math.min(1, y / rect.height));
+
+        const rotateY = (px - 0.5) * 28;
+        const rotateX = (0.5 - py) * 28;
+
+        cardTilt.classList.remove('is-resetting');
+        cardTilt.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
+        cardTilt.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
+        cardTilt.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        cardTilt.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+        cardTilt.style.setProperty('--px', (px - 0.5).toFixed(3));
+        cardTilt.style.setProperty('--py', (py - 0.5).toFixed(3));
+      });
+
+      cardTilt.addEventListener('mouseleave', () => {
+        cardTilt.classList.add('is-resetting');
+        cardTilt.style.setProperty('--rx', '0deg');
+        cardTilt.style.setProperty('--ry', '0deg');
+        cardTilt.style.setProperty('--mx', '50%');
+        cardTilt.style.setProperty('--my', '50%');
+        cardTilt.style.setProperty('--px', '0');
+        cardTilt.style.setProperty('--py', '0');
+      });
+
+      function toggleCardFlip() {
+        isFlipped = !isFlipped;
+        cardTilt.classList.toggle('is-flipped', isFlipped);
+      }
+
+      cardTilt.addEventListener('click', toggleCardFlip);
+      flipBtn.addEventListener('click', toggleCardFlip);
+
+      // 2. 表面工艺与质感滤镜切换 (10款) + 强度调节
+      const styleSelector = document.getElementById('styleSelector');
+      const cardFront = document.getElementById('cardFront');
+      const cardBack = document.getElementById('cardBack');
+      const holoFront = document.getElementById('holoFront');
+      const holoBack = document.getElementById('holoBack');
+      const currentFoilName = document.getElementById('currentFoilName');
+      const fxIntensityInput = document.getElementById('fxIntensityInput');
+      const fxIntensityVal = document.getElementById('fxIntensityVal');
+
+      function updateFxIntensity() {
+        const val = parseFloat(fxIntensityInput.value);
+        const safeVal = Number.isNaN(val) ? 0.72 : val;
+        fxIntensityVal.textContent = `${Math.round(safeVal * 100)}%`;
+        cardFront.style.setProperty('--fx-intensity', safeVal.toString());
+        cardBack.style.setProperty('--fx-intensity', safeVal.toString());
+      }
+
+      fxIntensityInput.addEventListener('input', updateFxIntensity);
+      updateFxIntensity();
+
+      styleSelector.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-foil]');
+        if (!btn) return;
+        styleSelector.querySelectorAll('[data-foil]').forEach((el) => el.classList.remove('active'));
+        btn.classList.add('active');
+        const foil = btn.dataset.foil;
+        cardFront.setAttribute('data-finish', foil);
+        cardBack.setAttribute('data-finish', foil);
+        holoFront.setAttribute('data-style', foil);
+        holoBack.setAttribute('data-style', foil);
+        currentFoilName.textContent = btn.dataset.name || foil;
+      });
+
+      // 3. 卡片主体配色 (渐变色与纯色)
+      const modeGradBtn = document.getElementById('modeGradBtn');
+      const modeSolidBtn = document.getElementById('modeSolidBtn');
+      const gradientSwatches = document.getElementById('gradientSwatches');
+      const solidSwatches = document.getElementById('solidSwatches');
+      const customColor1 = document.getElementById('customColor1');
+      const customColor2 = document.getElementById('customColor2');
+      const customColor2Wrap = document.getElementById('customColor2Wrap');
+
+      let colorMode = 'gradient';
+
+      function hexToRgba(hex, alpha) {
+        const clean = hex.replace('#', '');
+        const num = parseInt(clean, 16);
+        const r = (num >> 16) & 255;
+        const g = (num >> 8) & 255;
+        const b = num & 255;
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function applyCardTheme(c1, c2, darkBg = '#181410') {
+        const root = document.documentElement;
+        if (colorMode === 'solid') {
+          root.style.setProperty('--theme-grad', `linear-gradient(135deg, ${c1}, ${c1})`);
+          root.style.setProperty('--theme-plate-bg', `linear-gradient(180deg, rgba(16, 18, 24, 0.92), ${darkBg})`);
+          root.style.setProperty('--theme-badge-bg', `linear-gradient(180deg, #161820, ${darkBg})`);
+        } else {
+          root.style.setProperty('--theme-grad', `linear-gradient(135deg, ${c1} 0%, ${c2} 50%, ${c1} 100%)`);
+          root.style.setProperty('--theme-plate-bg', `linear-gradient(180deg, rgba(16, 18, 24, 0.92), ${darkBg})`);
+          root.style.setProperty('--theme-badge-bg', `linear-gradient(180deg, #161820, ${darkBg})`);
+        }
+        root.style.setProperty('--theme-border-line', hexToRgba(c1, 0.55));
+        root.style.setProperty('--theme-glow', hexToRgba(c1, 0.35));
+        root.style.setProperty('--theme-title-grad', `linear-gradient(180deg, #ffffff 0%, ${c1} 100%)`);
+        root.style.setProperty('--theme-sub-text', hexToRgba(c1, 0.85));
+        if (typeof refreshCardBackVisuals === 'function') refreshCardBackVisuals();
+      }
+
+      modeGradBtn.addEventListener('click', () => {
+        colorMode = 'gradient';
+        modeGradBtn.className = 'px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-bold transition';
+        modeSolidBtn.className = 'px-2 py-0.5 rounded-md text-slate-300 hover:text-white transition';
+        gradientSwatches.classList.remove('hidden');
+        solidSwatches.classList.add('hidden');
+        customColor2Wrap.classList.remove('hidden');
+        applyCardTheme(customColor1.value, customColor2.value);
+      });
+
+      modeSolidBtn.addEventListener('click', () => {
+        colorMode = 'solid';
+        modeSolidBtn.className = 'px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-bold transition';
+        modeGradBtn.className = 'px-2 py-0.5 rounded-md text-slate-300 hover:text-white transition';
+        solidSwatches.classList.remove('hidden');
+        gradientSwatches.classList.add('hidden');
+        customColor2Wrap.classList.add('hidden');
+        applyCardTheme(customColor1.value, customColor1.value);
+      });
+
+      document.querySelectorAll('.color-swatch').forEach((swatch) => {
+        swatch.addEventListener('click', () => {
+          document.querySelectorAll('.color-swatch').forEach((s) => s.classList.remove('active'));
+          swatch.classList.add('active');
+          const c1 = swatch.dataset.c1;
+          const c2 = swatch.dataset.c2 || c1;
+          const dark = swatch.dataset.dark || '#161412';
+          customColor1.value = c1;
+          customColor2.value = c2;
+          applyCardTheme(c1, c2, dark);
+        });
+      });
+
+      customColor1.addEventListener('input', () => {
+        applyCardTheme(customColor1.value, customColor2.value);
+      });
+
+      customColor2.addEventListener('input', () => {
+        applyCardTheme(customColor1.value, customColor2.value);
+      });
+
+      // 4. 图层加载、AI 语义人像分割与主图构图调节
+      const layerSubject = document.getElementById('layerSubject');
+      const layerBg = document.getElementById('layerBg');
+      const btnSmartSplit = document.getElementById('btnSmartSplit');
+      const uploadSmart = document.getElementById('uploadSmart');
+      const smartSplitText = document.getElementById('smartSplitText');
+      const segEngineBadge = document.getElementById('segEngineBadge');
+      const splitAdjustRow = document.getElementById('splitAdjustRow');
+      const splitModeLabel = document.getElementById('splitModeLabel');
+      const toggleSplitModeBtn = document.getElementById('toggleSplitModeBtn');
+      const bgTolerance = document.getElementById('bgTolerance');
+      const toleranceValText = document.getElementById('toleranceValText');
+      const sliderLabelText = document.getElementById('sliderLabelText');
+
+      const btnUploadSubject = document.getElementById('btnUploadSubject');
+      const uploadSubject = document.getElementById('uploadSubject');
+      const btnUploadBg = document.getElementById('btnUploadBg');
+      const uploadBg = document.getElementById('uploadBg');
+
+      const subScaleInput = document.getElementById('subScaleInput');
+      const subXInput = document.getElementById('subXInput');
+      const subYInput = document.getElementById('subYInput');
+      const subScaleVal = document.getElementById('subScaleVal');
+      const subXVal = document.getElementById('subXVal');
+      const subYVal = document.getElementById('subYVal');
+      const resetTransformBtn = document.getElementById('resetTransformBtn');
+
+      function updateSubjectTransform() {
+        const s = parseFloat(subScaleInput.value) || 1.25;
+        const x = parseInt(subXInput.value, 10) || 0;
+        const y = parseInt(subYInput.value, 10) || 0;
+        subScaleVal.textContent = `${Math.round(s * 100)}%`;
+        subXVal.textContent = `${x}`;
+        subYVal.textContent = `${y}`;
+        layerSubject.style.setProperty('--sub-scale', s.toString());
+        layerSubject.style.setProperty('--sub-x', `${x}px`);
+        layerSubject.style.setProperty('--sub-y', `${y}px`);
+      }
+
+      subScaleInput.addEventListener('input', updateSubjectTransform);
+      subXInput.addEventListener('input', updateSubjectTransform);
+      subYInput.addEventListener('input', updateSubjectTransform);
+
+      resetTransformBtn.addEventListener('click', () => {
+        subScaleInput.value = '1.25';
+        subXInput.value = '0';
+        subYInput.value = '0';
+        updateSubjectTransform();
+      });
+
+      function syncFilterThumbnails(dataUrl) {
+        document.querySelectorAll('.filter-thumb-img').forEach((img) => {
+          img.src = dataUrl;
+        });
+      }
+
+      // 自动裁切透明图周围多余留白，保证人物比例饱满
+      function trimTransparentMargins(sourceCanvas) {
+        const w = sourceCanvas.width;
+        const h = sourceCanvas.height;
+        const ctx = sourceCanvas.getContext('2d');
+        const data = ctx.getImageData(0, 0, w, h).data;
+        let minX = w, minY = h, maxX = 0, maxY = 0;
+        let hasOpaque = false;
+
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const alpha = data[(y * w + x) * 4 + 3];
+            if (alpha > 20) {
+              hasOpaque = true;
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+
+        if (!hasOpaque || maxX <= minX || maxY <= minY) {
+          return sourceCanvas.toDataURL('image/png');
+        }
+
+        const pad = Math.round(Math.max(maxX - minX, maxY - minY) * 0.04);
+        const sx = Math.max(0, minX - pad);
+        const sy = Math.max(0, minY - pad);
+        const sw = Math.min(w - sx, maxX - minX + pad * 2);
+        const sh = Math.min(h - sy, maxY - minY + pad * 2);
+
+        const out = document.createElement('canvas');
+        out.width = sw;
+        out.height = sh;
+        out.getContext('2d').drawImage(sourceCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
+        return out.toDataURL('image/png');
+      }
+
+      // 异步动态加载 MediaPipe AI 人像分割器（离线或网络受限时自动回退到纯色抠图，不阻塞页面）
+      async function initAiSegmenter() {
+        try {
+          const { ImageSegmenter, FilesetResolver } = await import(
+            'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs'
+          );
+          const vision = await FilesetResolver.forVisionTasks(
+            'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+          );
+          segmenter = await ImageSegmenter.createFromOptions(vision, {
+            baseOptions: {
+              modelAssetPath:
+                'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite',
+              delegate: 'GPU'
+            },
+            runningMode: 'IMAGE',
+            outputCategoryMask: false,
+            outputConfidenceMasks: true
+          });
+          isAiReady = true;
+          segEngineBadge.textContent = 'AI 引擎已就绪';
+          segEngineBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        } catch (err) {
+          isAiReady = false;
+          useAiMode = false;
+          segEngineBadge.textContent = '纯色抠图模式';
+          splitModeLabel.textContent = '纯色边缘抠图';
+          toggleSplitModeBtn.textContent = '尝试切换 AI 抠图';
+          sliderLabelText.textContent = '抠图容差';
+        }
+      }
+      initAiSegmenter();
+
+      // 纯色背景边缘洪水填充抠图算法 (兜底及动漫纯色底图)
+      function runFloodFillSplit(img, tolerance) {
+        const maxDim = 900;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+
+        const srcCanvas = document.createElement('canvas');
+        srcCanvas.width = w;
+        srcCanvas.height = h;
+        const sctx = srcCanvas.getContext('2d');
+        sctx.drawImage(img, 0, 0, w, h);
+        const imgData = sctx.getImageData(0, 0, w, h);
+        const data = imgData.data;
+
+        const corners = [
+          [0, 0], [w - 1, 0], [0, h - 1], [w - 1, h - 1],
+          [Math.floor(w / 2), 0], [0, Math.floor(h / 2)], [w - 1, Math.floor(h / 2)]
+        ];
+        const visited = new Uint8Array(w * h);
+        const mask = new Uint8Array(w * h);
+        const queue = new Int32Array(w * h);
+        let head = 0, tail = 0;
+
+        for (const [cx, cy] of corners) {
+          const idx = cy * w + cx;
+          if (!visited[idx]) {
+            visited[idx] = 1;
+            queue[tail++] = idx;
+          }
+        }
+
+        const tolSq = tolerance * tolerance * 3;
+        while (head < tail) {
+          const idx = queue[head++];
+          mask[idx] = 1;
+          const x = idx % w;
+          const y = (idx - x) / w;
+          const p = idx * 4;
+          const r0 = data[p], g0 = data[p + 1], b0 = data[p + 2];
+
+          const neighbors = [
+            x > 0 ? idx - 1 : -1,
+            x < w - 1 ? idx + 1 : -1,
+            y > 0 ? idx - w : -1,
+            y < h - 1 ? idx + w : -1
+          ];
+
+          for (const nIdx of neighbors) {
+            if (nIdx !== -1 && !visited[nIdx]) {
+              const np = nIdx * 4;
+              const dr = data[np] - r0;
+              const dg = data[np + 1] - g0;
+              const db = data[np + 2] - b0;
+              if (dr * dr + dg * dg + db * db <= tolSq) {
+                visited[nIdx] = 1;
+                queue[tail++] = nIdx;
+              }
+            }
+          }
+        }
+
+        const fgCanvas = document.createElement('canvas');
+        fgCanvas.width = w;
+        fgCanvas.height = h;
+        const fctx = fgCanvas.getContext('2d');
+        const fgData = fctx.createImageData(w, h);
+
+        for (let i = 0; i < w * h; i++) {
+          const p = i * 4;
+          fgData.data[p] = data[p];
+          fgData.data[p + 1] = data[p + 1];
+          fgData.data[p + 2] = data[p + 2];
+          fgData.data[p + 3] = mask[i] ? 0 : 255;
+        }
+        fctx.putImageData(fgData, 0, 0);
+
+        const bgCanvas = document.createElement('canvas');
+        bgCanvas.width = w;
+        bgCanvas.height = h;
+        const bctx = bgCanvas.getContext('2d');
+        bctx.filter = 'blur(18px) brightness(0.68)';
+        bctx.drawImage(srcCanvas, -18, -18, w + 36, h + 36);
+
+        return {
+          fgUrl: trimTransparentMargins(fgCanvas),
+          bgUrl: bgCanvas.toDataURL('image/jpeg', 0.88)
+        };
+      }
+
+      // ============================================================
+      // 本地 Node.js IS-Net 专业抠图服务集成 (永久免费、零 Key、万物分割)
+      // ============================================================
+      const localModelSelect = document.getElementById('localModelSelect');
+
+      const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:3000/api/holo-card' : '/api/holo-card';
+      let localServerOnline = false;
+
+      async function checkLocalServer() {
+        try {
+          const resp = await fetch(`${API_BASE}/health`);
+          if (resp.ok) {
+            const data = await resp.json();
+            localServerOnline = !!data.ok;
+            if (localServerOnline) {
+              segEngineBadge.textContent = '🧠 本地 IS-Net 就绪';
+              segEngineBadge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+              return;
+            }
+          }
+        } catch (_) {
+          localServerOnline = false;
+          segEngineBadge.textContent = '未启动本地服务';
+        }
+      }
+      checkLocalServer();
+
+      async function splitWithLocalIsnet(img) {
+        const maxDim = 1600;
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+
+        const srcCanvas = document.createElement('canvas');
+        srcCanvas.width = w;
+        srcCanvas.height = h;
+        const sctx = srcCanvas.getContext('2d');
+        sctx.drawImage(img, 0, 0, w, h);
+        const jpegBase64 = srcCanvas.toDataURL('image/jpeg', 0.92);
+
+        const submitResp = await fetch(`${API_BASE}/jobs/segment`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            imageBase64: jpegBase64,
+            model: localModelSelect.value || 'medium'
+          })
+        });
+
+        const submitData = await submitResp.json();
+        if (!submitResp.ok || !submitData.ok || !submitData.jobId) {
+          throw new Error(submitData.error || `提交后台任务失败 (${submitResp.status})`);
+        }
+
+        // 轮询后台任务队列状态，避免云服务器 Nginx/网关长连接超时
+        let data = null;
+        const jobId = submitData.jobId;
+        const maxPollAttempts = 240; // 最长等待 120 秒（兼容首次下载模型）
+        for (let attempt = 0; attempt < maxPollAttempts; attempt++) {
+          await new Promise((r) => setTimeout(r, 500));
+          const pollResp = await fetch(`${API_BASE}/jobs/${jobId}`);
+          const pollData = await pollResp.json();
+          if (!pollResp.ok || !pollData.ok) {
+            throw new Error(pollData.error || '查询后台抠图状态失败');
+          }
+          if (pollData.status === 'queued') {
+            smartSplitText.textContent = `⏳ 后台排队中 (第 ${pollData.queuePosition || 1} 位)...`;
+          } else if (pollData.status === 'processing') {
+            smartSplitText.textContent = '🧠 服务器后台 IS-Net 抠图中...';
+          } else if (pollData.status === 'done') {
+            data = pollData;
+            break;
+          } else if (pollData.status === 'error') {
+            throw new Error(pollData.error || '后台模型执行失败');
+          }
+        }
+
+        if (!data || !data.fgDataUrl) {
+          throw new Error('后台抠图超时，请稍后重试');
+        }
+
+        const fgImgEl = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = () => reject(new Error('加载抠图结果失败'));
+          im.src = data.fgDataUrl;
+        });
+
+        const fgCanvas = document.createElement('canvas');
+        fgCanvas.width = w;
+        fgCanvas.height = h;
+        const fctx = fgCanvas.getContext('2d');
+        fctx.drawImage(fgImgEl, 0, 0, w, h);
+
+        const fgPixels = fctx.getImageData(0, 0, w, h).data;
+        const srcPixels = sctx.getImageData(0, 0, w, h).data;
+
+        const bgOnlyCanvas = document.createElement('canvas');
+        bgOnlyCanvas.width = w;
+        bgOnlyCanvas.height = h;
+        const bgOnlyCtx = bgOnlyCanvas.getContext('2d');
+        const bgOnlyImg = bgOnlyCtx.createImageData(w, h);
+
+        for (let i = 0; i < w * h; i++) {
+          const p = i * 4;
+          const fgAlpha = fgPixels[p + 3];
+          bgOnlyImg.data[p] = srcPixels[p];
+          bgOnlyImg.data[p + 1] = srcPixels[p + 1];
+          bgOnlyImg.data[p + 2] = srcPixels[p + 2];
+          bgOnlyImg.data[p + 3] = fgAlpha > 40 ? 0 : 255;
+        }
+        bgOnlyCtx.putImageData(bgOnlyImg, 0, 0);
+
+        const finalBgCanvas = document.createElement('canvas');
+        finalBgCanvas.width = w;
+        finalBgCanvas.height = h;
+        const fbctx = finalBgCanvas.getContext('2d');
+        fbctx.filter = 'blur(42px) brightness(0.76)';
+        fbctx.drawImage(srcCanvas, -28, -28, w + 56, h + 56);
+        fbctx.filter = 'blur(14px)';
+        fbctx.drawImage(bgOnlyCanvas, -10, -10, w + 20, h + 20);
+        fbctx.filter = 'blur(4px)';
+        fbctx.drawImage(bgOnlyCanvas, 0, 0, w, h);
+
+        return {
+          fgUrl: trimTransparentMargins(fgCanvas),
+          bgUrl: finalBgCanvas.toDataURL('image/jpeg', 0.9),
+          elapsedSec: data.elapsedSec
+        };
+      }
+
+      // 执行本地 IS-Net 专业抠图（优先）或浏览器端兜底分割
+      async function processImageSplit(img) {
+        lastUploadedImg = img;
+
+        if (!localServerOnline) {
+          await checkLocalServer();
+        }
+
+        if (localServerOnline) {
+          smartSplitText.textContent = '🧠 本地 IS-Net 正在高精度抠图...';
+          try {
+            const { fgUrl, bgUrl, elapsedSec } = await splitWithLocalIsnet(img);
+            layerSubject.src = fgUrl;
+            layerBg.src = bgUrl;
+            syncFilterThumbnails(fgUrl);
+            splitAdjustRow.classList.add('hidden');
+            smartSplitText.textContent = `✅ 抠图完成 (${elapsedSec || ''}s)！点击继续换图`;
+            segEngineBadge.textContent = '🧠 本地 IS-Net';
+            if (isFlipped) toggleCardFlip();
+            return;
+          } catch (err) {
+            console.error(err);
+            stageHintText.textContent = `本地 IS-Net 抠图失败：${err.message}`;
+            smartSplitText.textContent = '⚠️ 本地模型异常，已回退兜底抠图';
+          }
+        } else {
+          stageHintText.textContent = '提示：后端 IS-Net 抠图服务暂未响应，已切换为浏览器端兜底抠图';
+        }
+
+        splitAdjustRow.classList.remove('hidden');
+        smartSplitText.textContent = '⏳ 正在分离前景主体与背景...';
+
+        const tol = parseInt(bgTolerance.value, 10) || 50;
+
+        if (useAiMode && isAiReady && segmenter) {
+          try {
+            const maxDim = 960;
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const w = Math.max(1, Math.round(img.width * scale));
+            const h = Math.max(1, Math.round(img.height * scale));
+
+            const srcCanvas = document.createElement('canvas');
+            srcCanvas.width = w;
+            srcCanvas.height = h;
+            const sctx = srcCanvas.getContext('2d');
+            sctx.drawImage(img, 0, 0, w, h);
+            const srcData = sctx.getImageData(0, 0, w, h).data;
+
+            const result = segmenter.segment(srcCanvas);
+            const confMask = result.confidenceMasks[0].getAsFloat32Array();
+
+            const fgCanvas = document.createElement('canvas');
+            fgCanvas.width = w;
+            fgCanvas.height = h;
+            const fctx = fgCanvas.getContext('2d');
+            const fgImg = fctx.createImageData(w, h);
+
+            const bgOnlyCanvas = document.createElement('canvas');
+            bgOnlyCanvas.width = w;
+            bgOnlyCanvas.height = h;
+            const bgOnlyCtx = bgOnlyCanvas.getContext('2d');
+            const bgOnlyImg = bgOnlyCtx.createImageData(w, h);
+
+            const threshold = 0.25 + (tol / 110) * 0.45;
+            for (let i = 0; i < w * h; i++) {
+              const p = i * 4;
+              const conf = confMask[i];
+              const alpha = conf >= threshold
+                ? 255
+                : Math.max(0, Math.min(255, Math.round((conf / threshold) * 255)));
+
+              fgImg.data[p] = srcData[p];
+              fgImg.data[p + 1] = srcData[p + 1];
+              fgImg.data[p + 2] = srcData[p + 2];
+              fgImg.data[p + 3] = alpha;
+
+              bgOnlyImg.data[p] = srcData[p];
+              bgOnlyImg.data[p + 1] = srcData[p + 1];
+              bgOnlyImg.data[p + 2] = srcData[p + 2];
+              bgOnlyImg.data[p + 3] = alpha > 80 ? 0 : 255;
+            }
+
+            fctx.putImageData(fgImg, 0, 0);
+            bgOnlyCtx.putImageData(bgOnlyImg, 0, 0);
+
+            const finalBgCanvas = document.createElement('canvas');
+            finalBgCanvas.width = w;
+            finalBgCanvas.height = h;
+            const fbctx = finalBgCanvas.getContext('2d');
+            fbctx.filter = 'blur(45px) brightness(0.72)';
+            fbctx.drawImage(srcCanvas, -30, -30, w + 60, h + 60);
+            fbctx.filter = 'blur(16px)';
+            fbctx.drawImage(bgOnlyCanvas, -12, -12, w + 24, h + 24);
+            fbctx.filter = 'blur(5px)';
+            fbctx.drawImage(bgOnlyCanvas, 0, 0, w, h);
+
+            const fgUrl = trimTransparentMargins(fgCanvas);
+            const bgUrl = finalBgCanvas.toDataURL('image/jpeg', 0.88);
+
+            layerSubject.src = fgUrl;
+            layerBg.src = bgUrl;
+            syncFilterThumbnails(fgUrl);
+            smartSplitText.textContent = '✨ 拆分完成！点击可继续换图';
+            if (isFlipped) toggleCardFlip();
+            return;
+          } catch (e) {
+            console.warn('AI split fallback to flood-fill:', e);
+          }
+        }
+
+        const { fgUrl, bgUrl } = runFloodFillSplit(img, tol);
+        layerSubject.src = fgUrl;
+        layerBg.src = bgUrl;
+        syncFilterThumbnails(fgUrl);
+        smartSplitText.textContent = '✨ 拆分完成！点击可继续换图';
+        if (isFlipped) toggleCardFlip();
+      }
+
+      btnSmartSplit.addEventListener('click', () => {
+        uploadSmart.value = '';
+        uploadSmart.click();
+      });
+
+      uploadSmart.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => processImageSplit(img);
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      toggleSplitModeBtn.addEventListener('click', () => {
+        useAiMode = !useAiMode;
+        splitModeLabel.textContent = useAiMode ? 'AI 语义人像抠图' : '纯色边缘抠图';
+        toggleSplitModeBtn.textContent = useAiMode ? '切换纯色边缘抠图' : '切换 AI 人像抠图';
+        sliderLabelText.textContent = useAiMode ? '边缘羽化' : '抠图容差';
+        if (lastUploadedImg) processImageSplit(lastUploadedImg);
+      });
+
+      bgTolerance.addEventListener('input', () => {
+        toleranceValText.textContent = bgTolerance.value;
+      });
+      bgTolerance.addEventListener('change', () => {
+        if (lastUploadedImg) processImageSplit(lastUploadedImg);
+      });
+
+      // 单独替换主图 (自动裁切透明边距并保持 2.5D 浮雕)
+      btnUploadSubject.addEventListener('click', () => {
+        uploadSubject.value = '';
+        uploadSubject.click();
+      });
+
+      uploadSubject.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = img.width;
+            c.height = img.height;
+            c.getContext('2d').drawImage(img, 0, 0);
+            const trimmedUrl = trimTransparentMargins(c);
+            layerSubject.src = trimmedUrl;
+            syncFilterThumbnails(trimmedUrl);
+            if (isFlipped) toggleCardFlip();
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // 单独替换背景
+      btnUploadBg.addEventListener('click', () => {
+        uploadBg.value = '';
+        uploadBg.click();
+      });
+
+      uploadBg.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          layerBg.src = ev.target.result;
+          if (isFlipped) toggleCardFlip();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // 支持拖拽图片到卡面上直接拆分
+      cardTilt.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        cardTilt.classList.add('drag-over');
+      });
+      cardTilt.addEventListener('dragleave', () => {
+        cardTilt.classList.remove('drag-over');
+      });
+      cardTilt.addEventListener('drop', (e) => {
+        e.preventDefault();
+        cardTilt.classList.remove('drag-over');
+        const file = e.dataTransfer?.files?.[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => processImageSplit(img);
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // 生成默认高对比度 2.5D 角色与背景演示素材
+      function createDefaultArtwork() {
+        const bgCanvas = document.createElement('canvas');
+        bgCanvas.width = 600;
+        bgCanvas.height = 840;
+        const bctx = bgCanvas.getContext('2d');
+        const bgGrad = bctx.createRadialGradient(300, 280, 30, 300, 420, 520);
+        bgGrad.addColorStop(0, '#ff6b2b');
+        bgGrad.addColorStop(0.45, '#581c87');
+        bgGrad.addColorStop(1, '#090d16');
+        bctx.fillStyle = bgGrad;
+        bctx.fillRect(0, 0, 600, 840);
+
+        bctx.strokeStyle = 'rgba(251, 191, 36, 0.28)';
+        bctx.lineWidth = 3;
+        for (let r = 80; r <= 340; r += 55) {
+          bctx.beginPath();
+          bctx.arc(300, 310, r, 0, Math.PI * 2);
+          bctx.stroke();
+        }
+        layerBg.src = bgCanvas.toDataURL('image/png');
+
+        const fgCanvas = document.createElement('canvas');
+        fgCanvas.width = 600;
+        fgCanvas.height = 840;
+        const fctx = fgCanvas.getContext('2d');
+
+        // 火焰气场光环
+        const aura = fctx.createRadialGradient(300, 340, 40, 300, 340, 210);
+        aura.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
+        aura.addColorStop(0.55, 'rgba(249, 115, 22, 0.75)');
+        aura.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        fctx.fillStyle = aura;
+        fctx.beginPath();
+        fctx.arc(300, 340, 210, 0, Math.PI * 2);
+        fctx.fill();
+
+        // 机甲武士剪影徽记
+        fctx.save();
+        fctx.translate(300, 340);
+        fctx.fillStyle = '#1e293b';
+        fctx.strokeStyle = '#fbbf24';
+        fctx.lineWidth = 6;
+
+        // 兜盔前立角饰
+        fctx.beginPath();
+        fctx.moveTo(0, -165);
+        fctx.lineTo(-105, -210);
+        fctx.lineTo(-45, -110);
+        fctx.lineTo(0, -130);
+        fctx.lineTo(45, -110);
+        fctx.lineTo(105, -210);
+        fctx.closePath();
+        fctx.fill();
+        fctx.stroke();
+
+        // 头盔与面甲
+        fctx.beginPath();
+        fctx.arc(0, -45, 95, Math.PI, 0);
+        fctx.lineTo(115, 45);
+        fctx.lineTo(75, 110);
+        fctx.lineTo(-75, 110);
+        fctx.lineTo(-115, 45);
+        fctx.closePath();
+        fctx.fill();
+        fctx.stroke();
+
+        // 炽热双眼
+        fctx.fillStyle = '#38bdf8';
+        fctx.shadowColor = '#38bdf8';
+        fctx.shadowBlur = 18;
+        fctx.beginPath();
+        fctx.moveTo(-62, -25);
+        fctx.lineTo(-18, -12);
+        fctx.lineTo(-55, -2);
+        fctx.closePath();
+        fctx.fill();
+
+        fctx.beginPath();
+        fctx.moveTo(62, -25);
+        fctx.lineTo(18, -12);
+        fctx.lineTo(55, -2);
+        fctx.closePath();
+        fctx.fill();
+        fctx.restore();
+
+        const defaultFgUrl = trimTransparentMargins(fgCanvas);
+        layerSubject.src = defaultFgUrl;
+        syncFilterThumbnails(defaultFgUrl);
+      }
+
+      createDefaultArtwork();
+      updateSubjectTransform();
+
+      // 5. 实时修改卡面标题、徽章、编号与四维属性
+      inputRarity.addEventListener('input', (e) => {
+        displayRarity.textContent = e.target.value || 'SSR';
+      });
+
+      inputRaritySub.addEventListener('input', (e) => {
+        displayRaritySub.textContent = e.target.value || 'LIMITED HOLO';
+      });
+
+      inputTitle.addEventListener('input', (e) => {
+        displayTitle.textContent = e.target.value || '未命名闪卡';
+      });
+
+      inputSubtitle.addEventListener('input', (e) => {
+        displaySubtitle.textContent = e.target.value || 'CUSTOM COLLECTOR CARD';
+      });
+
+      inputSerial.addEventListener('input', (e) => {
+        displaySerial.textContent = e.target.value || 'COLLECTOR EDITION';
+      });
+
+      togglePlateChk.addEventListener('change', (e) => {
+        infoPlate.classList.toggle('is-hidden', !e.target.checked);
+      });
+
+      function bindStatControl(idx, activeClass) {
+        const labelInput = document.getElementById(`statLabel${idx}`);
+        const valInput = document.getElementById(`statVal${idx}`);
+        const dispLabel = document.getElementById(`dispStatLabel${idx}`);
+        const dispBars = document.getElementById(`dispStatBars${idx}`);
+
+        labelInput.addEventListener('input', () => {
+          dispLabel.textContent = labelInput.value || `STAT ${idx}`;
+        });
+
+        valInput.addEventListener('input', () => {
+          const count = Math.max(0, Math.min(5, parseInt(valInput.value, 10) || 0));
+          const segs = dispBars.querySelectorAll('.stat-seg');
+          segs.forEach((seg, i) => {
+            seg.className = i < count ? `stat-seg ${activeClass}` : 'stat-seg';
+          });
+        });
+      }
+
+      bindStatControl(1, 'active-fire');
+      bindStatControl(2, 'active-ice');
+      bindStatControl(3, 'active-fire');
+      bindStatControl(4, 'active-ice');
+
+      // 重置回默认演示图与全部设置
+      resetDemoBtn.addEventListener('click', () => {
+        createDefaultArtwork();
+        subScaleInput.value = '1.25';
+        subXInput.value = '0';
+        subYInput.value = '0';
+        updateSubjectTransform();
+        inputRarity.value = 'SSR';
+        inputRaritySub.value = 'LIMITED HOLO';
+        displayRarity.textContent = 'SSR';
+        displayRaritySub.textContent = 'LIMITED HOLO';
+        inputTitle.value = '炎之铁锅 · 炒饭大将';
+        inputSubtitle.value = 'FIRE WOK · FRIED RICE MASTER';
+        inputSerial.value = 'COLLECTOR EDITION • NO. 001 / 099';
+        displayTitle.textContent = inputTitle.value;
+        displaySubtitle.textContent = inputSubtitle.value;
+        displaySerial.textContent = inputSerial.value;
+        togglePlateChk.checked = true;
+        infoPlate.classList.remove('is-hidden');
+        uploadSubject.value = '';
+        uploadBg.value = '';
+      });
+
+      // ============================================================
+      // 6. 手机陀螺仪感应 & 移动端触摸滑动 2.5D 视差
+      // ============================================================
+      const gyroToggleBtn = document.getElementById('gyroToggleBtn');
+      const gyroBtnText = document.getElementById('gyroBtnText');
+      const stageHintText = document.getElementById('stageHintText');
+
+      let gyroEnabled = false;
+      let gyroBaseBeta = null;
+      let gyroBaseGamma = null;
+      let smoothPx = 0;
+      let smoothPy = 0;
+
+      function applyTiltFromNormalized(nx, ny) {
+        const cx = Math.max(-0.5, Math.min(0.5, nx));
+        const cy = Math.max(-0.5, Math.min(0.5, ny));
+        const rotateY = cx * 28;
+        const rotateX = -cy * 28;
+        cardTilt.classList.remove('is-resetting');
+        cardTilt.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`);
+        cardTilt.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`);
+        cardTilt.style.setProperty('--mx', `${((cx + 0.5) * 100).toFixed(1)}%`);
+        cardTilt.style.setProperty('--my', `${((cy + 0.5) * 100).toFixed(1)}%`);
+        cardTilt.style.setProperty('--px', cx.toFixed(3));
+        cardTilt.style.setProperty('--py', cy.toFixed(3));
+      }
+
+      function handleDeviceOrientation(e) {
+        if (!gyroEnabled || e.beta === null || e.gamma === null) return;
+        if (gyroBaseBeta === null) {
+          gyroBaseBeta = e.beta;
+          gyroBaseGamma = e.gamma;
+        }
+        const dGamma = Math.max(-28, Math.min(28, e.gamma - gyroBaseGamma));
+        const dBeta = Math.max(-28, Math.min(28, e.beta - gyroBaseBeta));
+        const targetX = (dGamma / 28) * 0.5;
+        const targetY = (dBeta / 28) * 0.5;
+        smoothPx += (targetX - smoothPx) * 0.22;
+        smoothPy += (targetY - smoothPy) * 0.22;
+        applyTiltFromNormalized(smoothPx, smoothPy);
+      }
+
+      gyroToggleBtn.addEventListener('click', async () => {
+        if (gyroEnabled) {
+          gyroEnabled = false;
+          gyroBaseBeta = null;
+          gyroBaseGamma = null;
+          window.removeEventListener('deviceorientation', handleDeviceOrientation);
+          gyroBtnText.textContent = '开启陀螺仪';
+          gyroToggleBtn.classList.remove('is-active');
+          gyroToggleBtn.className = 'stage-action-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 text-xs font-semibold transition shadow-lg backdrop-blur-md';
+          cardTilt.classList.add('is-resetting');
+          applyTiltFromNormalized(0, 0);
+          return;
+        }
+
+        if (typeof window.DeviceOrientationEvent === 'undefined') {
+          stageHintText.textContent = '当前设备或浏览器不支持陀螺仪，已自动支持手指划动预览';
+          return;
+        }
+
+        try {
+          if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+            const perm = await DeviceOrientationEvent.requestPermission();
+            if (perm !== 'granted') {
+              stageHintText.textContent = '陀螺仪权限未授予（iOS 需在 HTTPS 页面下允许动作与方向访问）';
+              return;
+            }
+          }
+          gyroEnabled = true;
+          gyroBaseBeta = null;
+          gyroBaseGamma = null;
+          window.addEventListener('deviceorientation', handleDeviceOrientation);
+          gyroBtnText.textContent = '陀螺仪已开启';
+          gyroToggleBtn.className = 'stage-action-btn is-active flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/60 text-emerald-200 text-xs font-semibold transition shadow-lg backdrop-blur-md';
+          stageHintText.textContent = '📱 轻晃手机即可触发 2.5D 视差与材质反光（再次点击可重新校准）';
+        } catch (err) {
+          stageHintText.textContent = '无法开启陀螺仪（部分手机浏览器需通过 HTTPS 访问）';
+        }
+      });
+
+      // 移动端手指触摸拖动 2.5D 倾斜
+      let isTouchDragging = false;
+      cardTilt.addEventListener('touchstart', () => {
+        isTouchDragging = false;
+      }, { passive: true });
+
+      cardTilt.addEventListener('touchmove', (e) => {
+        if (!e.touches || !e.touches.length) return;
+        isTouchDragging = true;
+        const touch = e.touches[0];
+        const rect = cardTilt.getBoundingClientRect();
+        const px = Math.max(0, Math.min(1, (touch.clientX - rect.left) / rect.width));
+        const py = Math.max(0, Math.min(1, (touch.clientY - rect.top) / rect.height));
+        applyTiltFromNormalized(px - 0.5, py - 0.5);
+      }, { passive: true });
+
+      cardTilt.addEventListener('touchend', () => {
+        if (isTouchDragging && !gyroEnabled) {
+          cardTilt.classList.add('is-resetting');
+          applyTiltFromNormalized(0, 0);
+        }
+      });
+
+      // ============================================================
+      // 7. 离屏 2.5D 渲染引擎 + 一键导出视频 (WebM/MP4) & 纯前端 GIF
+      // ============================================================
+      const exportVideoBtn = document.getElementById('exportVideoBtn');
+      const exportVideoText = document.getElementById('exportVideoText');
+      const exportGifBtn = document.getElementById('exportGifBtn');
+      const exportGifText = document.getElementById('exportGifText');
+
+      let isExporting = false;
+
+      function roundRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function getFinishCanvasFilter(finish) {
+        switch (finish) {
+          case 'vintage-film': return 'contrast(1.06) saturate(0.88) sepia(0.14)';
+          case 'silver-noir': return 'grayscale(0.94) contrast(1.16) brightness(1.02)';
+          case 'risograph': return 'contrast(1.1) saturate(1.08)';
+          case 'linen-canvas': return 'contrast(1.04) saturate(1.06) sepia(0.08)';
+          case 'celadon-glaze': return 'contrast(1.02) saturate(0.86) hue-rotate(-6deg)';
+          case 'cyanotype': return 'grayscale(1) sepia(1) hue-rotate(178deg) saturate(2.1) contrast(1.12) brightness(0.95)';
+          case 'copper-patina': return 'sepia(0.35) contrast(1.08) saturate(0.92)';
+          case 'liquid-chrome': return 'contrast(1.14) saturate(0.72) brightness(1.04)';
+          case 'washi-goldleaf': return 'sepia(0.12) contrast(0.98) saturate(0.95)';
+          case 'cyber-teal': return 'contrast(1.12) saturate(1.08) hue-rotate(-8deg)';
+          default: return 'none';
+        }
+      }
+
+      // ============================================================
+      // 6.5 卡背全自定义引擎 (20款矢量艺术卡背 + 上传自定义图 + 文案与位置调节)
+      // ============================================================
+      const BACK_STYLES = [
+        { id: 'crest', name: '经典纹章' },
+        { id: 'sunburst', name: '太阳射线' },
+        { id: 'constellation', name: '星象罗盘' },
+        { id: 'seigaiha', name: '浮世青海波' },
+        { id: 'gothic-arch', name: '哥特圣殿' },
+        { id: 'cyber-circuit', name: '赛博电路' },
+        { id: 'kintsugi', name: '金缮裂纹' },
+        { id: 'art-deco', name: '装饰艺术' },
+        { id: 'tarot-moon', name: '塔罗双月' },
+        { id: 'minimal-grid', name: '瑞士网格' },
+        { id: 'carbon-tech', name: '碳纤徽记' },
+        { id: 'imperial-cloud', name: '祥云玉玺' },
+        { id: 'vinyl-groove', name: '黑胶唱片' },
+        { id: 'prism-facet', name: '钻石切面' },
+        { id: 'blueprint', name: '机械蓝图' },
+        { id: 'checker-pop', name: '原宿棋盘' },
+        { id: 'zen-ripple', name: '枯山水纹' },
+        { id: 'hex-hive', name: '蜂巢装甲' },
+        { id: 'floral-seal', name: '古典花窗' },
+        { id: 'obsidian-pure', name: '极简纯黑' }
+      ];
+
+      let currentBackStyle = 'crest';
+      let customBackImgEl = null;
+
+      const backPatternCanvas = document.getElementById('backPatternCanvas');
+      const layerBackImg = document.getElementById('layerBackImg');
+      const backTextOverlay = document.getElementById('backTextOverlay');
+      const displayBackTitle = document.getElementById('displayBackTitle');
+      const displayBackSub = document.getElementById('displayBackSub');
+      const displayBackFooter = document.getElementById('displayBackFooter');
+
+      const backStyleGrid = document.getElementById('backStyleGrid');
+      const currentBackName = document.getElementById('currentBackName');
+      const previewBackBtn = document.getElementById('previewBackBtn');
+      const btnUploadBackImg = document.getElementById('btnUploadBackImg');
+      const btnClearBackImg = document.getElementById('btnClearBackImg');
+      const uploadBackImg = document.getElementById('uploadBackImg');
+      const backImgStatusText = document.getElementById('backImgStatusText');
+      const backImgTransformBox = document.getElementById('backImgTransformBox');
+      const backImgScaleInput = document.getElementById('backImgScaleInput');
+      const backImgXInput = document.getElementById('backImgXInput');
+      const backImgYInput = document.getElementById('backImgYInput');
+      const backImgScaleVal = document.getElementById('backImgScaleVal');
+      const backImgXVal = document.getElementById('backImgXVal');
+      const backImgYVal = document.getElementById('backImgYVal');
+      const resetBackImgBtn = document.getElementById('resetBackImgBtn');
+
+      const toggleBackTextChk = document.getElementById('toggleBackTextChk');
+      const inputBackTitle = document.getElementById('inputBackTitle');
+      const inputBackSub = document.getElementById('inputBackSub');
+      const inputBackFooter = document.getElementById('inputBackFooter');
+      const backTextScaleInput = document.getElementById('backTextScaleInput');
+      const backTextXInput = document.getElementById('backTextXInput');
+      const backTextYInput = document.getElementById('backTextYInput');
+      const backTextScaleVal = document.getElementById('backTextScaleVal');
+      const backTextXVal = document.getElementById('backTextXVal');
+      const backTextYVal = document.getElementById('backTextYVal');
+      const resetBackTextPosBtn = document.getElementById('resetBackTextPosBtn');
+
+      // 20款矢量卡背图案渲染器（同时驱动：侧边栏缩略图 + 3D 实时卡背 + 1080P 视频/GIF 导出）
+      function drawBackStylePattern(ctx, w, h, styleId, c1, c2) {
+        const cx = w / 2;
+        const cy = h / 2;
+        const s = w / 312;
+
+        // 基础暗底
+        const baseBg = ctx.createRadialGradient(cx, cy * 0.9, w * 0.05, cx, cy, h * 0.72);
+        if (styleId === 'blueprint') {
+          baseBg.addColorStop(0, '#0f2847');
+          baseBg.addColorStop(1, '#071426');
+        } else if (styleId === 'obsidian-pure') {
+          baseBg.addColorStop(0, '#141720');
+          baseBg.addColorStop(1, '#07080c');
+        } else {
+          baseBg.addColorStop(0, '#161a26');
+          baseBg.addColorStop(1, '#090b12');
+        }
+        ctx.fillStyle = baseBg;
+        ctx.fillRect(0, 0, w, h);
+
+        // 主题中心微光
+        const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, w * 0.65);
+        glow.addColorStop(0, hexToRgba(c1, 0.16));
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.strokeStyle = hexToRgba(c1, 0.45);
+        ctx.fillStyle = hexToRgba(c1, 0.15);
+
+        if (styleId === 'crest') {
+          ctx.beginPath();
+          ctx.arc(cx, cy, 78 * s, 0, Math.PI * 2);
+          ctx.lineWidth = 2 * s;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 92 * s, 0, Math.PI * 2);
+          ctx.lineWidth = 0.8 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.28);
+          ctx.stroke();
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(Math.PI / 4);
+          ctx.lineWidth = 1.6 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.62);
+          ctx.strokeRect(-52 * s, -52 * s, 104 * s, 104 * s);
+          ctx.restore();
+        } else if (styleId === 'sunburst') {
+          const rays = 32;
+          for (let i = 0; i < rays; i++) {
+            const a = (i / rays) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(a) * h, cy + Math.sin(a) * h);
+            ctx.lineWidth = (i % 2 === 0 ? 1.4 : 0.6) * s;
+            ctx.strokeStyle = hexToRgba(c1, i % 2 === 0 ? 0.28 : 0.12);
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(cx, cy, 62 * s, 0, Math.PI * 2);
+          ctx.fillStyle = '#0c0f18';
+          ctx.fill();
+          ctx.lineWidth = 1.8 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.7);
+          ctx.stroke();
+        } else if (styleId === 'constellation') {
+          [42, 76, 114, 152].forEach((r, idx) => {
+            ctx.beginPath();
+            ctx.arc(cx, cy, r * s, 0, Math.PI * 2);
+            ctx.lineWidth = (idx === 1 ? 1.4 : 0.7) * s;
+            ctx.strokeStyle = hexToRgba(c1, idx === 1 ? 0.55 : 0.24);
+            ctx.stroke();
+          });
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2;
+            ctx.beginPath();
+            ctx.moveTo(cx + Math.cos(a) * 76 * s, cy + Math.sin(a) * 76 * s);
+            ctx.lineTo(cx + Math.cos(a) * 152 * s, cy + Math.sin(a) * 152 * s);
+            ctx.strokeStyle = hexToRgba(c1, 0.22);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(a) * 114 * s, cy + Math.sin(a) * 114 * s, 2.5 * s, 0, Math.PI * 2);
+            ctx.fillStyle = hexToRgba(c1, 0.75);
+            ctx.fill();
+          }
+        } else if (styleId === 'seigaiha') {
+          const r = 26 * s;
+          ctx.lineWidth = 1 * s;
+          for (let row = 0; row * (r * 0.55) < h + r; row++) {
+            const y = row * r * 0.55;
+            const offset = (row % 2) * r;
+            for (let col = -1; col * r * 2 < w + r * 2; col++) {
+              const x = col * r * 2 + offset;
+              for (let k = 1; k <= 3; k++) {
+                ctx.beginPath();
+                ctx.arc(x, y, (r * k) / 3, Math.PI, 0);
+                ctx.strokeStyle = hexToRgba(c1, 0.14 + k * 0.06);
+                ctx.stroke();
+              }
+            }
+          }
+        } else if (styleId === 'gothic-arch') {
+          for (let i = 0; i < 3; i++) {
+            const inset = (18 + i * 14) * s;
+            const bw = w - inset * 2;
+            const bh = h - inset * 2;
+            ctx.beginPath();
+            ctx.moveTo(inset, h - inset);
+            ctx.lineTo(inset, inset + bw * 0.55);
+            ctx.quadraticCurveTo(inset, inset + bw * 0.12, cx, inset);
+            ctx.quadraticCurveTo(w - inset, inset + bw * 0.12, w - inset, inset + bw * 0.55);
+            ctx.lineTo(w - inset, h - inset);
+            ctx.closePath();
+            ctx.lineWidth = (i === 0 ? 1.8 : 0.9) * s;
+            ctx.strokeStyle = hexToRgba(c1, i === 0 ? 0.65 : 0.3);
+            ctx.stroke();
+          }
+        } else if (styleId === 'cyber-circuit') {
+          const step = 28 * s;
+          ctx.lineWidth = 1.1 * s;
+          for (let y = step; y < h; y += step * 1.4) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(cx - 48 * s, y);
+            ctx.lineTo(cx - 26 * s, y + 18 * s);
+            ctx.strokeStyle = hexToRgba(c1, 0.25);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx - 26 * s, y + 18 * s, 2.5 * s, 0, Math.PI * 2);
+            ctx.fillStyle = hexToRgba(c1, 0.6);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(w, y);
+            ctx.lineTo(cx + 48 * s, y);
+            ctx.lineTo(cx + 26 * s, y - 18 * s);
+            ctx.strokeStyle = hexToRgba(c2, 0.28);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(cx + 26 * s, y - 18 * s, 2.5 * s, 0, Math.PI * 2);
+            ctx.fillStyle = hexToRgba(c2, 0.65);
+            ctx.fill();
+          }
+        } else if (styleId === 'kintsugi') {
+          const seams = [
+            [[0, h * 0.22], [w * 0.28, h * 0.34], [w * 0.45, h * 0.52], [w * 0.72, h * 0.6], [w, h * 0.78]],
+            [[w * 0.68, 0], [w * 0.58, h * 0.28], [w * 0.45, h * 0.52], [w * 0.24, h * 0.76], [w * 0.16, h]],
+            [[w * 0.45, h * 0.52], [w * 0.62, h * 0.75], [w * 0.85, h]]
+          ];
+          seams.forEach((pts) => {
+            ctx.beginPath();
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+            ctx.lineWidth = 3.2 * s;
+            ctx.strokeStyle = hexToRgba(c1, 0.25);
+            ctx.stroke();
+            ctx.lineWidth = 1.3 * s;
+            ctx.strokeStyle = hexToRgba(c1, 0.85);
+            ctx.stroke();
+          });
+        } else if (styleId === 'art-deco') {
+          const r = 34 * s;
+          ctx.lineWidth = 1 * s;
+          for (let y = r; y < h + r; y += r) {
+            const shift = (Math.round(y / r) % 2) * r;
+            for (let x = -r; x < w + r * 2; x += r * 2) {
+              for (let k = 1; k <= 3; k++) {
+                ctx.beginPath();
+                ctx.arc(x + shift, y, (r * k) / 3, Math.PI, 0);
+                ctx.strokeStyle = hexToRgba(c1, 0.22);
+                ctx.stroke();
+              }
+              ctx.beginPath();
+              ctx.moveTo(x + shift, y);
+              ctx.lineTo(x + shift, y - r);
+              ctx.strokeStyle = hexToRgba(c1, 0.28);
+              ctx.stroke();
+            }
+          }
+        } else if (styleId === 'tarot-moon') {
+          ctx.lineWidth = 1.5 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.55);
+          ctx.strokeRect(18 * s, 18 * s, w - 36 * s, h - 36 * s);
+          [h * 0.17, h * 0.83].forEach((my, idx) => {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, my, 24 * s, 0, Math.PI * 2);
+            ctx.fillStyle = hexToRgba(c1, 0.72);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(cx, my + (idx === 0 ? -9 : 9) * s, 21 * s, 0, Math.PI * 2);
+            ctx.fillStyle = '#0e111a';
+            ctx.fill();
+            ctx.restore();
+          });
+          // 四角星芒
+          [[cx, h * 0.3], [cx, h * 0.7], [w * 0.22, cy], [w * 0.78, cy]].forEach(([sx, sy]) => {
+            ctx.beginPath();
+            ctx.moveTo(sx, sy - 9 * s); ctx.lineTo(sx, sy + 9 * s);
+            ctx.moveTo(sx - 9 * s, sy); ctx.lineTo(sx + 9 * s, sy);
+            ctx.strokeStyle = hexToRgba(c1, 0.65);
+            ctx.stroke();
+          });
+        } else if (styleId === 'minimal-grid') {
+          const step = 26 * s;
+          ctx.lineWidth = 0.7 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.16);
+          for (let x = step; x < w; x += step) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+          }
+          for (let y = step; y < h; y += step) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+          ctx.strokeStyle = hexToRgba(c1, 0.55);
+          ctx.lineWidth = 1.5 * s;
+          ctx.strokeRect(24 * s, 24 * s, w - 48 * s, h - 48 * s);
+        } else if (styleId === 'carbon-tech') {
+          const cell = 10 * s;
+          for (let y = 0; y < h; y += cell) {
+            for (let x = 0; x < w; x += cell) {
+              const odd = ((Math.floor(x / cell) + Math.floor(y / cell)) & 1) === 0;
+              ctx.fillStyle = odd ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.28)';
+              ctx.fillRect(x, y, cell, cell);
+            }
+          }
+          ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2 - Math.PI / 2;
+            const hx = cx + Math.cos(a) * 86 * s;
+            const hy = cy + Math.sin(a) * 86 * s;
+            if (i === 0) ctx.moveTo(hx, hy); else ctx.lineTo(hx, hy);
+          }
+          ctx.closePath();
+          ctx.lineWidth = 2 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.68);
+          ctx.stroke();
+        } else if (styleId === 'imperial-cloud') {
+          const pad = 20 * s;
+          ctx.lineWidth = 1.6 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.55);
+          ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+          // 四角回字纹
+          const k = 22 * s;
+          [[pad, pad], [w - pad - k, pad], [pad, h - pad - k], [w - pad - k, h - pad - k]].forEach(([x, y]) => {
+            ctx.strokeRect(x, y, k, k);
+            ctx.strokeRect(x + 5 * s, y + 5 * s, k - 10 * s, k - 10 * s);
+          });
+          ctx.beginPath();
+          ctx.arc(cx, cy, 88 * s, 0, Math.PI * 2);
+          ctx.strokeStyle = hexToRgba(c1, 0.35);
+          ctx.stroke();
+        } else if (styleId === 'vinyl-groove') {
+          for (let r = 24 * s; r < h * 0.62; r += 6 * s) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.lineWidth = 0.8 * s;
+            ctx.strokeStyle = hexToRgba(c1, r < 68 * s ? 0.35 : 0.14);
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(cx, cy, 60 * s, 0, Math.PI * 2);
+          ctx.fillStyle = hexToRgba(c1, 0.14);
+          ctx.fill();
+        } else if (styleId === 'prism-facet') {
+          const pts = [[cx, 28 * s], [w - 28 * s, cy], [cx, h - 28 * s], [28 * s, cy]];
+          ctx.lineWidth = 1.2 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.45);
+          ctx.beginPath();
+          pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+          ctx.closePath();
+          ctx.stroke();
+          pts.forEach(([x, y]) => {
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y);
+            ctx.strokeStyle = hexToRgba(c1, 0.25); ctx.stroke();
+          });
+          ctx.beginPath();
+          pts.forEach(([x, y], i) => {
+            const mx2 = cx + (x - cx) * 0.55;
+            const my2 = cy + (y - cy) * 0.55;
+            if (i === 0) ctx.moveTo(mx2, my2); else ctx.lineTo(mx2, my2);
+          });
+          ctx.closePath();
+          ctx.strokeStyle = hexToRgba(c1, 0.65);
+          ctx.stroke();
+        } else if (styleId === 'blueprint') {
+          const step = 22 * s;
+          ctx.lineWidth = 0.6 * s;
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.18)';
+          for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+          ctx.strokeStyle = 'rgba(186, 230, 253, 0.55)';
+          ctx.lineWidth = 1.3 * s;
+          ctx.beginPath(); ctx.arc(cx, cy, 88 * s, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx - 115 * s, cy); ctx.lineTo(cx + 115 * s, cy); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx, cy - 115 * s); ctx.lineTo(cx, cy + 115 * s); ctx.stroke();
+        } else if (styleId === 'checker-pop') {
+          const cell = 26 * s;
+          for (let y = 0; y < h; y += cell) {
+            for (let x = 0; x < w; x += cell) {
+              if (((Math.floor(x / cell) + Math.floor(y / cell)) & 1) === 0) {
+                ctx.fillStyle = hexToRgba(c1, 0.12);
+                ctx.fillRect(x, y, cell, cell);
+              }
+            }
+          }
+        } else if (styleId === 'zen-ripple') {
+          for (let r = 18 * s; r < h * 0.72; r += 11 * s) {
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, r * 0.82, r * 1.15, 0, 0, Math.PI * 2);
+            ctx.lineWidth = 0.9 * s;
+            ctx.strokeStyle = hexToRgba(c1, 0.2);
+            ctx.stroke();
+          }
+        } else if (styleId === 'hex-hive') {
+          const r = 20 * s;
+          const dx = r * 1.5;
+          const dy = r * Math.sqrt(3);
+          ctx.lineWidth = 0.9 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.24);
+          for (let col = -1; col * dx < w + r; col++) {
+            for (let row = -1; row * dy < h + r; row++) {
+              const hx = col * dx;
+              const hy = row * dy + (col % 2 ? dy / 2 : 0);
+              ctx.beginPath();
+              for (let i = 0; i < 6; i++) {
+                const a = (i / 6) * Math.PI * 2;
+                const px2 = hx + Math.cos(a) * r;
+                const py2 = hy + Math.sin(a) * r;
+                if (i === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);
+              }
+              ctx.closePath();
+              ctx.stroke();
+            }
+          }
+        } else if (styleId === 'floral-seal') {
+          ctx.lineWidth = 1.2 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.42);
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2;
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(a);
+            ctx.beginPath();
+            ctx.ellipse(0, -48 * s, 22 * s, 48 * s, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+          ctx.beginPath();
+          ctx.arc(cx, cy, 98 * s, 0, Math.PI * 2);
+          ctx.strokeStyle = hexToRgba(c1, 0.55);
+          ctx.stroke();
+        } else if (styleId === 'obsidian-pure') {
+          ctx.lineWidth = 1 * s;
+          ctx.strokeStyle = hexToRgba(c1, 0.35);
+          ctx.strokeRect(20 * s, 20 * s, w - 40 * s, h - 40 * s);
+        }
+
+        ctx.restore();
+      }
+
+      function renderLiveCardBack() {
+        const ctx = backPatternCanvas.getContext('2d');
+        const c1 = customColor1.value || '#f6e29c';
+        const c2 = colorMode === 'solid' ? c1 : (customColor2.value || '#b88935');
+        drawBackStylePattern(ctx, backPatternCanvas.width, backPatternCanvas.height, currentBackStyle, c1, c2);
+      }
+
+      function renderBackThumbnails() {
+        const c1 = customColor1.value || '#f6e29c';
+        const c2 = colorMode === 'solid' ? c1 : (customColor2.value || '#b88935');
+        backStyleGrid.querySelectorAll('canvas[data-back-thumb]').forEach((cv) => {
+          const ctx = cv.getContext('2d');
+          drawBackStylePattern(ctx, cv.width, cv.height, cv.dataset.backThumb, c1, c2);
+        });
+      }
+
+      function refreshCardBackVisuals() {
+        renderLiveCardBack();
+        renderBackThumbnails();
+      }
+
+      // 动态构建 20 款卡背缩略图网格
+      BACK_STYLES.forEach((st) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.backStyle = st.id;
+        btn.dataset.backName = st.name;
+        btn.className = `filter-item${st.id === currentBackStyle ? ' active' : ''}`;
+        btn.innerHTML = `
+          <div class="filter-thumb">
+            <canvas data-back-thumb="${st.id}" width="90" height="120" class="w-full h-full block"></canvas>
+          </div>
+          <span class="filter-label">${st.name}</span>
+        `;
+        backStyleGrid.appendChild(btn);
+      });
+
+      backStyleGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-back-style]');
+        if (!btn) return;
+        backStyleGrid.querySelectorAll('[data-back-style]').forEach((el) => el.classList.remove('active'));
+        btn.classList.add('active');
+        currentBackStyle = btn.dataset.backStyle;
+        currentBackName.textContent = btn.dataset.backName;
+        renderLiveCardBack();
+        if (!isFlipped) toggleCardFlip();
+      });
+
+      previewBackBtn.addEventListener('click', () => {
+        if (!isFlipped) toggleCardFlip();
+      });
+
+      // 上传自定义卡背图片
+      function updateBackImgTransform() {
+        const s = parseFloat(backImgScaleInput.value) || 1;
+        const x = parseInt(backImgXInput.value, 10) || 0;
+        const y = parseInt(backImgYInput.value, 10) || 0;
+        backImgScaleVal.textContent = `${Math.round(s * 100)}%`;
+        backImgXVal.textContent = `${x}`;
+        backImgYVal.textContent = `${y}`;
+        layerBackImg.style.setProperty('--back-img-scale', s.toString());
+        layerBackImg.style.setProperty('--back-img-x', `${x}px`);
+        layerBackImg.style.setProperty('--back-img-y', `${y}px`);
+      }
+
+      btnUploadBackImg.addEventListener('click', () => {
+        uploadBackImg.value = '';
+        uploadBackImg.click();
+      });
+
+      uploadBackImg.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const im = new Image();
+          im.onload = () => {
+            customBackImgEl = im;
+            layerBackImg.src = ev.target.result;
+            layerBackImg.classList.add('is-active');
+            btnClearBackImg.classList.remove('hidden');
+            backImgTransformBox.classList.remove('hidden');
+            backImgStatusText.textContent = '🖼️ 替换自定义卡背图';
+            if (!isFlipped) toggleCardFlip();
+          };
+          im.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      btnClearBackImg.addEventListener('click', () => {
+        customBackImgEl = null;
+        layerBackImg.src = '';
+        layerBackImg.classList.remove('is-active');
+        btnClearBackImg.classList.add('hidden');
+        backImgTransformBox.classList.add('hidden');
+        backImgStatusText.textContent = '🖼️ 上传自定义卡背图片';
+        uploadBackImg.value = '';
+      });
+
+      backImgScaleInput.addEventListener('input', updateBackImgTransform);
+      backImgXInput.addEventListener('input', updateBackImgTransform);
+      backImgYInput.addEventListener('input', updateBackImgTransform);
+      resetBackImgBtn.addEventListener('click', () => {
+        backImgScaleInput.value = '1';
+        backImgXInput.value = '0';
+        backImgYInput.value = '0';
+        updateBackImgTransform();
+      });
+
+      // 卡背文案与位置调节
+      function updateBackTextTransform() {
+        const s = parseFloat(backTextScaleInput.value) || 1;
+        const x = parseInt(backTextXInput.value, 10) || 0;
+        const y = parseInt(backTextYInput.value, 10) || 0;
+        backTextScaleVal.textContent = `${Math.round(s * 100)}%`;
+        backTextXVal.textContent = `${x}`;
+        backTextYVal.textContent = `${y}`;
+        backTextOverlay.style.setProperty('--back-text-scale', s.toString());
+        backTextOverlay.style.setProperty('--back-text-x', `${x}px`);
+        backTextOverlay.style.setProperty('--back-text-y', `${y}px`);
+      }
+
+      inputBackTitle.addEventListener('input', (e) => {
+        displayBackTitle.textContent = e.target.value;
+      });
+      inputBackSub.addEventListener('input', (e) => {
+        displayBackSub.textContent = e.target.value;
+      });
+      inputBackFooter.addEventListener('input', (e) => {
+        displayBackFooter.textContent = e.target.value;
+      });
+      toggleBackTextChk.addEventListener('change', (e) => {
+        backTextOverlay.classList.toggle('is-hidden', !e.target.checked);
+      });
+      backTextScaleInput.addEventListener('input', updateBackTextTransform);
+      backTextXInput.addEventListener('input', updateBackTextTransform);
+      backTextYInput.addEventListener('input', updateBackTextTransform);
+      resetBackTextPosBtn.addEventListener('click', () => {
+        backTextScaleInput.value = '1';
+        backTextXInput.value = '0';
+        backTextYInput.value = '0';
+        updateBackTextTransform();
+      });
+
+      refreshCardBackVisuals();
+      updateBackTextTransform();
+      updateBackImgTransform();
+
+      function drawCardBackCanvas(ctx, cw, ch, radius, scaleRatio, c1, c2) {
+        // 背面底板与金属外框
+        roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, radius);
+        ctx.fillStyle = '#0a0c12';
+        ctx.fill();
+
+        roundRectPath(ctx, -cw / 2 + 4 * scaleRatio, -ch / 2 + 4 * scaleRatio, cw - 8 * scaleRatio, ch - 8 * scaleRatio, radius - 2 * scaleRatio);
+        const frameGrad = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+        frameGrad.addColorStop(0, c1);
+        frameGrad.addColorStop(0.5, c2);
+        frameGrad.addColorStop(1, c1);
+        ctx.strokeStyle = frameGrad;
+        ctx.lineWidth = 6 * scaleRatio;
+        ctx.stroke();
+
+        // 背面内框裁切区域：矢量卡背图案 + 可选自定义卡背图 + 可移动自定义文案
+        const pad = 14 * scaleRatio;
+        const innerW = cw - pad * 2;
+        const innerH = ch - pad * 2;
+
+        ctx.save();
+        roundRectPath(ctx, -innerW / 2, -innerH / 2, innerW, innerH, 14 * scaleRatio);
+        ctx.clip();
+
+        ctx.save();
+        ctx.translate(-innerW / 2, -innerH / 2);
+        drawBackStylePattern(ctx, innerW, innerH, currentBackStyle, c1, c2);
+        ctx.restore();
+
+        // 若上传了自定义卡背图片，按用户缩放与位移绘制
+        if (customBackImgEl && customBackImgEl.naturalWidth > 0) {
+          const bScale = parseFloat(backImgScaleInput.value) || 1;
+          const bx = (parseInt(backImgXInput.value, 10) || 0) * scaleRatio;
+          const by = (parseInt(backImgYInput.value, 10) || 0) * scaleRatio;
+          const imgRatio = customBackImgEl.naturalWidth / customBackImgEl.naturalHeight;
+          const boxRatio = innerW / innerH;
+          let dw = innerW, dh = innerH;
+          if (imgRatio > boxRatio) {
+            dw = innerH * imgRatio;
+          } else {
+            dh = innerW / imgRatio;
+          }
+          dw *= bScale;
+          dh *= bScale;
+          ctx.drawImage(customBackImgEl, bx - dw / 2, by - dh / 2, dw, dh);
+        }
+
+        // 卡背自定义文案与位置
+        if (toggleBackTextChk.checked) {
+          const tScale = parseFloat(backTextScaleInput.value) || 1;
+          const tx = (parseInt(backTextXInput.value, 10) || 0) * scaleRatio;
+          const ty = (parseInt(backTextYInput.value, 10) || 0) * scaleRatio;
+          const titleTxt = inputBackTitle.value || '';
+          const subTxt = inputBackSub.value || '';
+          const footerTxt = inputBackFooter.value || '';
+
+          ctx.save();
+          ctx.translate(tx, ty);
+          ctx.scale(tScale, tScale);
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.88)';
+          ctx.shadowBlur = 12 * scaleRatio;
+
+          if (titleTxt) {
+            const tg = ctx.createLinearGradient(0, -28 * scaleRatio, 0, 0);
+            tg.addColorStop(0, '#ffffff');
+            tg.addColorStop(1, c1);
+            ctx.fillStyle = tg;
+            ctx.font = `800 ${23 * scaleRatio}px Cinzel, "Noto Serif SC", serif`;
+            ctx.fillText(titleTxt, 0, -14 * scaleRatio);
+          }
+          if (subTxt) {
+            ctx.fillStyle = hexToRgba(c1, 0.88);
+            ctx.font = `600 ${10.5 * scaleRatio}px Cinzel, Inter, sans-serif`;
+            ctx.fillText(subTxt, 0, 8 * scaleRatio);
+          }
+          if (footerTxt) {
+            ctx.fillStyle = hexToRgba(c1, 0.82);
+            ctx.font = `600 ${9.2 * scaleRatio}px Cinzel, Inter, sans-serif`;
+            ctx.fillText(footerTxt, 0, 32 * scaleRatio);
+          }
+          ctx.restore();
+        }
+
+        ctx.restore();
+
+        // 内框描边
+        roundRectPath(ctx, -innerW / 2, -innerH / 2, innerW, innerH, 14 * scaleRatio);
+        ctx.strokeStyle = hexToRgba(c1, 0.55);
+        ctx.lineWidth = 1.5 * scaleRatio;
+        ctx.stroke();
+      }
+
+      function renderCardFrame(ctx, W, H, tNorm, options = {}) {
+        const flipIntro = !!options.flipIntro;
+        let px = 0, py = 0;
+        let showBack = false;
+        let flipScaleX = 1;
+        let tapScale = 1;
+        let tapRipple = 0; // 0 表示不显示，0~1 表示点击波纹扩散进度
+
+        if (flipIntro) {
+          // 阶段 1 (0 ~ 0.16)：展示卡背 + 模拟点击按压与波纹反馈
+          if (tNorm < 0.16) {
+            showBack = true;
+            px = Math.sin(tNorm * 14) * 0.06;
+            py = 0.04;
+            if (tNorm >= 0.08 && tNorm < 0.16) {
+              const pressT = (tNorm - 0.08) / 0.08;
+              tapScale = 1 - Math.sin(pressT * Math.PI) * 0.045;
+              tapRipple = pressT;
+            }
+          } else if (tNorm < 0.44) {
+            // 阶段 2 (0.16 ~ 0.44)：从背面 180° 丝滑翻转至正面
+            const u = (tNorm - 0.16) / 0.28;
+            // Ease-in-out cubic
+            const eased = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+            const flipRad = Math.PI * (1 - eased); // π -> 0
+            const cosV = Math.cos(flipRad);
+            showBack = cosV < 0;
+            flipScaleX = Math.max(0.03, Math.abs(cosV));
+            tapScale = 1 + Math.sin(eased * Math.PI) * 0.06;
+            px = (eased - 0.5) * 0.35;
+            py = -Math.sin(eased * Math.PI) * 0.12;
+          } else {
+            // 阶段 3 (0.44 ~ 1.00)：正面 2.5D 视差立体展示与工艺扫光
+            const u = (tNorm - 0.44) / 0.56;
+            const angle = u * Math.PI * 2;
+            px = Math.sin(angle) * 0.42;
+            py = Math.sin(angle * 2) * 0.26;
+          }
+        } else {
+          // 丝滑 8 字形轨道运动，完整展示 2.5D 视差和材质扫光
+          const angle = tNorm * Math.PI * 2;
+          px = Math.sin(angle) * 0.42;
+          py = Math.sin(angle * 2) * 0.28;
+        }
+        const mx = (px + 0.5);
+        const my = (py + 0.5);
+
+        const c1 = customColor1.value || '#f6e29c';
+        const c2 = colorMode === 'solid' ? c1 : (customColor2.value || '#b88935');
+        const finish = cardFront.getAttribute('data-finish') || 'silk-prism';
+        const intensity = parseFloat(fxIntensityInput.value) || 0.72;
+        const subScale = parseFloat(subScaleInput.value) || 1.25;
+        const subX = parseInt(subXInput.value, 10) || 0;
+        const subY = parseInt(subYInput.value, 10) || 0;
+        const showPlate = togglePlateChk.checked;
+
+        // 舞台背景与主题氛围光 (自动匹配当前白天/黑夜模式)
+        const isLightUi = document.documentElement.getAttribute('data-ui-theme') === 'light';
+        const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.42, W * 0.05, W * 0.5, H * 0.5, W * 0.75);
+        if (isLightUi) {
+          bgGrad.addColorStop(0, '#ffffff');
+          bgGrad.addColorStop(0.6, '#f3f5f9');
+          bgGrad.addColorStop(1, '#e5ebf4');
+        } else {
+          bgGrad.addColorStop(0, '#1e2230');
+          bgGrad.addColorStop(0.65, '#0d0f15');
+          bgGrad.addColorStop(1, '#06070a');
+        }
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        const glowShiftX = options.staticBg ? 0 : px * 0.2;
+        const glowShiftY = options.staticBg ? 0 : py * 0.2;
+        const glow = ctx.createRadialGradient(W * (0.5 + glowShiftX), H * (0.48 + glowShiftY), 10, W * 0.5, H * 0.5, W * 0.52);
+        glow.addColorStop(0, hexToRgba(c1, isLightUi ? 0.16 : 0.24));
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        // 卡片尺寸与模拟 3D 透视倾斜矩阵
+        const cw = W * 0.68;
+        const ch = cw * (495 / 340);
+        const cx = W * 0.5;
+        const cy = H * 0.5;
+        const scaleRatio = cw / 340;
+        const radius = 22 * scaleRatio;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        // 模拟 3D 倾斜与翻转透视压扁
+        const scaleX = (1 - Math.abs(px) * 0.14) * flipScaleX * tapScale;
+        const scaleY = (1 - Math.abs(py) * 0.12) * tapScale;
+        const skewY = showBack ? 0 : -px * py * 0.16;
+        const skewX = showBack ? 0 : px * py * 0.12;
+        ctx.transform(scaleX, skewY, skewX, scaleY, 0, 0);
+
+        // 卡体立体阴影
+        ctx.save();
+        ctx.shadowColor = isLightUi ? 'rgba(15, 23, 42, 0.34)' : 'rgba(0, 0, 0, 0.85)';
+        ctx.shadowBlur = 42 * scaleRatio;
+        ctx.shadowOffsetX = -px * 36 * scaleRatio;
+        ctx.shadowOffsetY = (20 - py * 28) * scaleRatio;
+        roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, radius);
+        ctx.fillStyle = '#0c0e14';
+        ctx.fill();
+        ctx.restore();
+
+        if (showBack) {
+          drawCardBackCanvas(ctx, cw, ch, radius, scaleRatio, c1, c2);
+        } else {
+        // 裁切卡面内部区域：背景层 + 暗角
+        ctx.save();
+        roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, radius);
+        ctx.clip();
+
+        const artFilter = getFinishCanvasFilter(finish);
+        ctx.filter = artFilter;
+
+        if (layerBg.complete && layerBg.naturalWidth > 0) {
+          const bw = cw * 1.14;
+          const bh = ch * 1.14;
+          const imgRatio = layerBg.naturalWidth / layerBg.naturalHeight;
+          const boxRatio = bw / bh;
+          let dw = bw, dh = bh;
+          if (imgRatio > boxRatio) {
+            dw = bh * imgRatio;
+          } else {
+            dh = bw / imgRatio;
+          }
+          ctx.drawImage(
+            layerBg,
+            -dw / 2 - px * 18 * scaleRatio,
+            -dh / 2 - py * 18 * scaleRatio,
+            dw,
+            dh
+          );
+        }
+        ctx.filter = 'none';
+
+        // 背景暗角
+        const vig = ctx.createLinearGradient(0, -ch / 2, 0, ch / 2);
+        vig.addColorStop(0, 'rgba(0,0,0,0.22)');
+        vig.addColorStop(0.32, 'rgba(0,0,0,0)');
+        vig.addColorStop(1, 'rgba(0,0,0,0.78)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+        ctx.restore();
+
+        // 金属外框与内框
+        ctx.save();
+        roundRectPath(ctx, -cw / 2 + 4 * scaleRatio, -ch / 2 + 4 * scaleRatio, cw - 8 * scaleRatio, ch - 8 * scaleRatio, radius - 2 * scaleRatio);
+        const frameGrad = ctx.createLinearGradient(-cw / 2, -ch / 2, cw / 2, ch / 2);
+        frameGrad.addColorStop(0, c1);
+        frameGrad.addColorStop(0.5, c2);
+        frameGrad.addColorStop(1, c1);
+        ctx.strokeStyle = frameGrad;
+        ctx.lineWidth = 7 * scaleRatio;
+        ctx.stroke();
+
+        roundRectPath(ctx, -cw / 2 + 13 * scaleRatio, -ch / 2 + 13 * scaleRatio, cw - 26 * scaleRatio, ch - 26 * scaleRatio, 14 * scaleRatio);
+        ctx.strokeStyle = hexToRgba(c1, 0.55);
+        ctx.lineWidth = 1.2 * scaleRatio;
+        ctx.stroke();
+        ctx.restore();
+
+        // 前景主体层 (2.5D 破框悬浮 + 反向动态投影)
+        if (layerSubject.complete && layerSubject.naturalWidth > 0) {
+          ctx.save();
+          const maxW = cw * 0.84;
+          const maxH = ch * 0.76;
+          const ratio = Math.min(maxW / layerSubject.naturalWidth, maxH / layerSubject.naturalHeight);
+          const sw = layerSubject.naturalWidth * ratio * subScale;
+          const sh = layerSubject.naturalHeight * ratio * subScale;
+          const sx = (subX + px * 26) * scaleRatio;
+          const sy = (subY + py * 26 - 18) * scaleRatio;
+
+          ctx.filter = artFilter;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+          ctx.shadowBlur = 18 * scaleRatio;
+          ctx.shadowOffsetX = -px * 20 * scaleRatio;
+          ctx.shadowOffsetY = (14 - py * 16) * scaleRatio;
+          ctx.drawImage(layerSubject, sx - sw / 2, sy - sh / 2, sw, sh);
+          ctx.filter = 'none';
+          ctx.restore();
+        }
+
+        // 顶部稀有度徽章 (中层悬浮视差)
+        ctx.save();
+        const bx = -cw / 2 + (18 + px * 16) * scaleRatio;
+        const by = -ch / 2 + (18 + py * 16) * scaleRatio;
+        const rText = displayRarity.textContent || 'SSR';
+        const rSub = displayRaritySub.textContent || 'LIMITED HOLO';
+        ctx.font = `800 ${13.5 * scaleRatio}px Cinzel, serif`;
+        const w1 = ctx.measureText(rText).width;
+        ctx.font = `600 ${9.2 * scaleRatio}px Inter, sans-serif`;
+        const w2 = ctx.measureText(rSub).width;
+        const badgeW = w1 + w2 + 30 * scaleRatio;
+        const badgeH = 26 * scaleRatio;
+        roundRectPath(ctx, bx, by, badgeW, badgeH, badgeH / 2);
+        ctx.fillStyle = 'rgba(18, 20, 28, 0.92)';
+        ctx.fill();
+        ctx.strokeStyle = hexToRgba(c1, 0.65);
+        ctx.lineWidth = 1.2 * scaleRatio;
+        ctx.stroke();
+
+        ctx.fillStyle = c1;
+        ctx.font = `800 ${13.5 * scaleRatio}px Cinzel, serif`;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(rText, bx + 11 * scaleRatio, by + badgeH / 2 + 1 * scaleRatio);
+        ctx.fillStyle = hexToRgba(c1, 0.82);
+        ctx.font = `600 ${9.2 * scaleRatio}px Inter, sans-serif`;
+        ctx.fillText(rSub, bx + 20 * scaleRatio + w1, by + badgeH / 2 + 0.5 * scaleRatio);
+        ctx.restore();
+
+        // 底部铭牌 (最高层悬浮视差)
+        if (showPlate) {
+          ctx.save();
+          const pxOff = px * 30 * scaleRatio;
+          const pyOff = py * 30 * scaleRatio;
+          const pw = cw - 32 * scaleRatio;
+          const ph = 114 * scaleRatio;
+          const plx = -pw / 2 + pxOff;
+          const ply = ch / 2 - ph - 16 * scaleRatio + pyOff;
+
+          roundRectPath(ctx, plx, ply, pw, ph, 14 * scaleRatio);
+          ctx.fillStyle = 'rgba(16, 18, 25, 0.92)';
+          ctx.shadowColor = 'rgba(0,0,0,0.75)';
+          ctx.shadowBlur = 22 * scaleRatio;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = hexToRgba(c1, 0.55);
+          ctx.lineWidth = 1.2 * scaleRatio;
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          const titleGrad = ctx.createLinearGradient(0, ply + 10 * scaleRatio, 0, ply + 30 * scaleRatio);
+          titleGrad.addColorStop(0, '#ffffff');
+          titleGrad.addColorStop(1, c1);
+          ctx.fillStyle = titleGrad;
+          ctx.font = `900 ${17.5 * scaleRatio}px "Noto Serif SC", serif`;
+          ctx.fillText(displayTitle.textContent || '', plx + pw / 2, ply + 11 * scaleRatio);
+
+          ctx.fillStyle = hexToRgba(c1, 0.85);
+          ctx.font = `600 ${8.8 * scaleRatio}px Cinzel, serif`;
+          ctx.fillText(displaySubtitle.textContent || '', plx + pw / 2, ply + 34 * scaleRatio);
+
+          // 四维属性能量格
+          ctx.textAlign = 'left';
+          const statNames = [
+            document.getElementById('dispStatLabel1').textContent,
+            document.getElementById('dispStatLabel2').textContent,
+            document.getElementById('dispStatLabel3').textContent,
+            document.getElementById('dispStatLabel4').textContent
+          ];
+          const statVals = [
+            parseInt(document.getElementById('statVal1').value, 10) || 0,
+            parseInt(document.getElementById('statVal2').value, 10) || 0,
+            parseInt(document.getElementById('statVal3').value, 10) || 0,
+            parseInt(document.getElementById('statVal4').value, 10) || 0
+          ];
+          const colW = (pw - 36 * scaleRatio) / 2;
+          for (let i = 0; i < 4; i++) {
+            const col = i % 2;
+            const row = Math.floor(i / 2);
+            const sx = plx + 14 * scaleRatio + col * (colW + 10 * scaleRatio);
+            const sy = ply + 56 * scaleRatio + row * 18 * scaleRatio;
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = `700 ${9 * scaleRatio}px Inter, sans-serif`;
+            ctx.fillText(statNames[i], sx, sy);
+
+            const isFire = i === 0 || i === 2;
+            for (let s = 0; s < 5; s++) {
+              const segX = sx + colW - (5 - s) * 11 * scaleRatio;
+              ctx.fillStyle = s < statVals[i]
+                ? (isFire ? '#f59e0b' : '#38bdf8')
+                : 'rgba(255,255,255,0.14)';
+              ctx.fillRect(segX, sy + 2 * scaleRatio, 8.5 * scaleRatio, 5 * scaleRatio);
+            }
+          }
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(226,232,240,0.6)';
+          ctx.font = `600 ${8.2 * scaleRatio}px Cinzel, serif`;
+          ctx.fillText(displaySerial.textContent || '', plx + pw / 2, ply + 96 * scaleRatio);
+          ctx.restore();
+        }
+        } // end of front face branch
+
+        // 表面材质扫光层 (与当前所选滤镜匹配)
+        ctx.save();
+        roundRectPath(ctx, -cw / 2, -ch / 2, cw, ch, radius);
+        ctx.clip();
+
+        const lx = -cw / 2 + cw * mx;
+        const ly = -ch / 2 + ch * my;
+        ctx.globalCompositeOperation = 'screen';
+
+        if (finish === 'silk-prism' || finish === 'prism-etch') {
+          const sheen = ctx.createRadialGradient(lx, ly, 4, lx, ly, cw * 0.62);
+          sheen.addColorStop(0, `rgba(255,255,255,${0.32 * intensity})`);
+          sheen.addColorStop(0.35, `rgba(209,244,255,${0.26 * intensity})`);
+          sheen.addColorStop(0.65, `rgba(232,213,255,${0.18 * intensity})`);
+          sheen.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = sheen;
+          ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+        } else if (finish === 'gilded-foil' || finish === 'copper-patina' || finish === 'washi-goldleaf') {
+          const sheen = ctx.createRadialGradient(lx, ly, 4, lx, ly, cw * 0.58);
+          sheen.addColorStop(0, `rgba(254,243,199,${0.42 * intensity})`);
+          sheen.addColorStop(0.45, `rgba(217,175,95,${0.22 * intensity})`);
+          sheen.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = sheen;
+          ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+        } else if (finish === 'cyber-teal') {
+          const streak = ctx.createRadialGradient(lx, ly, 2, lx, ly, cw * 0.7);
+          streak.addColorStop(0, `rgba(125,211,252,${0.45 * intensity})`);
+          streak.addColorStop(0.4, `rgba(56,189,248,${0.16 * intensity})`);
+          streak.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.scale(1.6, 0.14);
+          ctx.translate(-lx, -ly);
+          ctx.fillStyle = streak;
+          ctx.fillRect(-cw, -ch, cw * 2, ch * 2);
+          ctx.restore();
+        } else if (finish === 'obsidian-lacquer' || finish === 'liquid-chrome') {
+          const band = ctx.createLinearGradient(lx - cw * 0.5, ly - ch * 0.5, lx + cw * 0.5, ly + ch * 0.5);
+          band.addColorStop(0.38, 'rgba(255,255,255,0)');
+          band.addColorStop(0.49, `rgba(255,255,255,${0.42 * intensity})`);
+          band.addColorStop(0.52, `rgba(255,255,255,${0.44 * intensity})`);
+          band.addColorStop(0.62, 'rgba(255,255,255,0)');
+          ctx.fillStyle = band;
+          ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+        } else {
+          const softGlare = ctx.createRadialGradient(lx, ly, 6, lx, ly, cw * 0.65);
+          const glareAlpha = (finish === 'matte-velvet' || finish === 'risograph' || finish === 'cyanotype') ? 0.14 : 0.28;
+          softGlare.addColorStop(0, `rgba(255,255,255,${glareAlpha * intensity})`);
+          softGlare.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = softGlare;
+          ctx.fillRect(-cw / 2, -ch / 2, cw, ch);
+        }
+
+        if (finish === 'crt-scanline') {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.fillStyle = `rgba(0,0,0,${0.28 * intensity})`;
+          for (let y = -ch / 2; y < ch / 2; y += 3 * scaleRatio) {
+            ctx.fillRect(-cw / 2, y, cw, 1 * scaleRatio);
+          }
+        }
+        ctx.restore();
+
+        // 背面点击翻转前的触控波纹提示
+        if (tapRipple > 0) {
+          ctx.save();
+          const r = (12 + tapRipple * 52) * scaleRatio;
+          const alpha = (1 - tapRipple) * 0.75;
+          ctx.beginPath();
+          ctx.arc(0, 10 * scaleRatio, r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+          ctx.lineWidth = 3 * scaleRatio;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, 10 * scaleRatio, r * 0.45, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${(alpha * 0.35).toFixed(2)})`;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+
+      // 一键导出 1080P 超清视频 (1080×1440 @ 30fps，优先 MP4，不支持则自动 WebM)
+      exportVideoBtn.addEventListener('click', async () => {
+        if (isExporting) return;
+        if (typeof MediaRecorder === 'undefined') {
+          stageHintText.textContent = '当前浏览器不支持 MediaRecorder 视频录制，请尝试导出 GIF';
+          return;
+        }
+        isExporting = true;
+        exportVideoBtn.disabled = true;
+        exportGifBtn.disabled = true;
+
+        try {
+          const W = 1080, H = 1440;
+          const fps = 30;
+          const durationSec = 3.6;
+          const totalFrames = Math.round(fps * durationSec);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+
+          const mimeCandidates = [
+            'video/mp4;codecs=avc1.42E01E',
+            'video/mp4',
+            'video/webm;codecs=vp9',
+            'video/webm;codecs=vp8',
+            'video/webm'
+          ];
+          const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+          const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+
+          const stream = canvas.captureStream(fps);
+          const recorder = new MediaRecorder(stream, mimeType ? { mimeType, videoBitsPerSecond: 12000000 } : undefined);
+          const chunks = [];
+          recorder.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+          };
+
+          const donePromise = new Promise((resolve) => {
+            recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType || 'video/webm' }));
+          });
+
+          recorder.start();
+          for (let i = 0; i < totalFrames; i++) {
+            renderCardFrame(ctx, W, H, i / totalFrames, { flipIntro: true });
+            exportVideoText.textContent = `1080P 渲染 ${Math.round(((i + 1) / totalFrames) * 100)}%`;
+            await new Promise((r) => setTimeout(r, 1000 / fps));
+          }
+
+          recorder.stop();
+          const blob = await donePromise;
+          triggerDownload(blob, `2.5D-holo-card-1080p.${ext}`);
+          exportVideoText.textContent = '✅ 1080P 视频已导出';
+          setTimeout(() => { exportVideoText.textContent = '一键导出视频'; }, 2400);
+        } catch (err) {
+          console.error(err);
+          exportVideoText.textContent = '导出失败，请重试';
+          setTimeout(() => { exportVideoText.textContent = '一键导出视频'; }, 2400);
+        } finally {
+          isExporting = false;
+          exportVideoBtn.disabled = false;
+          exportGifBtn.disabled = false;
+        }
+      });
+
+      // 自适应 Median-Cut 255 色最优调色板（索引 255 预留给帧间透明差分压缩）
+      function buildAdaptivePalette(sampleBuffers) {
+        const MAX_COLORS = 255;
+        const samples = [];
+        for (const rgba of sampleBuffers) {
+          const totalPx = rgba.length >> 2;
+          const step = Math.max(1, Math.floor(totalPx / 12000));
+          for (let i = 0; i < totalPx; i += step) {
+            const p = i << 2;
+            samples.push((rgba[p] << 16) | (rgba[p + 1] << 8) | rgba[p + 2]);
+          }
+        }
+
+        const buckets = [samples];
+        while (buckets.length < MAX_COLORS) {
+          let bestIdx = -1;
+          let bestRange = -1;
+          let bestCh = 0;
+
+          for (let i = 0; i < buckets.length; i++) {
+            const b = buckets[i];
+            if (b.length < 2) continue;
+            let rMin = 255, rMax = 0, gMin = 255, gMax = 0, bMin = 255, bMax = 0;
+            for (let j = 0; j < b.length; j++) {
+              const c = b[j];
+              const r = (c >> 16) & 255, g = (c >> 8) & 255, bl = c & 255;
+              if (r < rMin) rMin = r; if (r > rMax) rMax = r;
+              if (g < gMin) gMin = g; if (g > gMax) gMax = g;
+              if (bl < bMin) bMin = bl; if (bl > bMax) bMax = bl;
+            }
+            const dr = rMax - rMin, dg = gMax - gMin, db = bMax - bMin;
+            const maxD = Math.max(dr, dg, db);
+            if (maxD > bestRange) {
+              bestRange = maxD;
+              bestIdx = i;
+              bestCh = dr >= dg && dr >= db ? 16 : (dg >= db ? 8 : 0);
+            }
+          }
+          if (bestIdx === -1 || bestRange === 0) break;
+
+          const target = buckets[bestIdx];
+          target.sort((a, b) => ((a >> bestCh) & 255) - ((b >> bestCh) & 255));
+          const mid = target.length >> 1;
+          buckets.splice(bestIdx, 1, target.slice(0, mid), target.slice(mid));
+        }
+
+        const palette = new Uint8Array(256 * 3);
+        const palCount = Math.min(MAX_COLORS, buckets.length);
+        for (let i = 0; i < palCount; i++) {
+          const b = buckets[i];
+          let sr = 0, sg = 0, sb = 0;
+          for (let j = 0; j < b.length; j++) {
+            const c = b[j];
+            sr += (c >> 16) & 255;
+            sg += (c >> 8) & 255;
+            sb += c & 255;
+          }
+          const n = b.length || 1;
+          palette[i * 3] = Math.round(sr / n);
+          palette[i * 3 + 1] = Math.round(sg / n);
+          palette[i * 3 + 2] = Math.round(sb / n);
+        }
+
+        // 构建 5-bit RGB 快速查找表 (32768 项)，只映射到 0..254
+        const lut = new Uint8Array(32768);
+        for (let r5 = 0; r5 < 32; r5++) {
+          const r = (r5 << 3) | 4;
+          for (let g5 = 0; g5 < 32; g5++) {
+            const g = (g5 << 3) | 4;
+            for (let b5 = 0; b5 < 32; b5++) {
+              const b = (b5 << 3) | 4;
+              let bestDist = 1e9;
+              let bestI = 0;
+              for (let i = 0; i < palCount; i++) {
+                const dr = r - palette[i * 3];
+                const dg = g - palette[i * 3 + 1];
+                const db = b - palette[i * 3 + 2];
+                const dist = dr * dr * 2 + dg * dg * 4 + db * db;
+                if (dist < bestDist) {
+                  bestDist = dist;
+                  bestI = i;
+                }
+              }
+              lut[(r5 << 10) | (g5 << 5) | b5] = bestI;
+            }
+          }
+        }
+        return { palette, lut };
+      }
+
+      // 极速流式高压缩 GIF89a 编码器 (帧间透明差分 + 脏矩形局部裁剪 + 平坦 LZW，体积骤降 65%~80%)
+      function createStreamingGifEncoder(width, height, palette, lut, delayCs) {
+        const TRANSPARENT_IDX = 255;
+        const chunks = [];
+
+        const header = new Uint8Array(13 + 768 + 19);
+        let hp = 0;
+        const hStr = (s) => { for (let i = 0; i < s.length; i++) header[hp++] = s.charCodeAt(i); };
+        hStr('GIF89a');
+        header[hp++] = width & 255; header[hp++] = (width >> 8) & 255;
+        header[hp++] = height & 255; header[hp++] = (height >> 8) & 255;
+        header[hp++] = 0xF7; header[hp++] = 0; header[hp++] = 0;
+        header.set(palette, hp); hp += 768;
+        header[hp++] = 0x21; header[hp++] = 0xFF; header[hp++] = 0x0B;
+        hStr('NETSCAPE2.0');
+        header[hp++] = 0x03; header[hp++] = 0x01; header[hp++] = 0x00; header[hp++] = 0x00; header[hp++] = 0x00;
+        chunks.push(header);
+
+        const HASH_SIZE = 16384;
+        const HASH_MASK = HASH_SIZE - 1;
+        const hashKeys = new Int32Array(HASH_SIZE);
+        const hashVals = new Int16Array(HASH_SIZE);
+        const hashStamps = new Uint32Array(HASH_SIZE);
+        let stamp = 1;
+
+        const prevIndices = new Uint8Array(width * height);
+        const curIndices = new Uint8Array(width * height);
+        const diffSubBuf = new Uint8Array(width * height);
+        const lzwBuf = new Uint8Array(width * height + 65536);
+        let frameCount = 0;
+
+        function encodeSubBuffer(pixels, pixelLen) {
+          const clearCode = 256;
+          const eoiCode = 257;
+          let nextCode = 258;
+          let codeSize = 9;
+          let curByte = 0;
+          let curBits = 0;
+          let outLen = 0;
+
+          const emit = (code) => {
+            curByte |= code << curBits;
+            curBits += codeSize;
+            while (curBits >= 8) {
+              lzwBuf[outLen++] = curByte & 255;
+              curByte >>= 8;
+              curBits -= 8;
+            }
+          };
+
+          const resetDict = () => {
+            stamp++;
+            if (stamp >= 0xFFFFFFFE) {
+              hashStamps.fill(0);
+              stamp = 1;
+            }
+            nextCode = 258;
+            codeSize = 9;
+          };
+
+          resetDict();
+          emit(clearCode);
+          let prefix = pixels[0];
+
+          for (let i = 1; i < pixelLen; i++) {
+            const k = pixels[i];
+            const key = (prefix << 8) | k;
+            let slot = ((key * 2654435761) >>> 18) & HASH_MASK;
+            let found = -1;
+            while (hashStamps[slot] === stamp) {
+              if (hashKeys[slot] === key) {
+                found = hashVals[slot];
+                break;
+              }
+              slot = (slot + 1) & HASH_MASK;
+            }
+
+            if (found !== -1) {
+              prefix = found;
+            } else {
+              emit(prefix);
+              if (nextCode < 4096) {
+                hashStamps[slot] = stamp;
+                hashKeys[slot] = key;
+                hashVals[slot] = nextCode++;
+                if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+              } else {
+                emit(clearCode);
+                resetDict();
+              }
+              prefix = k;
+            }
+          }
+          emit(prefix);
+          emit(eoiCode);
+          if (curBits > 0) lzwBuf[outLen++] = curByte & 255;
+          return outLen;
+        }
+
+        return {
+          addFrame(rgba) {
+            const totalPx = width * height;
+            // 无噪点纯净量化（保留清晰轮廓并极大提升 LZW 压缩率）
+            for (let i = 0; i < totalPx; i++) {
+              const p = i << 2;
+              curIndices[i] = lut[((rgba[p] & 0xF8) << 7) | ((rgba[p + 1] & 0xF8) << 2) | (rgba[p + 2] >> 3)];
+            }
+
+            let boxX = 0, boxY = 0, boxW = width, boxH = height;
+            let useTransparency = false;
+            let encodeBuf = curIndices;
+            let encodeLen = totalPx;
+
+            if (frameCount === 0) {
+              prevIndices.set(curIndices);
+            } else {
+              // 计算帧间差异并找出最小脏矩形边界，未变化或微弱抖动像素置为透明
+              let minX = width, minY = height, maxX = -1, maxY = -1;
+              for (let y = 0; y < height; y++) {
+                const rowOff = y * width;
+                for (let x = 0; x < width; x++) {
+                  const idx = rowOff + x;
+                  const c = curIndices[idx];
+                  const prev = prevIndices[idx];
+                  if (c !== prev) {
+                    const dr = palette[c * 3] - palette[prev * 3];
+                    const dg = palette[c * 3 + 1] - palette[prev * 3 + 1];
+                    const db = palette[c * 3 + 2] - palette[prev * 3 + 2];
+                    if (dr * dr + dg * dg + db * db > 64) {
+                      if (x < minX) minX = x;
+                      if (x > maxX) maxX = x;
+                      if (y < minY) minY = y;
+                      if (y > maxY) maxY = y;
+                    } else {
+                      curIndices[idx] = prev;
+                    }
+                  }
+                }
+              }
+
+              useTransparency = true;
+              if (maxX < minX || maxY < minY) {
+                boxX = 0; boxY = 0; boxW = 1; boxH = 1;
+                diffSubBuf[0] = TRANSPARENT_IDX;
+                encodeBuf = diffSubBuf;
+                encodeLen = 1;
+              } else {
+                boxX = minX;
+                boxY = minY;
+                boxW = maxX - minX + 1;
+                boxH = maxY - minY + 1;
+                let dp = 0;
+                for (let y = boxY; y <= maxY; y++) {
+                  const rowOff = y * width;
+                  for (let x = boxX; x <= maxX; x++) {
+                    const idx = rowOff + x;
+                    const c = curIndices[idx];
+                    if (c === prevIndices[idx]) {
+                      diffSubBuf[dp++] = TRANSPARENT_IDX;
+                    } else {
+                      diffSubBuf[dp++] = c;
+                      prevIndices[idx] = c;
+                    }
+                  }
+                }
+                encodeBuf = diffSubBuf;
+                encodeLen = dp;
+              }
+            }
+
+            const outLen = encodeSubBuffer(encodeBuf, encodeLen);
+            const blockCount = Math.ceil(outLen / 255);
+            const frameBytes = new Uint8Array(19 + outLen + blockCount + 1);
+            let fp = 0;
+
+            // Graphic Control Extension: Disposal=1 (Do Not Dispose) + 可选透明位
+            frameBytes[fp++] = 0x21; frameBytes[fp++] = 0xF9; frameBytes[fp++] = 0x04;
+            frameBytes[fp++] = useTransparency ? 0x05 : 0x04;
+            frameBytes[fp++] = delayCs & 255; frameBytes[fp++] = (delayCs >> 8) & 255;
+            frameBytes[fp++] = useTransparency ? TRANSPARENT_IDX : 0x00;
+            frameBytes[fp++] = 0x00;
+
+            // Image Descriptor (只写入脏矩形区域)
+            frameBytes[fp++] = 0x2C;
+            frameBytes[fp++] = boxX & 255; frameBytes[fp++] = (boxX >> 8) & 255;
+            frameBytes[fp++] = boxY & 255; frameBytes[fp++] = (boxY >> 8) & 255;
+            frameBytes[fp++] = boxW & 255; frameBytes[fp++] = (boxW >> 8) & 255;
+            frameBytes[fp++] = boxH & 255; frameBytes[fp++] = (boxH >> 8) & 255;
+            frameBytes[fp++] = 0x00;
+            frameBytes[fp++] = 8;
+
+            for (let pos = 0; pos < outLen; pos += 255) {
+              const len = Math.min(255, outLen - pos);
+              frameBytes[fp++] = len;
+              frameBytes.set(lzwBuf.subarray(pos, pos + len), fp);
+              fp += len;
+            }
+            frameBytes[fp++] = 0x00;
+            chunks.push(frameBytes);
+            frameCount++;
+          },
+          finish() {
+            chunks.push(new Uint8Array([0x3B]));
+            return new Blob(chunks, { type: 'image/gif' });
+          }
+        };
+      }
+
+      // 一键导出高压缩超清 GIF (支持 1080P / 720P，帧间透明差分优化体积)
+      const gifQualitySelect = document.getElementById('gifQualitySelect');
+      exportGifBtn.addEventListener('click', async () => {
+        if (isExporting) return;
+        isExporting = true;
+        exportVideoBtn.disabled = true;
+        exportGifBtn.disabled = true;
+
+        try {
+          const is720 = gifQualitySelect && gifQualitySelect.value === '720';
+          const W = is720 ? 720 : 1080;
+          const H = is720 ? 960 : 1440;
+          const label = is720 ? '720P' : '1080P';
+          const totalFrames = 56; // 56帧 × 50ms = 2.8秒 @ 20fps 兼顾丝滑度与小体积
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+
+          exportGifText.textContent = '分析最优色彩...';
+          await new Promise((r) => setTimeout(r, 10));
+          renderCardFrame(ctx, W, H, 0.05, { flipIntro: true, staticBg: true });
+          const backSample = new Uint8ClampedArray(ctx.getImageData(0, 0, W, H).data);
+          renderCardFrame(ctx, W, H, 0.65, { flipIntro: true, staticBg: true });
+          const frontSample = new Uint8ClampedArray(ctx.getImageData(0, 0, W, H).data);
+          const { palette, lut } = buildAdaptivePalette([frontSample, backSample]);
+
+          const encoder = createStreamingGifEncoder(W, H, palette, lut, 5); // 50ms/帧 = 20fps
+
+          for (let i = 0; i < totalFrames; i++) {
+            renderCardFrame(ctx, W, H, i / totalFrames, { flipIntro: true, staticBg: true });
+            const rgba = ctx.getImageData(0, 0, W, H).data;
+            encoder.addFrame(rgba);
+            exportGifText.textContent = `${label} 压缩编码 ${Math.round(((i + 1) / totalFrames) * 100)}%`;
+            await new Promise((r) => setTimeout(r, 0));
+          }
+
+          const gifBlob = encoder.finish();
+          const sizeMb = (gifBlob.size / (1024 * 1024)).toFixed(1);
+          triggerDownload(gifBlob, `2.5D-holo-card-${label.toLowerCase()}.gif`);
+          exportGifText.textContent = `✅ 已导出 (${sizeMb}MB)`;
+          setTimeout(() => { exportGifText.textContent = '一键导出 GIF'; }, 2800);
+        } catch (err) {
+          console.error(err);
+          exportGifText.textContent = '导出失败，请重试';
+          setTimeout(() => { exportGifText.textContent = '一键导出 GIF'; }, 2400);
+        } finally {
+          isExporting = false;
+          exportVideoBtn.disabled = false;
+          exportGifBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
