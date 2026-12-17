@@ -35,7 +35,7 @@ export default function AboutView({projects, notes, author}) {
               title="滑过或点击，扫出像素头像"
             >
               <PixelAvatarReveal
-                src="/images/author-avatar.jpg"
+                src="/images/author-avatar.jpg?v=2"
                 fallbackLetter={Array.from(author.name || 'A')[0]}
               />
             </div>
