@@ -14,22 +14,21 @@
 .heroMain {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 
 .avatar {
-  width: 60px;
-  height: 60px;
-  border-radius: 14px;
-  background-color: var(--t-accent-soft);
-  border: 1px solid var(--t-line-strong);
-  color: var(--t-accent);
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  font-weight: 700;
+  position: relative;
+  width: 116px;
+  height: 116px;
+  border-radius: 22px;
+  overflow: hidden;
+  background-color: #071a35;
+  border: 1px solid rgba(64, 139, 255, 0.35);
+  box-shadow: 0 10px 26px rgba(7, 26, 53, 0.22);
   flex-shrink: 0;
+  isolation: isolate;
 }
 
 .heroText h1 {
@@ -175,6 +174,12 @@
 @media (max-width: 599px) {
   .page {
     padding-block: 24px 40px;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 18px;
   }
 
   .bentoHalf,

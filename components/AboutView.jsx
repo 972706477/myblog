@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import {ProfileParticles} from './QuietEffects'
+import PixelAvatarReveal from './PixelAvatarReveal'
 import s from './AboutView.module.css'
 
 // 关于页视图：科技风 12 列栅格展示（数据由服务端页面传入）
@@ -15,9 +16,17 @@ export default function AboutView({projects, notes, author}) {
         {/* 个人介绍通栏（12 列） */}
         <section className={s.heroBlock} aria-labelledby="about-title">
           <div className={s.heroMain}>
-            <span className={s.avatar} aria-hidden="true">
-              {Array.from(author.name || 'A')[0]}
-            </span>
+            <div
+              className={s.avatar}
+              role="img"
+              aria-label="互动像素头像，移动鼠标或点击扫出像素头像"
+              title="滑过或点击，扫出像素头像"
+            >
+              <PixelAvatarReveal
+                src="/images/author-avatar.jpg"
+                fallbackLetter={Array.from(author.name || 'A')[0]}
+              />
+            </div>
             <div className={s.heroText}>
               <h1 id="about-title">关于我</h1>
               <p>{author.bio}</p>
