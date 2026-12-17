@@ -14,7 +14,7 @@ export default function NotesView({notes}) {
     <div className={`m3-container ${s.page}`}>
       <header className="m3-page-header">
         <h1>技术笔记</h1>
-        <p>学 React、学工程化的过程记录。项目里用到的技术，这里展开讲。</p>
+        <p>记录真实项目里的技术选型、线上踩坑与工程复盘。问题怎么来的、怎么解的，这里展开讲。</p>
       </header>
 
       <div className={s.toolbar}>
