@@ -1712,8 +1712,219 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Featured Project Carousel */
+.carouselHeaderControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
 
+.carouselCounter {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: #86868b;
+}
+
+.carouselArrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carouselArrowBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f5f7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.carouselArrowBtn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: scale(1.06);
+}
+
+.carouselArrowBtn:active {
+  transform: scale(0.96);
+}
+
+.carouselRoot {
+  outline: none;
+}
+
+.carouselViewport {
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.carouselTrack {
+  display: flex;
+  align-items: stretch;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.carouselSlide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+}
+
+.carouselSlide .bentoHeroCard {
+  width: 100%;
+  min-height: 380px;
+}
+
+.bentoHeroCardNoCover {
+  grid-template-columns: 1fr;
+}
+
+.bentoHeroCardNoCover .bentoHeroText {
+  max-width: 680px;
+}
+
+.carouselFooter {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.carouselDotsPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.carouselDot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 980px;
+  background: rgba(255, 255, 255, 0.34);
+  cursor: pointer;
+  overflow: hidden;
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+}
+
+.carouselDot:hover {
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.carouselDotActive {
+  width: 34px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.carouselDotProgress {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #f5f5f7;
+  transform-origin: left center;
+  animation: carouselProgressFill 5500ms linear forwards;
+}
+
+.carouselDotActive:not(:has(.carouselDotProgress)) {
+  background: #f5f5f7;
+}
+
+@keyframes carouselProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.carouselPlayBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f5f7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.carouselPlayBtn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.06);
+}
+
+.page[data-apple-mode="light"] .carouselArrowBtn {
+  background: #e8e8ed;
+  border-color: rgba(0, 0, 0, 0.06);
+  color: #1d1d1f;
+}
+
+.page[data-apple-mode="light"] .carouselArrowBtn:hover {
+  background: #dcdce2;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.page[data-apple-mode="light"] .carouselDotsPill,
+.page[data-apple-mode="light"] .carouselPlayBtn {
+  background: rgba(232, 232, 237, 0.82);
+  border-color: rgba(0, 0, 0, 0.06);
+  color: #1d1d1f;
+}
+
+.page[data-apple-mode="light"] .carouselPlayBtn:hover {
+  background: #dcdce2;
+}
+
+.page[data-apple-mode="light"] .carouselDot {
+  background: rgba(29, 29, 31, 0.24);
+}
+
+.page[data-apple-mode="light"] .carouselDot:hover {
+  background: rgba(29, 29, 31, 0.45);
+}
+
+.page[data-apple-mode="light"] .carouselDotActive {
+  background: rgba(29, 29, 31, 0.18);
+}
+
+.page[data-apple-mode="light"] .carouselDotProgress,
+.page[data-apple-mode="light"] .carouselDotActive:not(:has(.carouselDotProgress)) {
+  background: #1d1d1f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carouselTrack {
+    transition: none;
+  }
+
+  .carouselDotProgress {
+    animation: none;
+    transform: scaleX(1);
+  }
 
   .introStep1,
   .introStep2,

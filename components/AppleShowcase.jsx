@@ -42,9 +42,49 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   const coverRef = useRef(null)
 
   const [projIdx, setProjIdx] = useState(0)
+  const [isPaused, setIsPaused] = useState(false)
+  const [isHoveringCarousel, setIsHoveringCarousel] = useState(false)
   const [activeTag, setActiveTag] = useState('全部')
+  const touchStartXRef = useRef(null)
 
-  const featured = projects[projIdx] ?? projects[0] ?? null
+  const projectCount = projects.length
+  const safeProjIdx = projectCount > 0 ? projIdx % projectCount : 0
+  const hasMultipleProjects = projectCount > 1
+
+  const goToProject = (index) => {
+    if (!projectCount) return
+    setProjIdx(((index % projectCount) + projectCount) % projectCount)
+  }
+
+  const goPrevProject = () => goToProject(safeProjIdx - 1)
+  const goNextProject = () => goToProject(safeProjIdx + 1)
+
+  // 自动轮播：多于 1 个项目、未手动暂停且未悬停时每 5.5 秒切换
+  useEffect(() => {
+    if (!hasMultipleProjects || isPaused || isHoveringCarousel) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setInterval(() => {
+      setProjIdx((prev) => (prev + 1) % projectCount)
+    }, 5500)
+    return () => window.clearInterval(timer)
+  }, [hasMultipleProjects, isPaused, isHoveringCarousel, projectCount, safeProjIdx])
+
+  const handleCarouselTouchStart = (e) => {
+    touchStartXRef.current = e.touches[0]?.clientX ?? null
+  }
+
+  const handleCarouselTouchEnd = (e) => {
+    if (touchStartXRef.current === null || !hasMultipleProjects) return
+    const endX = e.changedTouches[0]?.clientX
+    if (typeof endX === 'number') {
+      const delta = endX - touchStartXRef.current
+      if (Math.abs(delta) > 42) {
+        if (delta < 0) goNextProject()
+        else goPrevProject()
+      }
+    }
+    touchStartXRef.current = null
+  }
 
   const sortedNotes = useMemo(
     () => [...notes].sort((a, b) => String(b.date).localeCompare(String(a.date))),
@@ -324,67 +364,173 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         </div>
       </section>
 
-      {/* Band 3: Featured Project Bento (100% 真实数据库项目) */}
-      <section className={`${s.darkBand} ${s.reveal}`}>
+      {/* Band 3: Featured Project Carousel (100% 真实数据库项目轮播) */}
+      <section className={`${s.darkBand} ${s.reveal}`} aria-roledescription="carousel" aria-label="精选作品轮播">
         <div className={s.bandWrap}>
           <div className={s.sectionHeaderDark}>
             <div>
               <p className={s.kickerDark}>精选作品</p>
               <h2 className={s.sectionTitleDark}>为真实业务而生。</h2>
             </div>
-            {projects.length > 1 && (
-              <div className={s.darkSeg}>
-                {projects.slice(0, 4).map((p, idx) => (
+            {hasMultipleProjects && (
+              <div className={s.carouselHeaderControls}>
+                <span className={s.carouselCounter} aria-live="polite">
+                  {String(safeProjIdx + 1).padStart(2, '0')} / {String(projectCount).padStart(2, '0')}
+                </span>
+                <div className={s.carouselArrows}>
                   <button
-                    key={p.slug}
                     type="button"
-                    className={`${s.darkSegBtn} ${idx === projIdx ? s.darkSegActive : ''}`}
-                    onClick={() => setProjIdx(idx)}
+                    className={s.carouselArrowBtn}
+                    onClick={goPrevProject}
+                    aria-label="上一个作品"
                   >
-                    {p.name.slice(0, 8)}
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                      <path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    className={s.carouselArrowBtn}
+                    onClick={goNextProject}
+                    aria-label="下一个作品"
+                  >
+                    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                      <path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             )}
           </div>
 
-          {featured && (
-            <div className={s.bentoHeroCard} onPointerMove={handleBentoMove}>
-              <span className={s.bentoSheen} aria-hidden="true" />
-              <div className={s.bentoHeroTop}>
-                <div className={s.bentoHeroText}>
-                  <span className={s.bentoTag}>
-                    {featured.year || '2026'} · {featured.status || '已上线'}
-                  </span>
-                  <h3>{featured.name}</h3>
-                  <p>{featured.tagline}</p>
-                  {(featured.stack ?? []).length > 0 && (
-                    <div className={s.stackPills}>
-                      {featured.stack.map((tech) => (
-                        <span key={tech}>{tech}</span>
-                      ))}
-                    </div>
-                  )}
-                  <div className={s.bentoActions}>
-                    <Link href={`/projects/${featured.slug}`} className={s.appleBlueBtnSm}>
-                      深入了解
-                    </Link>
-                    <Link href="/projects" className={s.appleLinkDarkSm}>
-                      查看全部作品 ›
-                    </Link>
-                  </div>
+          {projectCount > 0 && (
+            <div
+              className={s.carouselRoot}
+              onMouseEnter={() => setIsHoveringCarousel(true)}
+              onMouseLeave={() => setIsHoveringCarousel(false)}
+              onTouchStart={handleCarouselTouchStart}
+              onTouchEnd={handleCarouselTouchEnd}
+              onKeyDown={(e) => {
+                if (!hasMultipleProjects) return
+                if (e.key === 'ArrowLeft') goPrevProject()
+                if (e.key === 'ArrowRight') goNextProject()
+              }}
+              tabIndex={hasMultipleProjects ? 0 : undefined}
+            >
+              <div className={s.carouselViewport}>
+                <div
+                  className={s.carouselTrack}
+                  style={{transform: `translate3d(-${safeProjIdx * 100}%, 0, 0)`}}
+                >
+                  {projects.map((project, idx) => {
+                    const isActive = idx === safeProjIdx
+                    const projectHref = `/projects/${encodeURIComponent(project.slug)}`
+                    return (
+                      <div
+                        key={project.slug || `${project.name}-${idx}`}
+                        className={s.carouselSlide}
+                        aria-hidden={!isActive}
+                      >
+                        <div
+                          className={`${s.bentoHeroCard} ${!project.coverUrl ? s.bentoHeroCardNoCover : ''}`}
+                          onPointerMove={handleBentoMove}
+                        >
+                          <span className={s.bentoSheen} aria-hidden="true" />
+                          <div className={s.bentoHeroTop}>
+                            <div className={s.bentoHeroText}>
+                              <span className={s.bentoTag}>
+                                {project.year || '2026'} · {project.status || '已上线'}
+                              </span>
+                              <h3>{project.name}</h3>
+                              <p>{project.tagline}</p>
+                              {(project.stack ?? []).length > 0 && (
+                                <div className={s.stackPills}>
+                                  {project.stack.map((tech) => (
+                                    <span key={tech}>{tech}</span>
+                                  ))}
+                                </div>
+                              )}
+                              <div className={s.bentoActions}>
+                                <Link
+                                  href={projectHref}
+                                  className={s.appleBlueBtnSm}
+                                  tabIndex={isActive ? undefined : -1}
+                                >
+                                  深入了解
+                                </Link>
+                                <Link
+                                  href="/projects"
+                                  className={s.appleLinkDarkSm}
+                                  tabIndex={isActive ? undefined : -1}
+                                >
+                                  查看全部作品 ›
+                                </Link>
+                              </div>
+                            </div>
+                          </div>
+
+                          {project.coverUrl && (
+                            <Link
+                              href={projectHref}
+                              className={s.bentoCoverLink}
+                              tabIndex={isActive ? undefined : -1}
+                            >
+                              <img
+                                ref={isActive ? coverRef : undefined}
+                                src={project.coverUrl}
+                                alt={project.name}
+                                className={s.bentoCoverImg}
+                              />
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
 
-              {featured.coverUrl && (
-                <Link href={`/projects/${featured.slug}`} className={s.bentoCoverLink}>
-                  <img
-                    ref={coverRef}
-                    src={featured.coverUrl}
-                    alt={featured.name}
-                    className={s.bentoCoverImg}
-                  />
-                </Link>
+              {hasMultipleProjects && (
+                <div className={s.carouselFooter}>
+                  <div className={s.carouselDotsPill} role="tablist" aria-label="切换精选作品">
+                    {projects.map((project, idx) => {
+                      const isActive = idx === safeProjIdx
+                      return (
+                        <button
+                          key={project.slug || `${project.name}-${idx}`}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
+                          aria-label={`切换到第 ${idx + 1} 个作品：${project.name}`}
+                          className={`${s.carouselDot} ${isActive ? s.carouselDotActive : ''}`}
+                          onClick={() => goToProject(idx)}
+                        >
+                          {isActive && !isPaused && !isHoveringCarousel && (
+                            <span key={safeProjIdx} className={s.carouselDotProgress} aria-hidden="true" />
+                          )}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  <button
+                    type="button"
+                    className={s.carouselPlayBtn}
+                    onClick={() => setIsPaused((prev) => !prev)}
+                    aria-label={isPaused ? '恢复自动轮播' : '暂停自动轮播'}
+                    title={isPaused ? '恢复自动轮播' : '暂停自动轮播'}
+                  >
+                    {isPaused ? (
+                      <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+                        <path d="M4.5 2.75l8.5 5.25-8.5 5.25V2.75z" />
+                      </svg>
+                    ) : (
+                      <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+                        <rect x="3.5" y="2.75" width="3" height="10.5" rx="0.8" />
+                        <rect x="9.5" y="2.75" width="3" height="10.5" rx="0.8" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
               )}
             </div>
           )}
