@@ -34,13 +34,10 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   const modeRef = useRef(resolvedMode)
   modeRef.current = resolvedMode
 
-  const heroBandRef = useRef(null)
   const carouselSectionRef = useRef(null)
-  const ribbonCanvasRef = useRef(null)
   const heroStageRef = useRef(null)
   const heroVisualRef = useRef(null)
   const heroGlowRef = useRef(null)
-  const coverRef = useRef(null)
 
   const [projIdx, setProjIdx] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
@@ -199,192 +196,18 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     return filtered.slice(0, 6)
   }, [sortedNotes, activeTag])
 
-  // 1. 轻量级流动丝绸光幕 Canvas（低分辨率渲染 + CSS GPU 模糊 + ~30fps + 滚出首屏自动暂停）
-  useEffect(() => {
-    const canvas = ribbonCanvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let w = 0
-    let h = 0
-    let rafId = 0
-    let t = 0
-    let inView = true
-    let lastDraw = 0
-    const FRAME_INTERVAL = 1000 / 30
-    const mouse = {x: 0, y: 0, tx: 0, ty: 0}
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect()
-      // 丝绸光幕本身由 CSS 硬件模糊，内部仅需极低分辨率即可丝滑呈现，极大降低老电脑开销
-      const scale = Math.min(0.35, 420 / Math.max(1, rect.width))
-      w = Math.max(160, Math.round(rect.width * scale))
-      h = Math.max(96, Math.round(rect.height * scale))
-      canvas.width = w
-      canvas.height = h
-    }
-
-    const onMove = (e) => {
-      if (!inView) return
-      mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2
-      mouse.ty = (e.clientY / window.innerHeight - 0.5) * 2
-    }
-
-    resize()
-    window.addEventListener('resize', resize, {passive: true})
-    window.addEventListener('pointermove', onMove, {passive: true})
-
-    const ribbons = [
-      {amp: 0.08, freq: 1.5, speed: 0.55, offset: 0.56, width: 0.19, dark: 'rgba(0, 113, 227, 0.24)', light: 'rgba(0, 113, 227, 0.14)'},
-      {amp: 0.065, freq: 2.1, speed: 0.72, offset: 0.62, width: 0.13, dark: 'rgba(106, 196, 255, 0.22)', light: 'rgba(56, 189, 248, 0.16)'},
-      {amp: 0.055, freq: 1.8, speed: 0.42, offset: 0.52, width: 0.11, dark: 'rgba(167, 139, 250, 0.18)', light: 'rgba(99, 102, 241, 0.12)'},
-    ]
-
-    const renderFrame = () => {
-      if (w <= 0 || h <= 0) return
-      mouse.x += (mouse.tx - mouse.x) * 0.06
-      mouse.y += (mouse.ty - mouse.y) * 0.06
-      ctx.clearRect(0, 0, w, h)
-
-      const isDark = modeRef.current === 'dark'
-      const step = Math.max(12, Math.round(w / 18))
-
-      ribbons.forEach((rb, idx) => {
-        ctx.beginPath()
-        const baseY = h * rb.offset + mouse.y * h * (0.03 + idx * 0.012)
-        const ampPx = h * rb.amp
-        for (let x = -step; x <= w + step; x += step) {
-          const nx = x / w
-          const wave =
-            Math.sin(nx * Math.PI * rb.freq + t * rb.speed + idx * 1.4 + mouse.x * 0.6) * ampPx +
-            Math.cos(nx * Math.PI * 2.6 - t * rb.speed * 0.6) * (ampPx * 0.35)
-          const y = baseY + wave
-          if (x === -step) ctx.moveTo(x, y)
-          else ctx.lineTo(x, y)
-        }
-        ctx.strokeStyle = isDark ? rb.dark : rb.light
-        ctx.lineWidth = Math.max(12, h * rb.width)
-        ctx.lineCap = 'round'
-        ctx.stroke()
-      })
-    }
-
-    const loop = (now) => {
-      rafId = 0
-      if (!inView || document.hidden) return
-      if (now - lastDraw >= FRAME_INTERVAL) {
-        lastDraw = now
-        t += 0.024
-        renderFrame()
-      }
-      rafId = requestAnimationFrame(loop)
-    }
-
-    const start = () => {
-      if (!reduced && inView && !document.hidden && !rafId) {
-        rafId = requestAnimationFrame(loop)
-      }
-    }
-
-    renderFrame()
-
-    const hero = heroBandRef.current
-    let io
-    if (hero && 'IntersectionObserver' in window) {
-      io = new IntersectionObserver(
-        (entries) => {
-          inView = Boolean(entries[0]?.isIntersecting)
-          if (inView) start()
-          else if (rafId) {
-            cancelAnimationFrame(rafId)
-            rafId = 0
-          }
-        },
-        {rootMargin: '80px 0px'}
-      )
-      io.observe(hero)
-    } else {
-      start()
-    }
-
-    const onVisibility = () => {
-      if (document.hidden && rafId) {
-        cancelAnimationFrame(rafId)
-        rafId = 0
-      } else {
-        start()
-      }
-    }
-    document.addEventListener('visibilitychange', onVisibility)
-
-    return () => {
-      io?.disconnect()
-      document.removeEventListener('visibilitychange', onVisibility)
-      if (rafId) cancelAnimationFrame(rafId)
-      window.removeEventListener('resize', resize)
-      window.removeEventListener('pointermove', onMove)
-    }
-  }, [])
-
-  // 2. 滚动驱动：封面视差（仅封面在视口附近时计算）
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
-    let raf = 0
-
-    const updateScroll = () => {
-      raf = 0
-      if (coverRef.current) {
-        const rect = coverRef.current.getBoundingClientRect()
-        if (rect.bottom < -60 || rect.top > window.innerHeight + 60) return
-        const center = rect.top + rect.height * 0.5 - window.innerHeight * 0.5
-        const shift = Math.max(-22, Math.min(22, center * -0.045))
-        coverRef.current.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`
-      }
-    }
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(updateScroll)
-    }
-
-    updateScroll()
-    window.addEventListener('scroll', onScroll, {passive: true})
-    return () => {
-      if (raf) cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [projIdx])
-
   const crystalRef = useRef(null)
   useEffect(() => {
     const canvas = crystalRef.current
     const stage = heroStageRef.current
-    if (!canvas || !stage) return
+    if (!canvas || !stage || !canvas.getContext('webgl2', {alpha: true, antialias: true})) return
     let active = true
     let dispose
-
-    // 空闲时再加载 3D 水晶 WebGL，避免首屏加载时与文字/排版抢占主线程
-    const mount = () => {
-      if (!active || !canvas.getContext('webgl2', {alpha: true, antialias: true})) return
-      import('@/lib/crystal').then(({mountCrystal}) => {
-        if (active) dispose = mountCrystal(canvas, stage)
-      }).catch(() => { /* Keep the original artwork when WebGL is unavailable. */ })
-    }
-
-    let idleId = 0
-    let timerId = 0
-    if ('requestIdleCallback' in window) {
-      idleId = window.requestIdleCallback(mount, {timeout: 450})
-    } else {
-      timerId = window.setTimeout(mount, 160)
-    }
-
+    import('@/lib/crystal').then(({mountCrystal}) => {
+      if (active) dispose = mountCrystal(canvas, stage)
+    }).catch(() => { /* Keep the original artwork when WebGL is unavailable. */ })
     return () => {
       active = false
-      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
-      if (timerId) window.clearTimeout(timerId)
       dispose?.()
     }
   }, [])
@@ -419,9 +242,12 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
 
   return (
     <div className={s.page} data-apple-mode={resolvedMode}>
-      {/* Band 1: Apple Keynote Hero + 轻量级流动丝绸光幕 */}
-      <section ref={heroBandRef} className={s.heroBand}>
-        <canvas ref={ribbonCanvasRef} className={s.ribbonCanvas} aria-hidden="true" />
+      {/* Band 1: Apple Keynote Hero + GPU 合成层流动柔光幕（保留流动效果且零模糊滤镜开销） */}
+      <section className={s.heroBand}>
+        <div className={s.heroAmbient} aria-hidden="true">
+          <span className={`${s.ambientRibbon} ${s.ambientRibbonA}`} />
+          <span className={`${s.ambientRibbon} ${s.ambientRibbonB}`} />
+        </div>
 
         <div className={s.heroInner}>
           <p className={`${s.heroEyebrow} ${s.introStep1}`}>
@@ -607,7 +433,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
                               tabIndex={isActive ? undefined : -1}
                             >
                               <img
-                                ref={isActive ? coverRef : undefined}
                                 src={project.coverUrl}
                                 alt={project.name}
                                 className={s.bentoCoverImg}
