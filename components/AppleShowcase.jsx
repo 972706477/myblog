@@ -5,134 +5,28 @@ import Link from 'next/link'
 import {useSiteTheme} from '@/app/providers'
 import s from './AppleShowcase.module.css'
 
+// 10 家主流 AI 厂商官方矢量图标（均来自 @lobehub/icons-static-svg，本地托管在 public/icons/ai/）
 const AI_VENDORS = [
-  {
-    id: 'openai',
-    name: 'OpenAI',
-    color: 'currentColor',
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2.8a4.2 4.2 0 0 1 3.7 2.2 4.2 4.2 0 0 1 4.6 5.9 4.2 4.2 0 0 1-1.9 5.5 4.2 4.2 0 0 1-6.4 4.8 4.2 4.2 0 0 1-5.6-1.9 4.2 4.2 0 0 1-2.7-6.2A4.2 4.2 0 0 1 5.6 7.6 4.2 4.2 0 0 1 12 2.8Z" />
-        <path d="M12 7.2v9.6M7.8 9.6l8.4 4.8M16.2 9.6l-8.4 4.8" />
-      </svg>
-    ),
-  },
-  {
-    id: 'claude',
-    name: 'Claude',
-    color: '#D97757',
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round">
-        <path d="M12 2.5v19M2.5 12h19M5.2 5.2l13.6 13.6M18.8 5.2 5.2 18.8M8.3 3.4l7.4 17.2M15.7 3.4 8.3 20.6M3.4 8.3l17.2 7.4M20.6 8.3 3.4 15.7" />
-      </svg>
-    ),
-  },
-  {
-    id: 'gemini',
-    name: 'Gemini',
-    color: '#60A5FA',
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-        <defs>
-          <linearGradient id="ai-gemini-g" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#38BDF8" />
-            <stop offset="52%" stopColor="#818CF8" />
-            <stop offset="100%" stopColor="#E879F9" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z"
-          fill="url(#ai-gemini-g)"
-        />
-      </svg>
-    ),
-  },
-  {
-    id: 'deepseek',
-    name: 'DeepSeek',
-    color: '#4D6BFE',
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-        <path d="M19.8 7.2c-1.5.5-2.6 1.5-3.2 2.8-.9-1.9-2.8-3.3-5.2-3.5-3.6-.3-6.8 2.2-7.3 5.7-.5 3.6 2 6.9 5.6 7.4 3.4.5 6.6-1.4 7.7-4.5.9-.5 2-1.4 2.7-2.7.5-1 .6-2.4-.3-5.2Zm-8.8 7.4a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z" />
-      </svg>
-    ),
-  },
-  {
-    id: 'cursor',
-    name: 'Cursor',
-    color: 'currentColor',
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-        <path d="M12 2.5 20.5 7.4v9.2L12 21.5 3.5 16.6V7.4L12 2.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-        <path d="M12 2.5 20.5 7.4 12 12.3 3.5 7.4 12 2.5Z" fill="currentColor" fillOpacity="0.22" />
-        <path d="M12 12.3v9.2M12 12.3l8.5-4.9" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      </svg>
-    ),
-  },
-  {
-    id: 'qwen',
-    name: 'Qwen 通义',
-    color: '#7C6BFF',
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round">
-        <polygon points="12,2.5 19.8,7 19.8,17 12,21.5 4.2,17 4.2,7" />
-        <path d="M12 7.2 16.2 9.6v4.8L12 16.8l-4.2-2.4V9.6L12 7.2Z" fill="currentColor" fillOpacity="0.26" />
-        <path d="M15.2 15.2 19.5 19.5" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    id: 'copilot',
-    name: 'GitHub Copilot',
-    color: '#79C0FF',
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4.5 11.5C4.5 7.6 7.6 5 12 5s7.5 2.6 7.5 6.5v4.2c0 1.4-1.1 2.3-2.5 2.3h-2.4c-1 0-1.9-.6-2.2-1.5h-.8c-.3.9-1.2 1.5-2.2 1.5H7c-1.4 0-2.5-.9-2.5-2.3v-4.2Z" />
-        <path d="M8.5 12.2v1.6M15.5 12.2v1.6" strokeWidth="2.2" />
-      </svg>
-    ),
-  },
+  {id: 'openai', name: 'OpenAI', src: '/icons/ai/openai.svg', mono: true},
+  {id: 'claude', name: 'Claude', src: '/icons/ai/claude.svg'},
+  {id: 'gemini', name: 'Gemini', src: '/icons/ai/gemini.svg'},
+  {id: 'deepseek', name: 'DeepSeek', src: '/icons/ai/deepseek.svg'},
+  {id: 'cursor', name: 'Cursor', src: '/icons/ai/cursor.svg', mono: true},
+  {id: 'qwen', name: 'Qwen 通义', src: '/icons/ai/qwen.svg'},
+  {id: 'githubcopilot', name: 'GitHub Copilot', src: '/icons/ai/githubcopilot.svg', mono: true},
   {
     id: 'kimi',
     name: 'Kimi',
-    color: '#38BDF8',
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M6.5 4.8v14.4M16.8 5.2 8.2 12l9 7.2" />
-        <circle cx="18.5" cy="5.5" r="1.6" fill="currentColor" stroke="none" />
+    // 官方 Kimi 图标含蓝色圆点 + 自适应明暗的 K 字（直接内联官方 path 保证明暗模式皆清晰）
+    inline: (
+      <svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+        <path d="M21.846 0a1.923 1.923 0 110 3.846H20.15a.226.226 0 01-.227-.226V1.923C19.923.861 20.784 0 21.846 0z" fill="#1783FF" />
+        <path d="M11.065 11.199l7.257-7.2c.137-.136.06-.41-.116-.41H14.3a.164.164 0 00-.117.051l-7.82 7.756c-.122.12-.302.013-.302-.179V3.82c0-.127-.083-.23-.185-.23H3.186c-.103 0-.186.103-.186.23V19.77c0 .128.083.23.186.23h2.69c.103 0 .186-.102.186-.23v-3.25c0-.069.025-.135.069-.178l2.424-2.406a.158.158 0 01.205-.023l6.484 4.772a7.677 7.677 0 003.453 1.283c.108.012.2-.095.2-.23v-3.06c0-.117-.07-.212-.164-.227a5.028 5.028 0 01-2.027-.807l-5.613-4.064c-.117-.078-.132-.279-.028-.381z" fill="currentColor" />
       </svg>
     ),
   },
-  {
-    id: 'grok',
-    name: 'Grok',
-    color: 'currentColor',
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-        <path d="M18.6 7.8A7.5 7.5 0 1 0 19.5 12h-5.8" />
-        <path d="M4.5 19.5 19.8 4.2" />
-      </svg>
-    ),
-  },
-  {
-    id: 'doubao',
-    name: '豆包',
-    color: '#3B82F6',
-    icon: (
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-        <defs>
-          <linearGradient id="ai-doubao-g" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#38BDF8" />
-            <stop offset="100%" stopColor="#2563EB" />
-          </linearGradient>
-        </defs>
-        <circle cx="12" cy="12" r="8.5" fill="url(#ai-doubao-g)" fillOpacity="0.22" stroke="url(#ai-doubao-g)" strokeWidth="1.8" />
-        <circle cx="9.3" cy="11.2" r="1.3" fill="url(#ai-doubao-g)" />
-        <circle cx="14.7" cy="11.2" r="1.3" fill="url(#ai-doubao-g)" />
-        <path d="M9.4 14.8c.7.9 1.6 1.3 2.6 1.3s1.9-.4 2.6-1.3" stroke="url(#ai-doubao-g)" strokeWidth="1.7" strokeLinecap="round" />
-      </svg>
-    ),
-  },
+  {id: 'grok', name: 'Grok', src: '/icons/ai/grok.svg', mono: true},
+  {id: 'doubao', name: '豆包', src: '/icons/ai/doubao.svg'},
 ]
 
 export default function AppleShowcase({projects = [], notes = [], author}) {
@@ -410,12 +304,18 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
           <div className={s.marqueeRow}>
             {[...AI_VENDORS, ...AI_VENDORS, ...AI_VENDORS].map((vendor, idx) => (
               <span key={`${vendor.id}-${idx}`} className={s.marqueePill}>
-                <span
-                  className={s.marqueeIcon}
-                  style={{color: vendor.color}}
-                  aria-hidden="true"
-                >
-                  {vendor.icon}
+                <span className={s.marqueeIcon} aria-hidden="true">
+                  {vendor.inline ? (
+                    vendor.inline
+                  ) : (
+                    <img
+                      src={vendor.src}
+                      alt=""
+                      width={18}
+                      height={18}
+                      className={vendor.mono ? s.marqueeIconMono : s.marqueeIconImg}
+                    />
+                  )}
                 </span>
                 <span>{vendor.name}</span>
               </span>
