@@ -1,11 +1,10 @@
 'use client'
 
-import {useEffect, useMemo, useState} from 'react'
+import {useMemo} from 'react'
 import Link from 'next/link'
 import {Markdown} from '@astryxdesign/core/Markdown'
 import {createMarkdownHeadingLinks} from '@astryxdesign/core/Markdown/plugins'
 import {Outline, useOutlineFromMarkdown} from '@astryxdesign/core/Outline'
-import ReadingProgress from './ReadingProgress'
 import {author as fallbackAuthor} from '@/author.js'
 import s from './DetailView.module.css'
 
@@ -30,23 +29,10 @@ export default function ProjectDetail({project, author = fallbackAuthor, newer, 
   const headingPlugins = useMemo(() => [createMarkdownHeadingLinks()], [])
   const tocItems = useOutlineFromMarkdown(project.content, {plugins: headingPlugins})
 
-  const [progress, setProgress] = useState(0)
-  useEffect(() => {
-    const updateProgress = () => {
-      const doc = document.documentElement
-      const scrollable = doc.scrollHeight - doc.clientHeight
-      setProgress(scrollable > 0 ? Math.round((doc.scrollTop / scrollable) * 100) : 0)
-    }
-    window.addEventListener('scroll', updateProgress, {passive: true})
-    updateProgress()
-    return () => window.removeEventListener('scroll', updateProgress)
-  }, [])
-
   const hasLinks = project.demoUrl || project.repoUrl
 
   return (
     <div className={`m3-container ${s.page}`}>
-      <ReadingProgress value={progress} />
 
       <header className={s.headerBlock}>
         <Link href="/projects" className={s.backLink}>
@@ -117,7 +103,7 @@ export default function ProjectDetail({project, author = fallbackAuthor, newer, 
           </div>
 
           {tocItems.length > 0 && (
-            <div className={s.railCard}>
+            <div className={`${s.railCard} ${s.tocCard}`}>
               <h2 className={s.railTitle}>本页目录</h2>
               <Outline items={tocItems} density="compact" label="项目详情目录" />
             </div>

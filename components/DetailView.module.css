@@ -337,6 +337,11 @@
     position: static;
   }
 
+  .tocRail,
+  .tocCard {
+    display: none;
+  }
+
   .pagerLink,
   .pagerRight,
   .recItem {

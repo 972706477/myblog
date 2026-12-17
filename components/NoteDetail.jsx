@@ -1,11 +1,10 @@
 'use client'
 
-import {useEffect, useMemo, useState} from 'react'
+import {useMemo} from 'react'
 import Link from 'next/link'
 import {Markdown} from '@astryxdesign/core/Markdown'
 import {createMarkdownHeadingLinks} from '@astryxdesign/core/Markdown/plugins'
 import {Outline, useOutlineFromMarkdown} from '@astryxdesign/core/Outline'
-import ReadingProgress from './ReadingProgress'
 import {author as fallbackAuthor} from '@/author.js'
 import s from './DetailView.module.css'
 
@@ -30,23 +29,10 @@ export default function NoteDetail({note, author = fallbackAuthor, newer, older,
   const headingPlugins = useMemo(() => [createMarkdownHeadingLinks()], [])
   const tocItems = useOutlineFromMarkdown(note.content, {plugins: headingPlugins})
 
-  const [progress, setProgress] = useState(0)
-  useEffect(() => {
-    const updateProgress = () => {
-      const doc = document.documentElement
-      const scrollable = doc.scrollHeight - doc.clientHeight
-      setProgress(scrollable > 0 ? Math.round((doc.scrollTop / scrollable) * 100) : 0)
-    }
-    window.addEventListener('scroll', updateProgress, {passive: true})
-    updateProgress()
-    return () => window.removeEventListener('scroll', updateProgress)
-  }, [])
-
   const hasToc = tocItems.length > 0
 
   return (
     <div className={`m3-container ${s.page}`}>
-      <ReadingProgress value={progress} />
 
       <header className={s.headerBlock}>
         <Link href="/notes" className={s.backLink}>
@@ -88,7 +74,7 @@ export default function NoteDetail({note, author = fallbackAuthor, newer, older,
         </article>
 
         {hasToc && (
-          <aside className={s.railCol} aria-label="笔记目录">
+          <aside className={`${s.railCol} ${s.tocRail}`} aria-label="笔记目录">
             <div className={s.railCard}>
               <h2 className={s.railTitle}>本页目录</h2>
               <Outline items={tocItems} density="compact" label="笔记目录" />

@@ -34,7 +34,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   const modeRef = useRef(resolvedMode)
   modeRef.current = resolvedMode
 
-  const progressRef = useRef(null)
   const ribbonCanvasRef = useRef(null)
   const heroStageRef = useRef(null)
   const heroVisualRef = useRef(null)
@@ -258,14 +257,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
 
     const updateScroll = () => {
       raf = 0
-      const doc = document.documentElement
-      const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight)
-      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll))
-
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`
-      }
-
       if (coverRef.current) {
         const rect = coverRef.current.getBoundingClientRect()
         const center = rect.top + rect.height * 0.5 - window.innerHeight * 0.5
@@ -332,11 +323,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
 
   return (
     <div className={s.page} data-apple-mode={resolvedMode}>
-      {/* Apple 48px 导航下方极细滚动进度光条 */}
-      <div className={s.progressTrack} aria-hidden="true">
-        <span ref={progressRef} className={s.progressFill} />
-      </div>
-
       {/* Band 1: Apple Keynote Hero + 60fps 流动丝绸光幕 */}
       <section className={s.heroBand}>
         <canvas ref={ribbonCanvasRef} className={s.ribbonCanvas} aria-hidden="true" />
