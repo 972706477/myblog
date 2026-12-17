@@ -43,10 +43,13 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
 
   const [projIdx, setProjIdx] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
-  const [isHoveringCarousel, setIsHoveringCarousel] = useState(false)
   const [activeTag, setActiveTag] = useState('全部')
   const [copiedPhone, setCopiedPhone] = useState(false)
   const touchStartXRef = useRef(null)
+  const carouselPausedRef = useRef(false)
+  const carouselElapsedRef = useRef(0)
+  const carouselProgressRef = useRef(null)
+  carouselPausedRef.current = isPaused
 
   const handleCopyPhone = async () => {
     try {
@@ -64,21 +67,54 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
 
   const goToProject = (index) => {
     if (!projectCount) return
+    carouselElapsedRef.current = 0
+    if (carouselProgressRef.current) {
+      carouselProgressRef.current.style.transform = 'scaleX(0)'
+    }
     setProjIdx(((index % projectCount) + projectCount) % projectCount)
   }
 
   const goPrevProject = () => goToProject(safeProjIdx - 1)
   const goNextProject = () => goToProject(safeProjIdx + 1)
 
-  // 自动轮播：多于 1 个项目、未手动暂停且未悬停时每 5.5 秒切换
+  // 用 rAF 统一驱动计时条和切页：悬停或暂停时定格在当前进度，移开后接着顺畅流转，不重置不闪烁
   useEffect(() => {
-    if (!hasMultipleProjects || isPaused || isHoveringCarousel) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const timer = window.setInterval(() => {
-      setProjIdx((prev) => (prev + 1) % projectCount)
-    }, 5500)
-    return () => window.clearInterval(timer)
-  }, [hasMultipleProjects, isPaused, isHoveringCarousel, projectCount, safeProjIdx])
+    if (!hasMultipleProjects) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) {
+      if (carouselProgressRef.current) {
+        carouselProgressRef.current.style.transform = 'scaleX(1)'
+      }
+      return
+    }
+
+    const DURATION = 5500
+    let rafId = 0
+    let lastTs = performance.now()
+
+    const tick = (now) => {
+      const dt = Math.min(now - lastTs, 64)
+      lastTs = now
+
+      if (!carouselPausedRef.current && !document.hidden) {
+        carouselElapsedRef.current += dt
+        if (carouselElapsedRef.current >= DURATION) {
+          carouselElapsedRef.current = 0
+          setProjIdx((prev) => (prev + 1) % projectCount)
+        }
+      }
+
+      if (carouselProgressRef.current) {
+        const ratio = Math.min(1, Math.max(0, carouselElapsedRef.current / DURATION))
+        carouselProgressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`
+      }
+
+      rafId = requestAnimationFrame(tick)
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [hasMultipleProjects, projectCount])
 
   const handleCarouselTouchStart = (e) => {
     touchStartXRef.current = e.touches[0]?.clientX ?? null
@@ -421,8 +457,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
           {projectCount > 0 && (
             <div
               className={s.carouselRoot}
-              onMouseEnter={() => setIsHoveringCarousel(true)}
-              onMouseLeave={() => setIsHoveringCarousel(false)}
               onTouchStart={handleCarouselTouchStart}
               onTouchEnd={handleCarouselTouchEnd}
               onKeyDown={(e) => {
@@ -520,8 +554,12 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
                           className={`${s.carouselDot} ${isActive ? s.carouselDotActive : ''}`}
                           onClick={() => goToProject(idx)}
                         >
-                          {isActive && !isPaused && !isHoveringCarousel && (
-                            <span key={safeProjIdx} className={s.carouselDotProgress} aria-hidden="true" />
+                          {isActive && (
+                            <span
+                              ref={carouselProgressRef}
+                              className={s.carouselDotProgress}
+                              aria-hidden="true"
+                            />
                           )}
                         </button>
                       )
