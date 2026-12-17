@@ -28,6 +28,7 @@ export default function MarkdownImport({content: existingContent, onImport, impo
   const picker = useRef(null)
   const [importedFile, setImportedFile] = useState('')
   const [missingImages, setMissingImages] = useState([])
+  const [localError, setLocalError] = useState('')
   const [dragging, setDragging] = useState(false)
   const busy = useRef(false)
 
@@ -35,6 +36,7 @@ export default function MarkdownImport({content: existingContent, onImport, impo
     if (busy.current || importing || saving) return
     busy.current = true
     setError('')
+    setLocalError('')
     setImporting(true)
     try {
       const files = await getFiles()
@@ -65,7 +67,9 @@ export default function MarkdownImport({content: existingContent, onImport, impo
       setImportedFile(file.name)
       setMissingImages(result.missing)
     } catch (error) {
-      setError(error instanceof TypeError ? '无法读取文件或连接服务器，请检查 UTF-8 编码和网络' : error.message)
+      const msg = error instanceof TypeError ? '无法读取文件或连接服务器，请检查 UTF-8 编码和网络' : error.message
+      setLocalError(msg)
+      setError(msg)
     } finally {
       busy.current = false
       setImporting(false)
@@ -109,6 +113,9 @@ export default function MarkdownImport({content: existingContent, onImport, impo
       </div>
       <div role="status">
         {importing ? '正在读取文章并上传图片…' : importedFile ? `已导入 ${importedFile}` : ''}
+        {!importing && localError && (
+          <p style={{margin: '6px 0 0', color: '#ff453a', fontSize: 13}}>{localError}</p>
+        )}
         {!importing && missingImages.length > 0 && (
           <p>未找到图片：{missingImages.join('、')}。请选择同时包含 Markdown 文件和这些图片的文件夹。</p>
         )}
