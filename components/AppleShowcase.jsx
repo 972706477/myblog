@@ -45,7 +45,18 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   const [isPaused, setIsPaused] = useState(false)
   const [isHoveringCarousel, setIsHoveringCarousel] = useState(false)
   const [activeTag, setActiveTag] = useState('全部')
+  const [copiedPhone, setCopiedPhone] = useState(false)
   const touchStartXRef = useRef(null)
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText('13425755092')
+      setCopiedPhone(true)
+      window.setTimeout(() => setCopiedPhone(false), 2000)
+    } catch {
+      // Clipboard API 不可用时静默忽略
+    }
+  }
 
   const projectCount = projects.length
   const safeProjIdx = projectCount > 0 ? projIdx % projectCount : 0
@@ -621,19 +632,63 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         </div>
       </section>
 
-      {/* Band 5: Minimal Apple Closing CTA */}
-      <section className={`${s.closingBand} ${s.reveal}`}>
+      {/* Band 5: Minimal Apple Closing CTA + Direct Contact */}
+      <section className={`${s.closingBand} ${s.reveal}`} id="contact">
         <div className={s.closingGlow} aria-hidden="true" />
         <div className={s.closingInner}>
           <h2>更多作品，持续更新中</h2>
           <p>{author?.name || 'FHH'} 的个人作品集与技术记录 · 欢迎进一步了解与交流</p>
-          <div className={s.heroCtaRow}>
-            <Link href="/about" className={s.appleBlueBtn}>
-              关于我与联系方式
-            </Link>
-            <Link href="/projects" className={s.appleLinkDark}>
-              浏览全部作品 <span aria-hidden="true">›</span>
-            </Link>
+
+          <div className={s.contactCard}>
+            <div className={s.contactLeft}>
+              <div className={s.contactIntro}>
+                <span className={s.contactKicker}>直接联系</span>
+                <h3>很高兴认识你</h3>
+                <p>项目交流、技术合作或简单问候，都欢迎随时联系。</p>
+              </div>
+
+              <div className={s.contactPhoneRow}>
+                <a className={s.contactPhoneLink} href="tel:13425755092" aria-label="拨打电话 13425755092">
+                  <span className={s.contactPhoneIcon} aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </span>
+                  <span className={s.contactPhoneMeta}>
+                    <small>电话联系</small>
+                    <strong>134 2575 5092</strong>
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  className={s.contactCopyBtn}
+                  onClick={handleCopyPhone}
+                >
+                  {copiedPhone ? '已复制' : '复制号码'}
+                </button>
+              </div>
+
+              <div className={s.contactLinks}>
+                <Link href="/about" className={s.appleLinkDarkSm}>
+                  了解更多关于我 <span aria-hidden="true">›</span>
+                </Link>
+                <Link href="/projects" className={s.appleLinkDarkSm}>
+                  浏览全部作品 <span aria-hidden="true">›</span>
+                </Link>
+              </div>
+            </div>
+
+            <figure className={s.contactQr}>
+              <div className={s.contactQrFrame}>
+                <img
+                  src="/images/wechat-qr.png"
+                  alt="我的微信二维码，使用微信扫一扫添加好友"
+                  width="156"
+                  height="156"
+                />
+              </div>
+              <figcaption>微信扫一扫 · 添加好友</figcaption>
+            </figure>
           </div>
         </div>
       </section>

@@ -1927,6 +1927,227 @@
   background: #1d1d1f;
 }
 
+/* Closing Direct Contact Card */
+.contactCard {
+  margin: 36px auto 0;
+  max-width: 720px;
+  padding: 28px 32px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+  text-align: left;
+}
+
+.contactLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.contactIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contactKicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #2997ff;
+}
+
+.contactIntro h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f5f5f7;
+}
+
+.contactIntro p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #a1a1a6;
+}
+
+.contactPhoneRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.contactPhoneLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: inherit;
+}
+
+.contactPhoneIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(0, 113, 227, 0.18);
+  color: #2997ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contactPhoneMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contactPhoneMeta small {
+  font-size: 12px;
+  color: #86868b;
+}
+
+.contactPhoneMeta strong {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #f5f5f7;
+}
+
+.contactCopyBtn {
+  padding: 7px 14px;
+  border-radius: 980px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f5f7;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.contactCopyBtn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: scale(1.03);
+}
+
+.contactLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.contactQr {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.contactQrFrame {
+  padding: 10px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.contactQrFrame img {
+  display: block;
+  width: 152px;
+  height: 152px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.contactQr figcaption {
+  font-size: 12px;
+  font-weight: 500;
+  color: #a1a1a6;
+}
+
+.page[data-apple-mode="light"] .contactCard {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.05);
+}
+
+.page[data-apple-mode="light"] .contactIntro h3,
+.page[data-apple-mode="light"] .contactPhoneMeta strong {
+  color: #1d1d1f;
+}
+
+.page[data-apple-mode="light"] .contactIntro p,
+.page[data-apple-mode="light"] .contactQr figcaption {
+  color: #6e6e73;
+}
+
+.page[data-apple-mode="light"] .contactPhoneRow {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.page[data-apple-mode="light"] .contactPhoneIcon {
+  background: rgba(0, 113, 227, 0.1);
+  color: #0066cc;
+}
+
+.page[data-apple-mode="light"] .contactCopyBtn {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #1d1d1f;
+}
+
+.page[data-apple-mode="light"] .contactCopyBtn:hover {
+  background: #e8e8ed;
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+.page[data-apple-mode="light"] .contactQrFrame {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 680px) {
+  .contactCard {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .contactPhoneRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contactPhoneLink {
+    justify-content: center;
+  }
+
+  .contactLinks {
+    justify-content: center;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .carouselTrack {
     transition: none;
