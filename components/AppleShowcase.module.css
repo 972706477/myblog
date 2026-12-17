@@ -93,10 +93,6 @@
 
 
 
-.page[data-apple-mode="light"] .stageFloor {
-  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.14), transparent);
-}
-
 .page[data-apple-mode="light"] .sectionTitleDark,
 .page[data-apple-mode="light"] .bentoHeroText h3,
 .page[data-apple-mode="light"] .closingInner h2 {
@@ -631,10 +627,6 @@
   pointer-events: none;
   z-index: 1;
   animation: shadowBreathe 4.6s ease-in-out infinite;
-}
-
-.stageFloor {
-  background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.14), transparent);
 }
 
 .page[data-apple-mode="light"] .sectionTitleDark,
@@ -1190,14 +1182,6 @@
   z-index: 1;
 }
 
-.stageFloor {
-  position: absolute;
-  bottom: 18px;
-  width: min(640px, 92%);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-}
-
 /* Shared Full-Bleed Band Container */
 .bandWrap {
   width: 100%;
@@ -1549,6 +1533,33 @@
   justify-content: space-between;
   font-size: 13px;
   color: #6e6e73;
+}
+
+.noteProjectRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.noteProjectBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: 980px;
+  background: rgba(0, 113, 227, 0.1);
+  border: 1px solid rgba(0, 113, 227, 0.18);
+  color: #0066cc;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.noteProjectName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .noteCard h3 {

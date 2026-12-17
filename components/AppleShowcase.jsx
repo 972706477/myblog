@@ -91,6 +91,11 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     [notes]
   )
 
+  const projectBySlug = useMemo(
+    () => new Map(projects.map((p) => [p.slug, p])),
+    [projects]
+  )
+
   // 从真实数据库笔记中动态提取高频标签
   const allTags = useMemo(() => {
     const counts = new Map()
@@ -333,7 +338,6 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
               </div>
             </div>
             <div className={s.stageShadow} aria-hidden="true" />
-            <div className={s.stageFloor} aria-hidden="true" />
           </div>
         </div>
       </section>
@@ -568,29 +572,51 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
           )}
 
           <div className={s.notesGrid}>
-            {visibleNotes.map((n, idx) => (
-              <Link
-                key={n.slug}
-                href={`/notes/${n.slug}`}
-                className={s.noteCard}
-                style={{'--delay': `${idx * 65}ms`}}
-              >
-                <div className={s.noteMetaTop}>
-                  <time>{String(n.date ?? '').slice(0, 10)}</time>
-                  <span>{n.readingTime} 分钟阅读</span>
-                </div>
-                <h3>{n.title}</h3>
-                <p>{n.excerpt}</p>
-                <div className={s.noteCardFoot}>
-                  <div className={s.noteTags}>
-                    {(n.tags ?? []).slice(0, 3).map((tag) => (
-                      <span key={tag}>{tag}</span>
-                    ))}
+            {visibleNotes.map((n, idx) => {
+              const linkedProjects = (n.relatedProjectSlugs ?? [])
+                .map((slug) => projectBySlug.get(slug))
+                .filter(Boolean)
+              return (
+                <Link
+                  key={n.slug}
+                  href={`/notes/${encodeURIComponent(n.slug)}`}
+                  className={s.noteCard}
+                  style={{'--delay': `${idx * 65}ms`}}
+                >
+                  <div className={s.noteMetaTop}>
+                    <time>{String(n.date ?? '').slice(0, 10)}</time>
+                    <span>{n.readingTime} 分钟阅读</span>
                   </div>
-                  <span className={s.readMore}>阅读全文 ›</span>
-                </div>
-              </Link>
-            ))}
+                  {linkedProjects.length > 0 && (
+                    <div className={s.noteProjectRow} aria-label="关联项目">
+                      {linkedProjects.map((project) => (
+                        <span key={project.slug} className={s.noteProjectBadge} title={`关联项目：${project.name}`}>
+                          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true">
+                            <path
+                              d="M2.25 4.75A1.5 1.5 0 013.75 3.25h2.6a1.5 1.5 0 011.06.44l.65.65c.28.28.66.44 1.06.44h3.13a1.5 1.5 0 011.5 1.5v5a1.5 1.5 0 01-1.5 1.5h-8.5a1.5 1.5 0 01-1.5-1.5v-6.5z"
+                              stroke="currentColor"
+                              strokeWidth="1.4"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          <span className={s.noteProjectName}>{project.name}</span>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <h3>{n.title}</h3>
+                  <p>{n.excerpt}</p>
+                  <div className={s.noteCardFoot}>
+                    <div className={s.noteTags}>
+                      {(n.tags ?? []).slice(0, 3).map((tag) => (
+                        <span key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                    <span className={s.readMore}>阅读全文 ›</span>
+                  </div>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>
