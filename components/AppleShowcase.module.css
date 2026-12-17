@@ -2135,6 +2135,51 @@
   }
 }
 
+/* Performance overrides: GPU-friendly blur & zero scroll jank */
+.ribbonCanvas {
+  filter: blur(26px);
+  transform: translate3d(0, 0, 0) scale(1.06);
+  will-change: transform;
+}
+
+.stageGlow {
+  width: 460px;
+  height: 280px;
+  filter: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(56, 189, 248, 0.24) 0%,
+    rgba(0, 113, 227, 0.11) 38%,
+    rgba(0, 113, 227, 0.03) 60%,
+    transparent 76%
+  );
+}
+
+.crystalModel {
+  filter: none;
+}
+
+.closingGlow {
+  width: 680px;
+  height: 340px;
+  filter: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 113, 227, 0.18) 0%,
+    rgba(0, 113, 227, 0.06) 44%,
+    transparent 74%
+  );
+}
+
+.page[data-apple-mode="light"] .closingGlow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 113, 227, 0.09) 0%,
+    rgba(0, 113, 227, 0.03) 44%,
+    transparent 74%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   .carouselTrack {
     transition: none;

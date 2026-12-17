@@ -34,6 +34,8 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   const modeRef = useRef(resolvedMode)
   modeRef.current = resolvedMode
 
+  const heroBandRef = useRef(null)
+  const carouselSectionRef = useRef(null)
   const ribbonCanvasRef = useRef(null)
   const heroStageRef = useRef(null)
   const heroVisualRef = useRef(null)
@@ -76,7 +78,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   const goPrevProject = () => goToProject(safeProjIdx - 1)
   const goNextProject = () => goToProject(safeProjIdx + 1)
 
-  // 用 rAF 统一驱动计时条和切页：悬停或暂停时定格在当前进度，移开后接着顺畅流转，不重置不闪烁
+  // 用 rAF 统一驱动计时条和切页：仅在轮播区进入视口时运行，不在首屏或视口外空转
   useEffect(() => {
     if (!hasMultipleProjects) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -90,8 +92,11 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     const DURATION = 5500
     let rafId = 0
     let lastTs = performance.now()
+    let inView = false
 
     const tick = (now) => {
+      rafId = 0
+      if (!inView) return
       const dt = Math.min(now - lastTs, 64)
       lastTs = now
 
@@ -111,8 +116,37 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
       rafId = requestAnimationFrame(tick)
     }
 
-    rafId = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(rafId)
+    const start = () => {
+      if (inView && !rafId) {
+        lastTs = performance.now()
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+
+    const section = carouselSectionRef.current
+    let io
+    if (section && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          inView = Boolean(entries[0]?.isIntersecting)
+          if (inView) start()
+          else if (rafId) {
+            cancelAnimationFrame(rafId)
+            rafId = 0
+          }
+        },
+        {rootMargin: '120px 0px'}
+      )
+      io.observe(section)
+    } else {
+      inView = true
+      start()
+    }
+
+    return () => {
+      io?.disconnect()
+      if (rafId) cancelAnimationFrame(rafId)
+    }
   }, [hasMultipleProjects, projectCount])
 
   const handleCarouselTouchStart = (e) => {
@@ -165,7 +199,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     return filtered.slice(0, 6)
   }, [sortedNotes, activeTag])
 
-  // 1. 60fps Apple Keynote 流动丝绸光幕 Canvas（随明暗模式与鼠标柔和流动）
+  // 1. 轻量级流动丝绸光幕 Canvas（低分辨率渲染 + CSS GPU 模糊 + ~30fps + 滚出首屏自动暂停）
   useEffect(() => {
     const canvas = ribbonCanvasRef.current
     if (!canvas) return
@@ -177,79 +211,124 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     let h = 0
     let rafId = 0
     let t = 0
+    let inView = true
+    let lastDraw = 0
+    const FRAME_INTERVAL = 1000 / 30
     const mouse = {x: 0, y: 0, tx: 0, ty: 0}
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect()
-      w = rect.width
-      h = rect.height
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = Math.round(w * dpr)
-      canvas.height = Math.round(h * dpr)
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      // 丝绸光幕本身由 CSS 硬件模糊，内部仅需极低分辨率即可丝滑呈现，极大降低老电脑开销
+      const scale = Math.min(0.35, 420 / Math.max(1, rect.width))
+      w = Math.max(160, Math.round(rect.width * scale))
+      h = Math.max(96, Math.round(rect.height * scale))
+      canvas.width = w
+      canvas.height = h
     }
 
     const onMove = (e) => {
+      if (!inView) return
       mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2
       mouse.ty = (e.clientY / window.innerHeight - 0.5) * 2
     }
 
     resize()
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', resize, {passive: true})
     window.addEventListener('pointermove', onMove, {passive: true})
 
     const ribbons = [
-      {amp: 46, freq: 1.5, speed: 0.55, offset: 0.56, width: 110, dark: 'rgba(0, 113, 227, 0.22)', light: 'rgba(0, 113, 227, 0.12)'},
-      {amp: 36, freq: 2.1, speed: 0.72, offset: 0.62, width: 76, dark: 'rgba(106, 196, 255, 0.2)', light: 'rgba(56, 189, 248, 0.14)'},
-      {amp: 30, freq: 1.8, speed: 0.42, offset: 0.52, width: 64, dark: 'rgba(167, 139, 250, 0.16)', light: 'rgba(99, 102, 241, 0.1)'},
+      {amp: 0.08, freq: 1.5, speed: 0.55, offset: 0.56, width: 0.19, dark: 'rgba(0, 113, 227, 0.24)', light: 'rgba(0, 113, 227, 0.14)'},
+      {amp: 0.065, freq: 2.1, speed: 0.72, offset: 0.62, width: 0.13, dark: 'rgba(106, 196, 255, 0.22)', light: 'rgba(56, 189, 248, 0.16)'},
+      {amp: 0.055, freq: 1.8, speed: 0.42, offset: 0.52, width: 0.11, dark: 'rgba(167, 139, 250, 0.18)', light: 'rgba(99, 102, 241, 0.12)'},
     ]
 
-    const draw = () => {
-      if (w > 0 && h > 0) {
-        mouse.x += (mouse.tx - mouse.x) * 0.05
-        mouse.y += (mouse.ty - mouse.y) * 0.05
-        ctx.clearRect(0, 0, w, h)
+    const renderFrame = () => {
+      if (w <= 0 || h <= 0) return
+      mouse.x += (mouse.tx - mouse.x) * 0.06
+      mouse.y += (mouse.ty - mouse.y) * 0.06
+      ctx.clearRect(0, 0, w, h)
 
-        const isDark = modeRef.current === 'dark'
-        ctx.save()
-        ctx.filter = 'blur(26px)'
+      const isDark = modeRef.current === 'dark'
+      const step = Math.max(12, Math.round(w / 18))
 
-        ribbons.forEach((rb, idx) => {
-          ctx.beginPath()
-          const baseY = h * rb.offset + mouse.y * (18 + idx * 8)
-          for (let x = -40; x <= w + 40; x += 28) {
-            const nx = x / w
-            const wave =
-              Math.sin(nx * Math.PI * rb.freq + t * rb.speed + idx * 1.4 + mouse.x * 0.6) * rb.amp +
-              Math.cos(nx * Math.PI * 2.6 - t * rb.speed * 0.6) * (rb.amp * 0.35)
-            const y = baseY + wave
-            if (x === -40) ctx.moveTo(x, y)
-            else ctx.lineTo(x, y)
-          }
-          ctx.strokeStyle = isDark ? rb.dark : rb.light
-          ctx.lineWidth = rb.width
-          ctx.lineCap = 'round'
-          ctx.stroke()
-        })
+      ribbons.forEach((rb, idx) => {
+        ctx.beginPath()
+        const baseY = h * rb.offset + mouse.y * h * (0.03 + idx * 0.012)
+        const ampPx = h * rb.amp
+        for (let x = -step; x <= w + step; x += step) {
+          const nx = x / w
+          const wave =
+            Math.sin(nx * Math.PI * rb.freq + t * rb.speed + idx * 1.4 + mouse.x * 0.6) * ampPx +
+            Math.cos(nx * Math.PI * 2.6 - t * rb.speed * 0.6) * (ampPx * 0.35)
+          const y = baseY + wave
+          if (x === -step) ctx.moveTo(x, y)
+          else ctx.lineTo(x, y)
+        }
+        ctx.strokeStyle = isDark ? rb.dark : rb.light
+        ctx.lineWidth = Math.max(12, h * rb.width)
+        ctx.lineCap = 'round'
+        ctx.stroke()
+      })
+    }
 
-        ctx.restore()
+    const loop = (now) => {
+      rafId = 0
+      if (!inView || document.hidden) return
+      if (now - lastDraw >= FRAME_INTERVAL) {
+        lastDraw = now
+        t += 0.024
+        renderFrame()
       }
+      rafId = requestAnimationFrame(loop)
+    }
 
-      if (!reduced) {
-        t += 0.014
-        rafId = requestAnimationFrame(draw)
+    const start = () => {
+      if (!reduced && inView && !document.hidden && !rafId) {
+        rafId = requestAnimationFrame(loop)
       }
     }
 
-    draw()
+    renderFrame()
+
+    const hero = heroBandRef.current
+    let io
+    if (hero && 'IntersectionObserver' in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          inView = Boolean(entries[0]?.isIntersecting)
+          if (inView) start()
+          else if (rafId) {
+            cancelAnimationFrame(rafId)
+            rafId = 0
+          }
+        },
+        {rootMargin: '80px 0px'}
+      )
+      io.observe(hero)
+    } else {
+      start()
+    }
+
+    const onVisibility = () => {
+      if (document.hidden && rafId) {
+        cancelAnimationFrame(rafId)
+        rafId = 0
+      } else {
+        start()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+
     return () => {
+      io?.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
       if (rafId) cancelAnimationFrame(rafId)
       window.removeEventListener('resize', resize)
       window.removeEventListener('pointermove', onMove)
     }
   }, [])
 
-  // 2. 滚动驱动：顶部进度细线 + Hero 晶体缩放 + 封面视差
+  // 2. 滚动驱动：封面视差（仅封面在视口附近时计算）
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) return
@@ -259,6 +338,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
       raf = 0
       if (coverRef.current) {
         const rect = coverRef.current.getBoundingClientRect()
+        if (rect.bottom < -60 || rect.top > window.innerHeight + 60) return
         const center = rect.top + rect.height * 0.5 - window.innerHeight * 0.5
         const shift = Math.max(-22, Math.min(22, center * -0.045))
         coverRef.current.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`
@@ -281,14 +361,30 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   useEffect(() => {
     const canvas = crystalRef.current
     const stage = heroStageRef.current
-    if (!canvas || !stage || !canvas.getContext('webgl2', {alpha: true, antialias: true})) return
+    if (!canvas || !stage) return
     let active = true
     let dispose
-    import('@/lib/crystal').then(({mountCrystal}) => {
-      if (active) dispose = mountCrystal(canvas, stage)
-    }).catch(() => { /* Keep the original artwork when WebGL is unavailable. */ })
+
+    // 空闲时再加载 3D 水晶 WebGL，避免首屏加载时与文字/排版抢占主线程
+    const mount = () => {
+      if (!active || !canvas.getContext('webgl2', {alpha: true, antialias: true})) return
+      import('@/lib/crystal').then(({mountCrystal}) => {
+        if (active) dispose = mountCrystal(canvas, stage)
+      }).catch(() => { /* Keep the original artwork when WebGL is unavailable. */ })
+    }
+
+    let idleId = 0
+    let timerId = 0
+    if ('requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(mount, {timeout: 450})
+    } else {
+      timerId = window.setTimeout(mount, 160)
+    }
+
     return () => {
       active = false
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
+      if (timerId) window.clearTimeout(timerId)
       dispose?.()
     }
   }, [])
@@ -323,8 +419,8 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
 
   return (
     <div className={s.page} data-apple-mode={resolvedMode}>
-      {/* Band 1: Apple Keynote Hero + 60fps 流动丝绸光幕 */}
-      <section className={s.heroBand}>
+      {/* Band 1: Apple Keynote Hero + 轻量级流动丝绸光幕 */}
+      <section ref={heroBandRef} className={s.heroBand}>
         <canvas ref={ribbonCanvasRef} className={s.ribbonCanvas} aria-hidden="true" />
 
         <div className={s.heroInner}>
@@ -402,7 +498,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
       </section>
 
       {/* Band 3: Featured Project Carousel (100% 真实数据库项目轮播) */}
-      <section className={`${s.darkBand} ${s.reveal}`} aria-roledescription="carousel" aria-label="精选作品轮播">
+      <section ref={carouselSectionRef} className={`${s.darkBand} ${s.reveal}`} aria-roledescription="carousel" aria-label="精选作品轮播">
         <div className={s.bandWrap}>
           <div className={s.sectionHeaderDark}>
             <div>
