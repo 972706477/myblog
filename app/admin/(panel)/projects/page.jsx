@@ -50,7 +50,7 @@ export default function ProjectList() {
       header: '项目',
       width: proportional(2, {minWidth: 200}),
       renderCell: (row) => (
-        <Link href={`/admin/projects/${row.slug}`}>
+        <Link href={`/admin/projects/${encodeURIComponent(row.slug)}`}>
           <Stack gap={1}>
             <Text type="label">{row.name}</Text>
             <Text type="supporting" maxLines={1}>
@@ -97,7 +97,7 @@ export default function ProjectList() {
       width: pixel(150),
       renderCell: (row) => (
         <HStack gap={1}>
-          <Button label="编辑" size="sm" variant="ghost" onClick={() => router.push(`/admin/projects/${row.slug}`)} />
+          <Button label="编辑" size="sm" variant="ghost" onClick={() => router.push(`/admin/projects/${encodeURIComponent(row.slug)}`)} />
           <Button label="删除" size="sm" variant="ghost" onClick={() => setDeleting(row)} />
         </HStack>
       ),

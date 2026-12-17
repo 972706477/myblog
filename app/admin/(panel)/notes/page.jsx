@@ -44,7 +44,7 @@ export default function NoteList() {
       header: '标题',
       width: proportional(2, {minWidth: 200}),
       renderCell: (row) => (
-        <Link href={`/admin/notes/${row.slug}`}>
+        <Link href={`/admin/notes/${encodeURIComponent(row.slug)}`}>
           <Stack gap={1}>
             <Text type="label">{row.title}</Text>
             <Text type="supporting" maxLines={1}>
@@ -84,7 +84,7 @@ export default function NoteList() {
       width: pixel(150),
       renderCell: (row) => (
         <HStack gap={1}>
-          <Button label="编辑" size="sm" variant="ghost" onClick={() => router.push(`/admin/notes/${row.slug}`)} />
+          <Button label="编辑" size="sm" variant="ghost" onClick={() => router.push(`/admin/notes/${encodeURIComponent(row.slug)}`)} />
           <Button label="删除" size="sm" variant="ghost" onClick={() => setDeleting(row)} />
         </HStack>
       ),
