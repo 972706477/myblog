@@ -39,7 +39,12 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   const heroVisualRef = useRef(null)
   const heroGlowRef = useRef(null)
 
-  const [projIdx, setProjIdx] = useState(0)
+  const projectCount = projects.length
+  const hasMultipleProjects = projectCount > 1
+
+  // 无缝单向循环轨道：[克隆最后一张, ...projects, 克隆第一张]，真实项目对应索引 1..projectCount
+  const [trackIdx, setTrackIdx] = useState(hasMultipleProjects ? 1 : 0)
+  const [trackAnimated, setTrackAnimated] = useState(true)
   const [isPaused, setIsPaused] = useState(false)
   const [activeTag, setActiveTag] = useState('全部')
   const [copiedPhone, setCopiedPhone] = useState(false)
@@ -59,23 +64,71 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
     }
   }
 
-  const projectCount = projects.length
-  const safeProjIdx = projectCount > 0 ? projIdx % projectCount : 0
-  const hasMultipleProjects = projectCount > 1
+  const safeProjIdx = projectCount > 0
+    ? hasMultipleProjects
+      ? (((trackIdx - 1) % projectCount) + projectCount) % projectCount
+      : 0
+    : 0
 
-  const goToProject = (index) => {
-    if (!projectCount) return
+  const carouselSlides = useMemo(() => {
+    if (!hasMultipleProjects) return projects.map((project, idx) => ({project, key: `${project.slug || idx}-0`, realIdx: idx}))
+    return [
+      {project: projects[projectCount - 1], key: `${projects[projectCount - 1].slug || 'last'}-clone-start`, realIdx: projectCount - 1},
+      ...projects.map((project, idx) => ({project, key: `${project.slug || idx}-real-${idx}`, realIdx: idx})),
+      {project: projects[0], key: `${projects[0].slug || 'first'}-clone-end`, realIdx: 0},
+    ]
+  }, [projects, projectCount, hasMultipleProjects])
+
+  const resetCarouselTimer = () => {
     carouselElapsedRef.current = 0
     if (carouselProgressRef.current) {
       carouselProgressRef.current.style.transform = 'scaleX(0)'
     }
-    setProjIdx(((index % projectCount) + projectCount) % projectCount)
   }
 
-  const goPrevProject = () => goToProject(safeProjIdx - 1)
-  const goNextProject = () => goToProject(safeProjIdx + 1)
+  const goToProject = (index) => {
+    if (!projectCount) return
+    resetCarouselTimer()
+    const normalized = ((index % projectCount) + projectCount) % projectCount
+    setTrackAnimated(true)
+    setTrackIdx(hasMultipleProjects ? normalized + 1 : 0)
+  }
 
-  // 用 rAF 统一驱动计时条和切页：仅在轮播区进入视口时运行，不在首屏或视口外空转
+  const goPrevProject = () => {
+    if (!hasMultipleProjects) return
+    resetCarouselTimer()
+    setTrackAnimated(true)
+    setTrackIdx((prev) => (prev <= 0 ? projectCount - 1 : prev - 1))
+  }
+
+  const goNextProject = () => {
+    if (!hasMultipleProjects) return
+    resetCarouselTimer()
+    setTrackAnimated(true)
+    setTrackIdx((prev) => (prev >= projectCount + 1 ? 2 : prev + 1))
+  }
+
+  const handleTrackTransitionEnd = (e) => {
+    if (e.target !== e.currentTarget || e.propertyName !== 'transform' || !hasMultipleProjects) return
+    if (trackIdx === projectCount + 1) {
+      setTrackAnimated(false)
+      setTrackIdx(1)
+    } else if (trackIdx === 0) {
+      setTrackAnimated(false)
+      setTrackIdx(projectCount)
+    }
+  }
+
+  // 瞬移归位后下一帧恢复平滑过渡
+  useEffect(() => {
+    if (trackAnimated) return
+    const id = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setTrackAnimated(true))
+    })
+    return () => cancelAnimationFrame(id)
+  }, [trackAnimated])
+
+  // 用 rAF 统一驱动计时条和单向切页：仅在轮播区进入视口时运行，永远同向无缝循环
   useEffect(() => {
     if (!hasMultipleProjects) return
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -101,7 +154,8 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         carouselElapsedRef.current += dt
         if (carouselElapsedRef.current >= DURATION) {
           carouselElapsedRef.current = 0
-          setProjIdx((prev) => (prev + 1) % projectCount)
+          setTrackAnimated(true)
+          setTrackIdx((prev) => (prev >= projectCount + 1 ? 2 : prev + 1))
         }
       }
 
@@ -242,11 +296,86 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
 
   return (
     <div className={s.page} data-apple-mode={resolvedMode}>
-      {/* Band 1: Apple Keynote Hero + GPU 合成层流动柔光幕（保留流动效果且零模糊滤镜开销） */}
+      {/* Band 1: Apple Keynote Hero + 纯 GPU 合成层无缝流动丝绸光幕 */}
       <section className={s.heroBand}>
         <div className={s.heroAmbient} aria-hidden="true">
-          <span className={`${s.ambientRibbon} ${s.ambientRibbonA}`} />
-          <span className={`${s.ambientRibbon} ${s.ambientRibbonB}`} />
+          <svg
+            className={`${s.silkWave} ${s.silkWave1}`}
+            viewBox="0 0 2400 320"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="silkGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#0071e3" stopOpacity="0.24" />
+                <stop offset="35%" stopColor="#38bdf8" stopOpacity="0.34" />
+                <stop offset="70%" stopColor="#6366f1" stopOpacity="0.24" />
+                <stop offset="100%" stopColor="#0071e3" stopOpacity="0.24" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 160 Q 300 50, 600 160 T 1200 160 Q 1500 50, 1800 160 T 2400 160"
+              fill="none"
+              stroke="url(#silkGrad1)"
+              strokeWidth="92"
+              strokeLinecap="round"
+            />
+            <path
+              d="M0 160 Q 300 50, 600 160 T 1200 160 Q 1500 50, 1800 160 T 2400 160"
+              fill="none"
+              stroke="url(#silkGrad1)"
+              strokeWidth="42"
+              strokeLinecap="round"
+              opacity="0.7"
+            />
+          </svg>
+          <svg
+            className={`${s.silkWave} ${s.silkWave2}`}
+            viewBox="0 0 2400 320"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="silkGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.2" />
+                <stop offset="50%" stopColor="#818cf8" stopOpacity="0.3" />
+                <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.2" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 175 Q 300 275, 600 175 T 1200 175 Q 1500 275, 1800 175 T 2400 175"
+              fill="none"
+              stroke="url(#silkGrad2)"
+              strokeWidth="76"
+              strokeLinecap="round"
+            />
+            <path
+              d="M0 175 Q 300 275, 600 175 T 1200 175 Q 1500 275, 1800 175 T 2400 175"
+              fill="none"
+              stroke="url(#silkGrad2)"
+              strokeWidth="30"
+              strokeLinecap="round"
+              opacity="0.75"
+            />
+          </svg>
+          <svg
+            className={`${s.silkWave} ${s.silkWave3}`}
+            viewBox="0 0 2400 320"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="silkGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#60a5fa" stopOpacity="0.16" />
+                <stop offset="50%" stopColor="#a78bfa" stopOpacity="0.24" />
+                <stop offset="100%" stopColor="#60a5fa" stopOpacity="0.16" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 150 Q 300 85, 600 150 T 1200 150 Q 1500 85, 1800 150 T 2400 150"
+              fill="none"
+              stroke="url(#silkGrad3)"
+              strokeWidth="58"
+              strokeLinecap="round"
+            />
+          </svg>
         </div>
 
         <div className={s.heroInner}>
@@ -377,14 +506,18 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
               <div className={s.carouselViewport}>
                 <div
                   className={s.carouselTrack}
-                  style={{transform: `translate3d(-${safeProjIdx * 100}%, 0, 0)`}}
+                  style={{
+                    transform: `translate3d(-${trackIdx * 100}%, 0, 0)`,
+                    transition: trackAnimated ? undefined : 'none',
+                  }}
+                  onTransitionEnd={handleTrackTransitionEnd}
                 >
-                  {projects.map((project, idx) => {
-                    const isActive = idx === safeProjIdx
+                  {carouselSlides.map(({project, key}, slideIdx) => {
+                    const isActive = slideIdx === trackIdx
                     const projectHref = `/projects/${encodeURIComponent(project.slug)}`
                     return (
                       <div
-                        key={project.slug || `${project.name}-${idx}`}
+                        key={key}
                         className={s.carouselSlide}
                         aria-hidden={!isActive}
                       >

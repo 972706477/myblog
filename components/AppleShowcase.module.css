@@ -2150,56 +2150,53 @@
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  opacity: 0.95;
 }
 
-.ambientRibbon {
+.page[data-apple-mode="light"] .heroAmbient {
+  opacity: 0.72;
+}
+
+.silkWave {
   position: absolute;
-  inset: -12% -10%;
+  left: 0;
+  width: 200%;
+  height: 360px;
   pointer-events: none;
+  filter: blur(16px);
   will-change: transform;
 }
 
-.ambientRibbonA {
-  background:
-    radial-gradient(ellipse 52% 34% at 28% 58%, rgba(0, 113, 227, 0.22), transparent 72%),
-    radial-gradient(ellipse 46% 30% at 72% 48%, rgba(167, 139, 250, 0.14), transparent 72%);
-  animation: ambientDriftA 14s ease-in-out infinite alternate;
+.silkWave1 {
+  top: 34%;
+  animation: silkFlowLeft 16s linear infinite;
 }
 
-.ambientRibbonB {
-  background:
-    radial-gradient(ellipse 50% 32% at 68% 64%, rgba(106, 196, 255, 0.18), transparent 70%),
-    radial-gradient(ellipse 42% 28% at 34% 46%, rgba(56, 189, 248, 0.12), transparent 70%);
-  animation: ambientDriftB 18s ease-in-out infinite alternate;
+.silkWave2 {
+  top: 40%;
+  animation: silkFlowRight 22s linear infinite;
 }
 
-.page[data-apple-mode="light"] .ambientRibbonA {
-  background:
-    radial-gradient(ellipse 52% 34% at 28% 58%, rgba(0, 113, 227, 0.11), transparent 72%),
-    radial-gradient(ellipse 46% 30% at 72% 48%, rgba(99, 102, 241, 0.09), transparent 72%);
+.silkWave3 {
+  top: 28%;
+  animation: silkFlowLeft 28s linear infinite;
 }
 
-.page[data-apple-mode="light"] .ambientRibbonB {
-  background:
-    radial-gradient(ellipse 50% 32% at 68% 64%, rgba(56, 189, 248, 0.13), transparent 70%),
-    radial-gradient(ellipse 42% 28% at 34% 46%, rgba(0, 113, 227, 0.08), transparent 70%);
-}
-
-@keyframes ambientDriftA {
+@keyframes silkFlowLeft {
   from {
-    transform: translate3d(-3%, -2%, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(3%, 2.5%, 0) scale(1.04);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-@keyframes ambientDriftB {
+@keyframes silkFlowRight {
   from {
-    transform: translate3d(3%, 2%, 0) scale(1.03);
+    transform: translate3d(-50%, 0, 0);
   }
   to {
-    transform: translate3d(-3.5%, -2%, 0) scale(0.98);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -2285,6 +2282,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .silkWave {
+    animation: none;
+  }
+
   .carouselTrack {
     transition: none;
   }
