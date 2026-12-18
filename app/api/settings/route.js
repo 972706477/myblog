@@ -1,3 +1,4 @@
+import {revalidateTag} from 'next/cache'
 import {NextResponse} from 'next/server'
 import {isAuthed} from '@/lib/auth'
 import * as db from '@/lib/db'
@@ -27,6 +28,7 @@ export async function PUT(request) {
       authorName: body.authorName ?? 'Alex',
       authorBio: body.authorBio ?? '',
     })
+    revalidateTag('home')
     return NextResponse.json(saved)
   } catch (error) {
     return NextResponse.json({error: error.message}, {status: 400})

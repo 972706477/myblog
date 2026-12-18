@@ -6,23 +6,11 @@
  * 所以 7 套可以同时引入，切换主题时由 <Theme> 组件切换属性即可。
  */
 @import '@astryxdesign/theme-neutral/fonts.css';
-@import '@astryxdesign/theme-butter/fonts.css';
-@import '@astryxdesign/theme-chocolate/fonts.css';
-@import '@astryxdesign/theme-matcha/fonts.css';
-@import '@astryxdesign/theme-stone/fonts.css';
-@import '@astryxdesign/theme-gothic/fonts.css';
-@import '@astryxdesign/theme-y2k/fonts.css';
 
 @import '@astryxdesign/core/reset.css';
 @import '@astryxdesign/core/astryx.css';
 
 @import '@astryxdesign/theme-neutral/theme.css';
-@import '@astryxdesign/theme-butter/theme.css';
-@import '@astryxdesign/theme-chocolate/theme.css';
-@import '@astryxdesign/theme-matcha/theme.css';
-@import '@astryxdesign/theme-stone/theme.css';
-@import '@astryxdesign/theme-gothic/theme.css';
-@import '@astryxdesign/theme-y2k/theme.css';
 
 /* 这几份样式表不会设置正文字体，需要我们在 body 上指定 */
 html {

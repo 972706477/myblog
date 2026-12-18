@@ -4,7 +4,8 @@ import {createContext, useContext, useEffect, useState} from 'react'
 import Link from 'next/link'
 import {Theme} from '@astryxdesign/core/theme'
 import {LinkProvider} from '@astryxdesign/core/Link'
-import {themeMap} from '@/themes.js'
+import {neutralTheme} from '@astryxdesign/theme-neutral/built'
+import {themeLoaders} from '@/themes.js'
 
 const ThemeContext = createContext(null)
 
@@ -32,6 +33,18 @@ export function Providers({children}) {
     return () => mq.removeEventListener('change', sync)
   }, [])
 
+  const [loaded, setLoaded] = useState(null)
+  useEffect(() => {
+    if (!Object.hasOwn(themeLoaders, themeName)) return
+    let active = true
+    themeLoaders[themeName]().then(({default: theme}) => {
+      if (active) setLoaded({name: themeName, theme})
+    }).catch(() => {
+      if (active) setThemeName('neutral')
+    })
+    return () => { active = false }
+  }, [themeName])
+
   const resolvedMode = mode === 'dark' ? 'dark' : mode === 'light' ? 'light' : systemDark ? 'dark' : 'light'
 
   const changeTheme = (name) => {
@@ -49,7 +62,7 @@ export function Providers({children}) {
   }
 
   return (
-    <Theme theme={themeMap[themeName] ?? themeMap.neutral} mode={resolvedMode}>
+    <Theme theme={loaded?.name === themeName ? loaded.theme : neutralTheme} mode={resolvedMode}>
       <LinkProvider component={Link}>
         <ThemeContext.Provider value={{themeName, changeTheme, mode, resolvedMode, changeMode}}>
           {children}

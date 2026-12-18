@@ -1,10 +1,12 @@
+import {unstable_cache} from 'next/cache'
 import AppleShowcase from '@/components/AppleShowcase'
-import {getAllNotes, getAllProjects, getSiteInfo} from '@/lib/data'
+import {getHomeData} from '@/lib/data'
 
 export const dynamic = 'force-dynamic'
 
-// 首页（服务端组件）：全面启用 Apple 官网风格（原 HomeView 组件保留在 components/HomeView.jsx 备用）
+const loadHome = unstable_cache(getHomeData, ['home-v1'], {revalidate: 300, tags: ['home']})
+
 export default async function Home() {
-  const [projects, notes, site] = await Promise.all([getAllProjects(), getAllNotes(), getSiteInfo()])
-  return <AppleShowcase projects={projects} notes={notes} author={site.author} />
+  const data = await loadHome()
+  return <AppleShowcase {...data} />
 }

@@ -2308,3 +2308,14 @@
     animation: none;
   }
 }
+
+.offscreen *,
+.offscreen *::before,
+.offscreen *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 768px) {
+  .heroAmbient .silkWave3 { display: none; }
+  .heroAmbient .silkWave2 { animation: none; }
+}
