@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic'
+
 import {revalidateTag} from 'next/cache'
 import {NextResponse} from 'next/server'
 import {isAuthed} from '@/lib/auth'
@@ -7,7 +9,7 @@ import {getSiteInfo} from '@/lib/data'
 // GET /api/settings —— 站点设置（公开）
 export async function GET() {
   try {
-    return NextResponse.json(await getSiteInfo())
+    return NextResponse.json(await getSiteInfo(), {headers: {'Cache-Control': 'no-store'}})
   } catch (error) {
     return NextResponse.json({error: error.message}, {status: 500})
   }

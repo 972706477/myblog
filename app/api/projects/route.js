@@ -7,7 +7,7 @@ import {getAllProjects} from '@/lib/data'
 // GET /api/projects —— 项目列表（公开）
 export async function GET() {
   try {
-    return NextResponse.json(await getAllProjects())
+    return NextResponse.json(await getAllProjects(), {headers: {'Cache-Control': 'no-store'}})
   } catch (error) {
     return NextResponse.json({error: error.message}, {status: 500})
   }

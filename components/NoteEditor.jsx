@@ -109,6 +109,7 @@ export default function NoteEditor({slug}) {
         showToast({body: '笔记已保存', type: 'info'})
       }
       router.push('/admin/notes')
+      router.refresh()
     } catch (err) {
       setError(err.message)
     } finally {

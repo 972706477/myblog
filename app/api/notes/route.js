@@ -7,7 +7,7 @@ import {getAllNotes} from '@/lib/data'
 // GET /api/notes —— 笔记列表（公开）
 export async function GET() {
   try {
-    return NextResponse.json(await getAllNotes())
+    return NextResponse.json(await getAllNotes(), {headers: {'Cache-Control': 'no-store'}})
   } catch (error) {
     return NextResponse.json({error: error.message}, {status: 500})
   }
