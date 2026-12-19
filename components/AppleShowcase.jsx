@@ -3,6 +3,7 @@
 import {memo, useEffect, useMemo, useRef, useState} from 'react'
 import Link from 'next/link'
 import {useSiteTheme} from '@/app/providers'
+import {pulseSpring, runStaggerEntrance} from '@/lib/motion'
 import s from './AppleShowcase.module.css'
 
 // 10 家主流 AI 厂商官方矢量图标（均来自 @lobehub/icons-static-svg，本地托管在 public/icons/ai/）
@@ -34,6 +35,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
   const modeRef = useRef(resolvedMode)
   modeRef.current = resolvedMode
 
+  const notesGridRef = useRef(null)
   const heroStageRef = useRef(null)
   const heroVisualRef = useRef(null)
   const heroGlowRef = useRef(null)
@@ -83,6 +85,20 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
         : sortedNotes.filter((n) => (n.tags ?? []).includes(activeTag))
     return filtered.slice(0, 6)
   }, [sortedNotes, activeTag])
+
+  // 切换首页笔记标签时，用 Anime.js WAAPI 丝滑交错入场（跳过首次渲染，避免和滚动渐显冲突）
+  const didMountTagRef = useRef(false)
+  useEffect(() => {
+    if (!didMountTagRef.current) {
+      didMountTagRef.current = true
+      return
+    }
+    return runStaggerEntrance(notesGridRef.current, '[data-motion="home-note"]', {
+      y: 16,
+      duration: 460,
+      step: 48,
+    })
+  }, [activeTag])
 
   const crystalRef = useRef(null)
   useEffect(() => {
@@ -332,7 +348,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
             </div>
           )}
 
-          <div className={s.notesGrid}>
+          <div ref={notesGridRef} className={s.notesGrid}>
             {visibleNotes.map((n, idx) => {
               const linkedProjects = (n.relatedProjectSlugs ?? [])
                 .map((slug) => projectBySlug.get(slug))
@@ -342,6 +358,7 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
                   key={n.slug}
                   href={`/notes/${encodeURIComponent(n.slug)}`}
                   className={s.noteCard}
+                  data-motion="home-note"
                   style={{'--delay': `${idx * 65}ms`}}
                 >
                   <div className={s.noteMetaTop}>
@@ -412,7 +429,10 @@ export default function AppleShowcase({projects = [], notes = [], author}) {
                 <button
                   type="button"
                   className={s.contactCopyBtn}
-                  onClick={handleCopyPhone}
+                  onClick={(e) => {
+                    pulseSpring(e.currentTarget, {scale: 0.92})
+                    void handleCopyPhone()
+                  }}
                 >
                   {copiedPhone ? '已复制' : '复制号码'}
                 </button>
@@ -636,7 +656,10 @@ const ProjectCarousel = memo(function ProjectCarousel({projects}) {
                   <button
                     type="button"
                     className={s.carouselArrowBtn}
-                    onClick={goPrevProject}
+                    onClick={(e) => {
+                      pulseSpring(e.currentTarget, {scale: 0.88})
+                      goPrevProject()
+                    }}
                     aria-label="上一个作品"
                   >
                     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
@@ -646,7 +669,10 @@ const ProjectCarousel = memo(function ProjectCarousel({projects}) {
                   <button
                     type="button"
                     className={s.carouselArrowBtn}
-                    onClick={goNextProject}
+                    onClick={(e) => {
+                      pulseSpring(e.currentTarget, {scale: 0.88})
+                      goNextProject()
+                    }}
                     aria-label="下一个作品"
                   >
                     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
@@ -777,7 +803,10 @@ const ProjectCarousel = memo(function ProjectCarousel({projects}) {
                   <button
                     type="button"
                     className={s.carouselPlayBtn}
-                    onClick={() => setIsPaused((prev) => !prev)}
+                    onClick={(e) => {
+                      pulseSpring(e.currentTarget, {scale: 0.88})
+                      setIsPaused((prev) => !prev)
+                    }}
                     aria-label={isPaused ? '恢复自动轮播' : '暂停自动轮播'}
                     title={isPaused ? '恢复自动轮播' : '暂停自动轮播'}
                   >

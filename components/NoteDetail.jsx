@@ -1,11 +1,12 @@
 'use client'
 
-import {useMemo} from 'react'
+import {useEffect, useMemo, useRef} from 'react'
 import Link from 'next/link'
 import {Markdown} from '@astryxdesign/core/Markdown'
 import {createMarkdownHeadingLinks} from '@astryxdesign/core/Markdown/plugins'
 import {Outline, useOutlineFromMarkdown} from '@astryxdesign/core/Outline'
 import {author as fallbackAuthor} from '@/author.js'
+import {runStaggerEntrance} from '@/lib/motion'
 import s from './DetailView.module.css'
 
 function ChevronLeft() {
@@ -26,13 +27,22 @@ function ChevronRight() {
 
 // 笔记详情视图：12 列科技阅读栅格（8 列正文 + 4 列粘性目录）
 export default function NoteDetail({note, author = fallbackAuthor, newer, older, recommendations}) {
+  const pageRef = useRef(null)
   const headingPlugins = useMemo(() => [createMarkdownHeadingLinks()], [])
   const tocItems = useOutlineFromMarkdown(note.content, {plugins: headingPlugins})
 
   const hasToc = tocItems.length > 0
 
+  useEffect(() => {
+    return runStaggerEntrance(pageRef.current, 'header, article, aside', {
+      y: 16,
+      duration: 500,
+      step: 65,
+    })
+  }, [note.slug])
+
   return (
-    <div className={`m3-container ${s.page}`}>
+    <div ref={pageRef} className={`m3-container ${s.page}`}>
 
       <header className={s.headerBlock}>
         <Link href="/notes" className={s.backLink}>

@@ -1,15 +1,25 @@
 'use client'
 
-import {useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 import Link from 'next/link'
 import {ProfileParticles} from './QuietEffects'
+import {pulseSpring, runStaggerEntrance} from '@/lib/motion'
 import s from './AboutView.module.css'
 
 // 关于页视图：科技风 12 列栅格展示（数据由服务端页面传入）
 export default function AboutView({projects, notes, author}) {
   const [copiedPhone, setCopiedPhone] = useState(false)
+  const pageRef = useRef(null)
   const finished = projects.filter((p) => p.status === '已完成').length
   const building = projects.filter((p) => p.status === '进行中').length
+
+  useEffect(() => {
+    return runStaggerEntrance(pageRef.current, '[data-motion="about-block"]', {
+      y: 20,
+      duration: 540,
+      step: 75,
+    })
+  }, [])
 
   const handleCopyPhone = async () => {
     try {
@@ -22,10 +32,10 @@ export default function AboutView({projects, notes, author}) {
   }
 
   return (
-    <div className={`m3-container ${s.page}`}>
+    <div ref={pageRef} className={`m3-container ${s.page}`}>
       <div className="m3-grid">
         {/* 个人介绍通栏（12 列） */}
-        <section className={s.heroBlock} aria-labelledby="about-title">
+        <section className={s.heroBlock} data-motion="about-block" aria-labelledby="about-title">
           <div className={s.heroMain}>
             <div className={s.avatar}>
               <img
@@ -45,12 +55,12 @@ export default function AboutView({projects, notes, author}) {
         </section>
 
         {/* 互动粒子展示条（12 列） */}
-        <div className={s.particlesFrame}>
+        <div className={s.particlesFrame} data-motion="about-block">
           <ProfileParticles />
         </div>
 
         {/* 两列：左 6 列在做什么，右 6 列常用技术 */}
-        <section className={s.bentoHalf} aria-labelledby="doing-title">
+        <section className={s.bentoHalf} data-motion="about-block" aria-labelledby="doing-title">
           <h2 id="doing-title">我在做什么</h2>
           <p>
             专注把真实业务里的复杂需求做成顺手的系统——从可配置检测报告引擎、大批量数据导出优化，
@@ -64,7 +74,7 @@ export default function AboutView({projects, notes, author}) {
           </div>
         </section>
 
-        <section className={s.bentoHalf} aria-labelledby="stack-title">
+        <section className={s.bentoHalf} data-motion="about-block" aria-labelledby="stack-title">
           <h2 id="stack-title">常用的技术</h2>
           <dl className={s.kvList}>
             <div className={s.kvRow}>
@@ -91,7 +101,7 @@ export default function AboutView({projects, notes, author}) {
         </section>
 
         {/* 联系我（与首页一致：直接展示电话与微信二维码） */}
-        <section className={s.contactCard} aria-labelledby="contact-title">
+        <section className={s.contactCard} data-motion="about-block" aria-labelledby="contact-title">
           <div className={s.contactLeft}>
             <div className={s.contactText}>
               <span className={s.contactKicker}>直接联系</span>
@@ -114,7 +124,10 @@ export default function AboutView({projects, notes, author}) {
               <button
                 type="button"
                 className={s.contactCopyBtn}
-                onClick={handleCopyPhone}
+                onClick={(e) => {
+                  pulseSpring(e.currentTarget, {scale: 0.92})
+                  void handleCopyPhone()
+                }}
               >
                 {copiedPhone ? '已复制' : '复制号码'}
               </button>
